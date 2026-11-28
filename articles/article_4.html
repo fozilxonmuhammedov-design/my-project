@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Learn a Language as an Adult — Full Reader</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --font-serif:Georgia,'Iowan Old Style','Times New Roman',serif;
+  --font-sans:'Inter','Helvetica Neue',Arial,sans-serif;
+  --bg:#f4f1ec;--paper:#ffffff;--ink:#16130f;--ink-soft:#45403a;
+  --ink-muted:#837b71;--accent:#b83227;--accent-2:#e85d3d;
+  --accent-soft:#fbeae6;--rule:#e3ddd3;--shadow:0 4px 40px rgba(40,30,20,.07);
+  --ok:#1e7d4f;--ok-soft:#e6f4ec;--bad:#b83227;--bad-soft:#fbeae6;
+  --fs-body:19px;--lh-body:1.75;--measure:68ch;--radius:8px;
+  --t:.3s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="dark"]{
+  --bg:#100f0d;--paper:#1a1815;--ink:#f0ece5;--ink-soft:#c4bdb2;
+  --ink-muted:#8b8479;--accent:#ff6b52;--accent-2:#ff8f75;
+  --accent-soft:#2a1a16;--rule:#2d2923;--shadow:0 4px 40px rgba(0,0,0,.5);
+  --ok:#4ade80;--ok-soft:#132a1e;--bad:#ff6b52;--bad-soft:#2a1a16;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font-serif);background:var(--bg);color:var(--ink);
+  font-size:var(--fs-body);line-height:var(--lh-body);
+  transition:background var(--t),color var(--t);overflow-x:hidden}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0%;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  z-index:1000;transition:width .1s linear;box-shadow:0 0 10px var(--accent)}
+
+#toolbar{position:fixed;top:18px;right:18px;z-index:900;display:flex;gap:8px;
+  align-items:center;background:var(--paper);border:1px solid var(--rule);
+  padding:6px;border-radius:50px;box-shadow:var(--shadow)}
+.tb-btn{width:38px;height:38px;border:none;border-radius:50%;background:transparent;
+  color:var(--ink-soft);cursor:pointer;display:grid;place-items:center;
+  font-size:17px;transition:all .2s}
+.tb-btn:hover{background:var(--accent-soft);color:var(--accent)}
+.tb-btn.active{background:var(--accent);color:#fff}
+.tb-btn svg{width:19px;height:19px;stroke:currentColor;stroke-width:2;fill:none;
+  stroke-linecap:round;stroke-linejoin:round}
+.font-ctrl{display:flex;gap:2px;padding:0 6px;border-left:1px solid var(--rule);
+  border-right:1px solid var(--rule);margin:0 2px}
+.font-ctrl button{background:transparent;border:none;color:var(--ink-soft);
+  cursor:pointer;font-family:var(--font-sans);font-weight:600;width:30px;
+  height:38px;border-radius:6px;font-size:13px;transition:all .2s}
+.font-ctrl button:hover{color:var(--accent);background:var(--accent-soft)}
+
+.layout{max-width:1180px;margin:0 auto;padding:80px 24px 60px;
+  display:grid;grid-template-columns:220px minmax(0,var(--measure)) 220px;
+  gap:56px;justify-content:center;align-items:start}
+#toc{position:sticky;top:90px;font-family:var(--font-sans);font-size:13px;
+  max-height:calc(100vh - 120px);overflow-y:auto;padding-right:8px}
+#toc h4{text-transform:uppercase;letter-spacing:1.5px;font-size:11px;
+  color:var(--ink-muted);margin-bottom:14px;font-weight:700}
+#toc a{display:block;padding:7px 10px;color:var(--ink-soft);text-decoration:none;
+  border-left:2px solid transparent;transition:all .2s;border-radius:0 4px 4px 0;line-height:1.4}
+#toc a:hover{color:var(--ink);background:var(--accent-soft)}
+#toc a.active{color:var(--accent);border-left-color:var(--accent);
+  font-weight:600;background:var(--accent-soft)}
+.article{background:var(--paper);padding:56px 52px 72px;border-radius:var(--radius);
+  box-shadow:var(--shadow);position:relative}
+#share{position:sticky;top:90px;display:flex;flex-direction:column;gap:10px}
+#share .label{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--ink-muted);font-weight:700;margin-bottom:4px;font-family:var(--font-sans)}
+.share-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);
+  background:var(--paper);display:grid;place-items:center;cursor:pointer;
+  color:var(--ink-soft);transition:all .25s}
+.share-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-2px)}
+.share-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.share-btn svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;
+  stroke-linecap:round;stroke-linejoin:round}
+
+.kicker{font-family:var(--font-sans);font-size:12px;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:16px;
+  display:flex;align-items:center;gap:10px}
+.kicker::before{content:'';width:24px;height:2px;background:var(--accent)}
+h1.headline{font-size:clamp(2rem,4.5vw,3rem);line-height:1.1;font-weight:700;
+  letter-spacing:-.8px;margin-bottom:16px}
+.standfirst{font-size:1.2rem;font-style:italic;color:var(--ink-soft);
+  line-height:1.5;margin-bottom:28px;max-width:92%}
+.byline{font-family:var(--font-sans);font-size:13.5px;color:var(--ink-muted);
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0;
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:36px}
+.avatar{width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;
+  display:grid;place-items:center;font-weight:700;font-family:var(--font-sans);
+  font-size:14px;flex-shrink:0}
+.byline .name{font-weight:700;color:var(--ink);letter-spacing:.3px}
+.byline .meta{display:flex;flex-direction:column;line-height:1.3}
+.dropcap::first-letter{float:left;font-size:4.6rem;line-height:.8;
+  padding:6px 12px 0 0;font-weight:700;color:var(--accent)}
+.article p{margin-bottom:1.35em;text-align:justify;hyphens:auto}
+.pullquote{margin:44px 0;padding:8px 0 8px 30px;border-left:4px solid var(--accent);
+  font-size:1.4rem;font-style:italic;line-height:1.45;color:var(--ink-soft);position:relative}
+.pullquote::before{content:'\201C';position:absolute;left:8px;top:-16px;
+  font-size:5rem;color:var(--accent);opacity:.18;font-family:Georgia,serif}
+.pullquote p{margin:0;text-align:left}
+h2.section{font-family:var(--font-sans);font-size:1.05rem;text-transform:uppercase;
+  letter-spacing:1.5px;color:var(--accent);font-weight:700;margin:44px 0 14px;scroll-margin-top:90px}
+.tips{list-style:none;margin:12px 0 24px;counter-reset:tip}
+.tips li{position:relative;padding:22px 0 22px 58px;border-bottom:1px solid var(--rule);
+  counter-increment:tip;scroll-margin-top:90px}
+.tips li:last-child{border-bottom:none}
+.tips li::before{content:counter(tip);position:absolute;left:0;top:20px;
+  font-family:var(--font-sans);font-size:14px;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));width:34px;
+  height:34px;border-radius:50%;display:grid;place-items:center;
+  box-shadow:0 2px 8px rgba(184,50,39,.35)}
+.tips li strong{display:block;font-family:var(--font-sans);font-size:1.02rem;
+  letter-spacing:.3px;color:var(--ink);margin-bottom:6px}
+.tips li span{color:var(--ink-soft);font-size:.98rem}
+.source{margin-top:52px;padding-top:22px;border-top:1px solid var(--rule);
+  font-family:var(--font-sans);font-size:12px;color:var(--ink-muted);
+  letter-spacing:.4px;text-align:center}
+::selection{background:var(--accent);color:#fff}
+body.reading #toc,body.reading #share{opacity:0;pointer-events:none}
+body.reading .layout{grid-template-columns:minmax(0,var(--measure))}
+body.reading .article{grid-column:1/-1;max-width:var(--measure);margin:0 auto}
+
+/* Motivation */
+.motivation{max-width:1180px;margin:0 auto 56px;padding:0 24px}
+.motivation-card{background:var(--paper);border:1px solid var(--rule);
+  border-radius:var(--radius);padding:38px 44px;box-shadow:var(--shadow);
+  position:relative;overflow:hidden}
+.motivation-card::before{content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 60%,var(--accent-soft));
+  pointer-events:none;opacity:.6}
+.motivation-head{display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:12px;margin-bottom:24px;position:relative}
+.motivation-title{font-family:var(--font-sans);font-size:12px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--accent);font-weight:700;
+  display:flex;align-items:center;gap:10px}
+.motivation-title::before{content:'';width:20px;height:2px;background:var(--accent)}
+.lang-toggle{display:flex;border:1px solid var(--rule);border-radius:50px;
+  overflow:hidden;background:var(--bg)}
+.lang-toggle button{border:none;background:transparent;font-family:var(--font-sans);
+  font-size:12px;font-weight:700;letter-spacing:.5px;padding:6px 14px;cursor:pointer;
+  color:var(--ink-muted);transition:all .25s}
+.lang-toggle button.active{background:var(--accent);color:#fff}
+.motivation-row{display:flex;align-items:baseline;gap:14px;padding:14px 0;
+  border-bottom:1px dashed var(--rule);position:relative}
+.motivation-row:last-child{border-bottom:none;padding-bottom:0}
+.motivation-text{font-family:var(--font-sans);font-size:clamp(1.1rem,2vw,1.35rem);
+  font-weight:600;color:var(--ink-soft);letter-spacing:-.2px}
+.motivation-highlight{font-family:var(--font-serif);font-style:italic;
+  font-size:clamp(1.15rem,2.2vw,1.5rem);font-weight:700;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  letter-spacing:-.3px;position:relative;white-space:nowrap}
+.motivation-highlight::after{content:'';position:absolute;left:0;right:0;bottom:-3px;
+  height:2px;background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  opacity:.4;border-radius:2px}
+@media(max-width:640px){
+  .motivation{padding:0 14px}
+  .motivation-card{padding:26px 22px}
+  .motivation-row{flex-direction:column;gap:2px;padding:12px 0}
+}
+
+/* Translation toggle */
+.lang-banner{display:flex;gap:8px;margin:28px 0 6px;flex-wrap:wrap;align-items:center;
+  justify-content:center;font-family:var(--font-sans)}
+.lang-pill{padding:9px 20px;border:1px solid var(--rule);border-radius:50px;
+  background:var(--paper);font-size:13px;font-weight:600;cursor:pointer;
+  color:var(--ink-soft);transition:all .2s}
+.lang-pill.active{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 4px 14px rgba(184,50,39,.25)}
+.lang-pill:not(.active):hover{background:var(--accent-soft);color:var(--accent)}
+.translation-section{margin-top:8px}
+.translation-note{font-family:var(--font-sans);font-size:12px;color:var(--ink-muted);
+  text-align:center;margin-bottom:22px;letter-spacing:.4px}
+
+/* Vocabulary table */
+.vocab{max-width:1180px;margin:0 auto 80px;padding:0 24px}
+.vocab-card{background:var(--paper);border:1px solid var(--rule);
+  border-radius:var(--radius);padding:44px;box-shadow:var(--shadow)}
+.vocab-head{display:flex;justify-content:space-between;align-items:flex-end;
+  flex-wrap:wrap;gap:16px;margin-bottom:26px}
+.vocab-title{font-family:var(--font-serif);font-size:1.9rem;font-weight:700;
+  letter-spacing:-.5px;color:var(--ink);line-height:1.1}
+.vocab-sub{font-family:var(--font-sans);font-size:13px;color:var(--ink-muted);
+  margin-top:6px;letter-spacing:.3px}
+.vocab-stats{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--font-sans)}
+.stat{display:flex;flex-direction:column;align-items:flex-end}
+.stat .num{font-size:1.5rem;font-weight:700;color:var(--accent);line-height:1}
+.stat .lbl{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--ink-muted);margin-top:4px}
+.progressbar{height:8px;background:var(--rule);border-radius:50px;
+  overflow:hidden;margin:8px 0 28px}
+.progressbar>div{height:100%;width:0%;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  transition:width .5s cubic-bezier(.4,0,.2,1);border-radius:50px}
+
+.flashcard{perspective:1600px;height:290px;margin-bottom:22px}
+.flashcard-inner{position:relative;width:100%;height:100%;
+  transition:transform .7s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d;cursor:pointer}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:14px;padding:32px;display:flex;flex-direction:column;
+  justify-content:center;border:1px solid var(--rule);overflow:hidden}
+.fc-front{background:linear-gradient(135deg,var(--paper) 0%,var(--accent-soft) 100%)}
+.fc-back{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-2) 100%);
+  color:#fff;transform:rotateY(180deg)}
+.fc-level{position:absolute;top:18px;right:18px;font-family:var(--font-sans);
+  font-size:11px;font-weight:700;letter-spacing:1px;padding:4px 10px;
+  border-radius:50px;background:var(--accent);color:#fff}
+.fc-back .fc-level{background:rgba(255,255,255,.25)}
+.fc-pos{position:absolute;top:18px;left:18px;font-family:var(--font-sans);
+  font-size:11px;letter-spacing:1px;color:var(--ink-muted);
+  text-transform:uppercase;font-weight:600}
+.fc-back .fc-pos{color:rgba(255,255,255,.75)}
+.fc-word{font-family:var(--font-serif);font-size:clamp(2rem,5vw,3.2rem);
+  font-weight:700;line-height:1.05;letter-spacing:-1px;margin-bottom:10px}
+.fc-ipa{font-family:var(--font-sans);font-size:1rem;color:var(--ink-muted);margin-bottom:14px}
+.fc-hint{font-family:var(--font-sans);font-size:12px;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--ink-muted);margin-top:auto;opacity:.7}
+.fc-uz{font-family:var(--font-serif);font-size:1.5rem;font-weight:700;margin-bottom:10px;line-height:1.2}
+.fc-en{font-family:var(--font-sans);font-size:.92rem;line-height:1.5;opacity:.92;margin-bottom:12px}
+.fc-ex{font-family:var(--font-serif);font-style:italic;font-size:.95rem;
+  padding-top:12px;border-top:1px solid rgba(255,255,255,.25);line-height:1.45}
+.fc-ex small{display:block;font-style:normal;font-family:var(--font-sans);
+  font-size:.78rem;opacity:.8;margin-top:4px}
+
+.fc-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.fc-btn{border:none;font-family:var(--font-sans);font-weight:600;font-size:13px;
+  letter-spacing:.4px;padding:12px 22px;border-radius:50px;cursor:pointer;
+  transition:all .22s;display:inline-flex;align-items:center;gap:7px}
+.fc-btn svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.4;fill:none;
+  stroke-linecap:round;stroke-linejoin:round}
+.fc-btn.again{background:var(--bg);color:var(--ink-soft);border:1px solid var(--rule)}
+.fc-btn.again:hover{background:var(--accent-soft);color:var(--accent)}
+.fc-btn.know{background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#fff;box-shadow:0 4px 14px rgba(184,50,39,.3)}
+.fc-btn.know:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(184,50,39,.4)}
+.fc-btn.flip{background:var(--bg);color:var(--ink);border:1px solid var(--rule)}
+.fc-btn.flip:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fc-meta{display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--font-sans);font-size:12px;color:var(--ink-muted);
+  letter-spacing:.5px;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+.fc-meta strong{color:var(--accent);font-weight:700}
+.vocab-empty{text-align:center;padding:60px 20px;display:none}
+.vocab-empty h3{font-family:var(--font-serif);font-size:1.8rem;margin-bottom:8px}
+.vocab-empty p{font-family:var(--font-sans);font-size:14px;color:var(--ink-muted);margin-bottom:20px}
+.reset-btn{background:var(--bg);border:1px solid var(--rule);color:var(--ink-soft);
+  font-family:var(--font-sans);font-size:13px;font-weight:600;padding:10px 20px;
+  border-radius:50px;cursor:pointer;transition:all .2s}
+.reset-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* Word list */
+.wordlist-wrap{margin-top:48px;padding-top:32px;border-top:2px solid var(--rule)}
+.wordlist-head{display:flex;justify-content:space-between;align-items:flex-end;
+  flex-wrap:wrap;gap:14px;margin-bottom:20px}
+.wordlist-title{font-family:var(--font-serif);font-size:1.4rem;font-weight:700;letter-spacing:-.3px}
+.wordlist-sub{font-family:var(--font-sans);font-size:12.5px;color:var(--ink-muted);margin-top:4px}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;font-family:var(--font-sans)}
+.filter-btn{padding:7px 16px;font-size:12px;font-weight:600;border:1px solid var(--rule);
+  border-radius:50px;background:var(--bg);color:var(--ink-soft);cursor:pointer;transition:all .2s;letter-spacing:.3px}
+.filter-btn:hover{background:var(--accent-soft);color:var(--accent)}
+.filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.wl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;max-height:520px;overflow-y:auto;padding:4px}
+.wl-grid::-webkit-scrollbar{width:6px}
+.wl-grid::-webkit-scrollbar-thumb{background:var(--rule);border-radius:6px}
+.wl-item{background:var(--bg);border:1px solid var(--rule);border-radius:10px;
+  padding:12px 14px;transition:all .2s;font-family:var(--font-sans);cursor:default}
+.wl-item:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:0 4px 12px rgba(184,50,39,.1)}
+.wl-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.wl-word{font-family:var(--font-serif);font-weight:700;font-size:1.05rem;color:var(--ink);letter-spacing:-.2px}
+.wl-lv{font-size:10px;font-weight:700;padding:2px 7px;border-radius:50px;
+  background:var(--accent-soft);color:var(--accent);letter-spacing:.5px;flex-shrink:0}
+.wl-ipa{font-size:11px;color:var(--ink-muted);margin-bottom:4px;letter-spacing:.2px}
+.wl-uz{font-size:12.5px;color:var(--ink-soft);line-height:1.35}
+.wl-count{font-family:var(--font-sans);font-size:12px;color:var(--ink-muted);
+  text-align:right;margin-top:10px}
+
+/* Quiz */
+.quiz{max-width:1180px;margin:0 auto 80px;padding:0 24px}
+.quiz-card{background:var(--paper);border:1px solid var(--rule);
+  border-radius:var(--radius);padding:44px;box-shadow:var(--shadow)}
+.quiz-head{text-align:center;margin-bottom:32px}
+.quiz-title{font-family:var(--font-serif);font-size:1.9rem;font-weight:700;letter-spacing:-.5px;margin-bottom:8px}
+.quiz-sub{font-family:var(--font-sans);font-size:13.5px;color:var(--ink-muted)}
+.q-item{margin-bottom:30px;padding-bottom:26px;border-bottom:1px solid var(--rule)}
+.q-item:last-of-type{border-bottom:none}
+.q-num{font-family:var(--font-sans);font-size:11px;font-weight:700;letter-spacing:1.5px;
+  color:var(--accent);text-transform:uppercase;margin-bottom:8px}
+.q-text{font-family:var(--font-serif);font-size:1.15rem;line-height:1.5;margin-bottom:14px;font-weight:600}
+.q-options{display:flex;flex-direction:column;gap:8px}
+.q-opt{display:flex;align-items:center;gap:11px;padding:12px 16px;border:1.5px solid var(--rule);
+  border-radius:10px;background:var(--bg);cursor:pointer;transition:all .2s;
+  font-family:var(--font-sans);font-size:14px;line-height:1.4}
+.q-opt:hover{border-color:var(--accent);background:var(--accent-soft)}
+.q-opt input{display:none}
+.q-opt .letter{width:24px;height:24px;border-radius:50%;background:var(--paper);
+  border:1.5px solid var(--rule);display:grid;place-items:center;font-size:11px;
+  font-weight:700;color:var(--ink-muted);flex-shrink:0;transition:all .2s}
+.q-opt.selected{border-color:var(--accent);background:var(--accent-soft)}
+.q-opt.selected .letter{background:var(--accent);color:#fff;border-color:var(--accent)}
+.q-opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.q-opt.correct .letter{background:var(--ok);color:#fff;border-color:var(--ok)}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.q-opt.wrong .letter{background:var(--bad);color:#fff;border-color:var(--bad)}
+.q-opt.locked{pointer-events:none;opacity:.85}
+.q-feedback{margin-top:10px;font-family:var(--font-sans);font-size:13px;
+  padding:10px 14px;border-radius:8px;display:none;line-height:1.5}
+.q-feedback.show{display:block}
+.q-feedback.ok{background:var(--ok-soft);color:var(--ok)}
+.q-feedback.bad{background:var(--bad-soft);color:var(--bad)}
+.quiz-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.quiz-submit{background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#fff;border:none;font-family:var(--font-sans);font-weight:700;
+  font-size:14.5px;letter-spacing:.4px;padding:15px 36px;border-radius:50px;
+  cursor:pointer;box-shadow:0 6px 20px rgba(184,50,39,.35);transition:all .25s}
+.quiz-submit:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(184,50,39,.45)}
+.quiz-reset{background:var(--bg);border:1px solid var(--rule);color:var(--ink-soft);
+  font-family:var(--font-sans);font-size:14px;font-weight:600;padding:15px 30px;
+  border-radius:50px;cursor:pointer;transition:all .2s}
+.quiz-reset:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.quiz-result{display:none;margin-top:28px;padding:30px;border-radius:14px;
+  background:linear-gradient(135deg,var(--accent-soft),var(--paper));
+  border:1px solid var(--accent);text-align:center}
+.quiz-result.show{display:block;animation:pop .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.quiz-result .score{font-family:var(--font-serif);font-size:3rem;font-weight:700;
+  color:var(--accent);line-height:1;margin-bottom:6px}
+.quiz-result .msg{font-family:var(--font-sans);font-size:15px;color:var(--ink-soft)}
+
+/* Toast */
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120%);
+  background:var(--ink);color:var(--paper);padding:12px 22px;border-radius:50px;
+  font-family:var(--font-sans);font-size:13.5px;font-weight:500;z-index:1100;
+  box-shadow:0 8px 30px rgba(0,0,0,.25);
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+  display:flex;align-items:center;gap:8px;white-space:nowrap}
+#toast.show{transform:translate(-50%,0)}
+#toast svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5}
+
+@media(max-width:1024px){
+  .layout{grid-template-columns:minmax(0,var(--measure));gap:0;padding-top:72px}
+  #toc,#share{display:none}
+  .article{padding:44px 40px 60px}
+  .vocab-card,.quiz-card{padding:32px 26px}
+}
+@media(max-width:640px){
+  :root{--fs-body:17px}
+  .layout{padding:64px 14px 40px}
+  .article{padding:34px 22px 44px}
+  h1.headline{font-size:1.85rem}
+  #toolbar{top:10px;right:10px;padding:4px}
+  .tb-btn{width:34px;height:34px}
+  .flashcard{height:320px}
+  .fc-face{padding:24px}
+  .vocab,.quiz{padding:0 14px}
+  .vocab-card,.quiz-card{padding:26px 20px}
+  .wl-grid{grid-template-columns:1fr;max-height:420px}
+  .quiz-result .score{font-size:2.3rem}
+}
+@media print{
+  #toolbar,#progress,#toc,#share,#toast,.motivation,.vocab,.quiz,.lang-banner{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .layout{display:block;padding:0;max-width:none}
+  .article{box-shadow:none;padding:0;border-radius:0}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav id="toolbar" aria-label="Reading controls">
+  <button class="tb-btn" id="themeBtn" title="Theme"><svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+  <div class="font-ctrl">
+    <button id="fontMinus" title="Smaller">A−</button>
+    <button id="fontPlus" title="Larger">A+</button>
+  </div>
+  <button class="tb-btn" id="readBtn" title="Reading mode"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></button>
+  <button class="tb-btn" id="speakBtn" title="Listen"><svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
+  <button class="tb-btn" id="printBtn" title="Print"><svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+</nav>
+
+<!-- Motivation -->
+<section class="motivation">
+  <div class="motivation-card">
+    <div class="motivation-head">
+      <div class="motivation-title">Daily Motivation</div>
+      <div class="lang-toggle" role="group" aria-label="Motivation language">
+        <button data-lang="en" class="active">EN</button>
+        <button data-lang="uz">UZ</button>
+      </div>
+    </div>
+    <div class="motivation-row">
+      <span class="motivation-text" data-en="No Results?" data-uz="Natija yo'qmi?">No Results?</span>
+      <span class="motivation-highlight" data-en="Keep Working." data-uz="Ishlashda davom et.">Keep Working.</span>
+    </div>
+    <div class="motivation-row">
+      <span class="motivation-text" data-en="Bad Results?" data-uz="Yomon natijami?">Bad Results?</span>
+      <span class="motivation-highlight" data-en="Keep Working." data-uz="Ishlashda davom et.">Keep Working.</span>
+    </div>
+    <div class="motivation-row">
+      <span class="motivation-text" data-en="Good Results?" data-uz="Yaxshi natijami?">Good Results?</span>
+      <span class="motivation-highlight" data-en="Keep Working." data-uz="Ishlashda davom et.">Keep Working.</span>
+    </div>
+  </div>
+</section>
+
+<div class="layout">
+  <aside id="toc">
+    <h4>Contents</h4>
+    <a href="#top" class="active">Article (EN)</a>
+    <a href="#translation">O'zbekcha tarjima</a>
+    <a href="#vocab">Vocabulary</a>
+    <a href="#wordlist">All words</a>
+    <a href="#quiz">Test (10 Q)</a>
+  </aside>
+
+  <article class="article" id="top">
+    <div class="kicker">Language &amp; Learning</div>
+    <h1 class="headline">How to Learn a Language as an Adult</h1>
+    <p class="standfirst">Contrary to conventional thinking, it isn’t too late.</p>
+    <div class="byline">
+      <div class="avatar">EG</div>
+      <div class="meta">
+        <span>By <span class="name">Emily Goodman</span></span>
+        <span>Reader’s Digest &nbsp;·&nbsp; <span id="readtime">6 min read</span></span>
+      </div>
+    </div>
+
+    <p class="dropcap">For more than two years, Dulcie Shoener of Milwaukee, Wisconsin, has done daily German lessons on her smartphone. To some, that might sound like self-imposed homework, but Shoener, a language lover and the copy chief for <em>Reader’s Digest</em> and other publications, doesn’t see it that way.</p>
+    <p>“I enjoy it so much,” she says. “It’s a delight to be able to read a short story in German.”</p>
+    <p>Of her college German, Shoener says, “I remembered very little.”</p>
+    <p>Yet the rewards for those who do learn a second (or third, or fourth…) language are profound: increased travel opportunities, of course, but also improved memory, focus, and ability to multitask. Bilingual brains are better shielded against cognitive disorders such as Alzheimer’s disease. And, according to a poll conducted by the language app Babbel, knowing multiple languages can make you seem more attractive.</p>
+    <p>To be able to read, write, or carry on a conversation in another language is a feat few Americans attempt, let alone achieve. Just 7 percent of our university students study a language other than English, and less than 1 percent of American adults are proficient in a foreign language they studied in school.</p>
+
+    <blockquote class="pullquote"><p>There is no magical point at which it becomes impossible to learn a new language.</p></blockquote>
+
+    <h2 class="section" id="myth">The myth of age</h2>
+    <p>So, why aren’t more of us multilingual—or trying to be? There are dozens of decent answers to that question, but one common retort doesn’t have much merit at all: the idea that adults, especially older ones, just can’t learn languages as easily as children can.</p>
+    <p>Linguists have long debated how old is too old to acquire a language, but newer research is refuting the idea wholesale. “There is no magical point at which it becomes impossible to learn a new language,” says Alison Gabriele, PhD, of the University of Kansas, who led a study published last year showing that adult learners—even as beginners—could process sentence structures in new languages much like native speakers. Separate research at Cambridge University recently found that language instruction affects adults and children the same way.</p>
+
+    <h2 class="section" id="howkids">How children learn</h2>
+    <p>While it’s true that children tend to pick up new languages quickly and easily, this has more to do with <em>how</em> they learn than how old they are when they do. Kids absorb and infer lots of information about language simply by listening: to family, friends, teachers, and the media around them. It happens without much thought or effort on their part and, when they do put in effort, it’s because they want to understand the story, joke, or game that’s going on.</p>
+    <p>By contrast, adults tend to learn in rigid academic settings where they have little say in what they study and where the stakes are also higher. What Shoener can recall from her German classes is the pressure to maintain her grade point average. “I was horrified of making mistakes,” she says. “Now I’m not afraid, and I know I’m doing better than I did in college.”</p>
+    <p>If you dream of being bilingual, your age does not disqualify you. Make the process more fun—and, by extension, more successful—with these tips:</p>
+
+    <h2 class="section" id="tips">Six practical tips</h2>
+    <ol class="tips">
+      <li><strong>Find your motivation.</strong><span>Wish you had paid more attention in high school Spanish? Consider why you didn’t. Perhaps all you wanted out of the class was a good grade, or to fulfill a graduation requirement. Linguists call these incentives “extrinsic motivators,” but the most successful language students are “intrinsically” motivated, sincerely invested in their own learning. So pick a language you are excited to use, whether on a grand vacation in Spain or on your couch watching Spanish soap operas.</span></li>
+      <li><strong>Pick your tools.</strong><span>It might take some trial and error, but you’ll figure out which resources work best for you. Mobile apps such as Duolingo and Babbel gamify your learning, so if you could easily spend hours playing on your phone, you’ll likely find these similarly addictive. Others such as Rosetta Stone and Pimsleur are less gimmicky but more rigorously researched. Consider a conversation-based class on Italki or Idlewild. And don’t neglect books. McGraw Hill and Barron’s offer excellent textbooks, grammar guides, and workbooks with answer keys. But you may enjoy children’s stories more, with their simple vocabulary and easy-to-understand narratives.</span></li>
+      <li><strong>Dive in.</strong><span>Immerse yourself in your chosen language as much as you can. Watch movies or listen to songs, even if they are just on in the background. Periodically look around you and see how many things you can name in the language you’re studying. Or, better yet, label items around your home with those words. You’ll have no choice but to see them and, in very little time, learn them.</span></li>
+      <li><strong>Get social.</strong><span>Practicing with other people helps solidify what you’ve already learned and makes you more aware of which ideas you’re able to express. These don’t need to be native speakers you chat with, though various websites and apps such as languageexchange.com, HelloTalk, and TalkAbroad can connect you with some, either free or for a small fee.</span></li>
+      <li><strong>Don’t sweat your mistakes.</strong><span>Kids get it wrong all the time. They’ll say, for instance, that they “goed” to school and played with other “childs.” But inherent in these errors is an understanding of the general rules: We use “-ed” as a suffix to put an action in the past, we add “-s” to make things plural, and so on. Although kids often misapply these rules, they pick up on the patterns and use them in novel situations. This is what successful language learners do. Sometimes you’ll miss the mark as you unknowingly stumble on an irregular verb or an exception to the rule. But more often you’ll be right. And even when you do falter, those who are fluent should still be able to understand what you mean.</span></li>
+      <li><strong>Try less.</strong><span>It seems counterintuitive, but you’re more receptive to pick up on language patterns when you aren’t hyper-focused on learning them. So rather than stare intently at a vocabulary list, glance over the words while you listen to instrumental music. Instead, make conversation practice low-pressure: prepare a few useful phrases, listen carefully, and focus on communicating your meaning. You can also turn on subtitles in the language you’re learning while watching familiar content. Choose a short clip and notice useful expressions without trying to understand every word. But don’t devote your full attention to them—just enjoy the show and absorb what you can. The less you stress, the more you’ll be able to learn.</span></li>
+    </ol>
+
+    <div class="source">Source: Reader’s Digest &nbsp;•&nbsp; Adapted for reading practice</div>
+  </article>
+
+  <aside id="share">
+    <span class="label">Share</span>
+    <button class="share-btn" id="copyBtn" title="Copy link"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+    <button class="share-btn" id="saveBtn" title="Save"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+  </aside>
+</div>
+
+<!-- ===== TRANSLATION ===== -->
+<div class="layout" style="display:block;max-width:820px;padding-top:0" id="translation">
+  <div class="lang-banner">
+    <button class="lang-pill active" data-tr="en">English</button>
+    <button class="lang-pill" data-tr="uz">O'zbekcha</button>
+  </div>
+  <div class="article translation-section">
+    <div class="kicker">Tarjima / Translation</div>
+    <h2 class="section" style="margin-top:0">Kattalar qanday qilib til o'rganadi</h2>
+    <p class="translation-note">Quyida maqolaning to'liq o'zbekcha tarjimasi. Inglizcha matn bilan solishtirib o'qing.</p>
+
+    <div id="tr-en" style="display:none"></div>
+    <div id="tr-uz">
+      <p><strong>An'anaviy fikrga zid ravishda, hali kech emas.</strong> — Emily Goodman, Reader's Digest.</p>
+      <p>Viskonsin shtati Miluoki shahridan Dulsi Shoner ikki yildan ko'proq vaqt davomida smartfonida har kuni nemis tili darslarini bajaradi. Ba'zilarga bu o'z-o'ziga bergan uy vazifasidek tuyulishi mumkin, ammo til ishqibozi va Reader's Digest hamda boshqa nashrlarning nusxa bo'limi boshlig'i bo'lgan Shoner buni bunday deb hisoblamaydi.</p>
+      <p>"Men bundan juda zavqlanaman", deydi u. "Nemis tilida qisqa hikoya o'qiy olish — bu rohat."</p>
+      <p>Kollejdagi nemis tili haqida Shoner shunday deydi: "Juda kam narsani eslab qolganman."</p>
+      <p>Ammo ikkinchi (yoki uchinchi, yoki to'rtinchi...) tilni o'rganadiganlar uchun mukofotlar juda katta: sayohat imkoniyatlarining ko'payishi, albatta, balki xotira, diqqat va bir vaqtda bir necha ishni bajarish qobiliyatining yaxshilanishi ham. Ikki tilli miyalar Altsgeymer kasalligi kabi kognitiv kasalliklardan yaxshiroq himoyalangan. Va Babbel til ilovasi tomonidan o'tkazilgan so'rovga ko'ra, bir nechta tilni bilish sizni yanada jozibali ko'rsatishi mumkin.</p>
+      <p>Boshqa tilda o'qish, yozish yoki suhbat olib borish qobiliyati — bu kamdan-kam amerikaliklar harakat qiladigan, hatto erishadigan yutuqdir. Universitet talabalarimizning atigi 7 foizi ingliz tilidan boshqa tilni o'rganadi, amerikalik kattalarning esa 1 foizdan kamrog'i maktabda o'rgangan chet tilini yuqori darajada biladi.</p>
+      <p><em>"Yangi tilni o'rganish imkonsiz bo'ladigan sehrli nuqta yo'q."</em></p>
+      <p>Xo'sh, nega ko'pchiligimiz ko'p tilli emasmiz yoki bo'lishga harakat qilmayapmiz? Bu savolga o'nlab munosib javoblar bor, ammo bitta keng tarqalgan e'tirozning asosi juda kam: kattalar, ayniqsa keksalar, bolalar kabi oson til o'rgana olmaydi degan fikr.</p>
+      <p>Tilshunoslar uzoq vaqtdan beri til o'rganish uchun qaysi yosh "juda kech" ekanligi haqida bahslashadilar, ammo yangi tadqiqotlar bu fikrni butunlay rad etmoqda. Kanzas universitetidan PhD Alison Gabriel — o'tgan yili chop etilgan, kattalar o'quvchilar, hatto boshlovchilar ham, yangi tillardagi gap tuzilishlarini ona tilida so'zlovchilar kabi qayta ishlay olishini ko'rsatgan tadqiqot rahbari — shunday deydi: "Yangi tilni o'rganish imkonsiz bo'ladigan sehrli nuqta yo'q." Kembrij universitetidagi alohida tadqiqot yaqinda til ta'limi kattalar va bolalarga bir xil ta'sir qilishini aniqladi.</p>
+      <p>Bolalar yangi tillarni tez va oson o'zlashtirishga moyil bo'lishi haqiqat bo'lsa-da, bu ularning yoshi emas, balki qanday o'rganishlari bilan ko'proq bog'liq. Bolalar til haqidagi ko'plab ma'lumotlarni shunchaki tinglash orqali o'zlashtiradi va xulosa chiqaradi: oila, do'stlar, o'qituvchilar va atrofdagi ommaviy axborot vositalaridan. Bu ular tomondan ko'p o'ylash yoki harakat qilmasdan sodir bo'ladi va ular harakat qilganda, bu davom etayotgan hikoya, hazil yoki o'yinni tushunishni xohlaganlari uchun bo'ladi.</p>
+      <p>Bundan farqli o'laroq, kattalar qattiq akademik sharoitlarda o'rganishga moyil bo'lib, ular nimani o'rganishlarida kam so'zga ega va xavf ham yuqoriroq. Shoner nemis tili darslaridan eslay oladigan narsa — o'rtacha bahosini saqlab turish bosimi. "Xato qilishdan dahshatga tushardim", deydi u. "Endi qo'rqmayman va kollejdagidan yaxshiroq o'rganayotganimni bilaman."</p>
+      <p>Agar ikki tilli bo'lishni orzu qilsangiz, yoshingiz sizni bundan mahrum qilmaydi. Bu jarayonni quyidagi maslahatlar bilan qiziqarliroq va shu bilan birga muvaffaqiyatliroq qiling:</p>
+      <p><strong>1. Motivatsiyangizni toping.</strong> O'rta maktabda ispan tiliga ko'proq e'tibor bergan bo'lishingizni xohlaysizmi? Nega bunday qilmaganingizni o'ylab ko'ring. Balki darsdan faqat yaxshi baho yoki bitiruv talabini bajarishni xohlagansiz. Tilshunoslar bu rag'batlarni "tashqi motivatorlar" deb atashadi, ammo eng muvaffaqiyatli til o'quvchilari "ichki" motivatsiyaga ega, o'z o'rganishlariga chin dildan sarmoya kiritadilar. Shuning uchun Ispaniyada katta ta'tilda yoki divanda ispan seriallarini ko'rib ishlatishdan zavqlanadigan tilni tanlang.</p>
+      <p><strong>2. Vositalaringizni tanlang.</strong> Bu biroz sinov va xatoni talab qilishi mumkin, lekin sizga qaysi manbalar eng yaxshi ishlashini aniqlaysiz. Duolingo va Babbel kabi mobil ilovalar o'rganishingizni o'yinlashtiradi, shuning uchun agar telefoningizda soatlab o'ynash oson bo'lsa, ularni ham xuddi shunday qaram deb topishingiz mumkin. Rosetta Stone va Pimsleur kabi boshqalar kamroq hiylali, lekin chuqurroq tadqiq qilingan. Italki yoki Idlewild-da suhbatga asoslangan darsni ko'rib chiqing. Va kitoblarni e'tiborsiz qoldirmang. McGraw Hill va Barron's ajoyib darsliklar, grammatika qo'llanmalari va javob kalitlari bilan mashq daftarlarini taklif qiladi. Lekin siz bolalar hikoyalarini ko'proq yoqtirishingiz mumkin — ularning oddiy so'z boyligi va oson tushuniladigan hikoyalari bilan.</p>
+      <p><strong>3. Sho'ng'ing.</strong> Tanlagan tilingizga imkon qadar ko'proq sho'ng'ing. Filmlar tomosha qiling yoki qo'shiqlar tinglang, hatto ular faqat fonda bo'lsa ham. Vaqti-vaqti bilan atrofga qarang va o'rganayotgan tilingizda qancha narsani nomlay olishingizni ko'ring. Yoki yaxshiroq, uyingiz atrofidagi narsalarga o'sha so'zlarni yozib qo'ying. Ularni ko'rishdan boshqa ilojingiz bo'lmaydi va juda qisqa vaqt ichida ularni o'rganasiz.</p>
+      <p><strong>4. Ijtimoiy bo'ling.</strong> Boshqa odamlar bilan mashq qilish allaqachon o'rgangan narsalaringizni mustahkamlashga yordam beradi va qaysi fikrlarni ifodalay olishingizni yaxshiroq anglaydi. Bu siz suhbatlashadigan ona tilida so'zlovchilar bo'lishi shart emas, garchi languageexchange.com, HelloTalk va TalkAbroad kabi turli veb-saytlar va ilovalar sizni ular bilan bepul yoki kichik to'lov evaziga bog'lashi mumkin.</p>
+      <p><strong>5. Xatolaringizdan qo'rqmang.</strong> Bolalar doimo xato qilishadi. Masalan, ular maktabga "goed" deb borishganini va boshqa "childs" bilan o'ynashganini aytishadi. Ammo bu xatolarga xos narsa — umumiy qoidalarni tushunish: biz o'tmishdagi harakatni ifodalash uchun "-ed" qo'shimchasini ishlatamiz, ko'plik yasash uchun "-s" qo'shamiz va hokazo. Bolalar bu qoidalarni ko'pincha noto'g'ri qo'llashsa-da, ular qoliplarni o'zlashtiradilar va ularni yangi vaziyatlarda qo'llaydilar. Muvaffaqiyatli til o'quvchilari ham shunday qilishadi. Ba'zida siz bilmasdan noto'g'ri fe'lga yoki qoidadan istisnoga qoqilib, nishonga tegmay qolasiz. Ammo ko'pincha haq bo'lasiz. Va hatto qiynalganingizda ham, erkin so'zlashuvchilar nima demoqchi ekanligingizni tushunishlari kerak.</p>
+      <p><strong>6. Kamroq urining.</strong> Bu mantiqqa zid tuyuladi, lekin siz til qoliplarini o'rganishga haddan tashqari diqqat jamlamaganingizda ularni qabul qilishga ko'proq ochiq bo'lasiz. Shuning uchun lug'at ro'yxatiga tikilib qarash o'rniga, cholg'u musiqasini tinglayotganingizda so'zlarga ko'z tashlang. Buning o'rniga, suhbat mashqini yengil va bosimsiz qiling: bir nechta foydali iborani oldindan tayyorlang, diqqat bilan tinglang va fikringizni yetkazishga e'tibor qarating. Shuningdek, tanish videolarni o'rganayotgan tilingizdagi subtitrlar bilan tomosha qilishingiz mumkin. Lekin ularga to'liq diqqatingizni bag'ishlamang — shunchaki ko'rsatuvdan zavqlaning va imkon qadar ko'proq singdiring. Qanchalik kam stress qilsangiz, shunchalik ko'p o'rganasiz.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== VOCABULARY (flashcards) ===== -->
+<section class="vocab" id="vocab">
+  <div class="vocab-card">
+    <div class="vocab-head">
+      <div>
+        <div class="vocab-title">Master the Vocabulary</div>
+        <div class="vocab-sub">B1 · B2 · C1 words from the article — tap the card to flip</div>
+      </div>
+      <div class="vocab-stats">
+        <div class="stat"><span class="num" id="statKnown">0</span><span class="lbl">Known</span></div>
+        <div class="stat"><span class="num" id="statRemain">0</span><span class="lbl">Remaining</span></div>
+        <div class="stat"><span class="num" id="statTotal">0</span><span class="lbl">Total</span></div>
+      </div>
+    </div>
+    <div class="progressbar"><div id="vocabProgress"></div></div>
+
+    <div id="cardArea">
+      <div class="fc-meta">
+        <span>Card <strong id="cardIndex">1</strong> / <span id="cardTotal">0</span></span>
+        <span id="cardLevelBadge">—</span>
+      </div>
+      <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Flashcard">
+        <div class="flashcard-inner">
+          <div class="fc-face fc-front">
+            <span class="fc-level" id="fcLevel">B2</span>
+            <span class="fc-pos" id="fcPos">Adj</span>
+            <div class="fc-word" id="fcWord">—</div>
+            <div class="fc-ipa" id="fcIpa">—</div>
+            <div class="fc-hint">Tap to reveal meaning →</div>
+          </div>
+          <div class="fc-face fc-back">
+            <span class="fc-level" id="fcLevelBack">B2</span>
+            <span class="fc-pos" id="fcPosBack">Adj</span>
+            <div class="fc-uz" id="fcUz">—</div>
+            <div class="fc-en" id="fcEn">—</div>
+            <div class="fc-ex" id="fcEx">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-controls">
+        <button class="fc-btn flip" id="flipBtn"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9 9 0 0 1 6.36 2.64L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9 9 0 0 1-6.36-2.64L3 16"/><path d="M3 21v-5h5"/></svg>Flip</button>
+        <button class="fc-btn again" id="againBtn"><svg viewBox="0 0 24 24"><path d="M3 2v6h6"/><path d="M3 8a9 9 0 1 0 3-6"/></svg>Study again</button>
+        <button class="fc-btn know" id="knowBtn"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>I know it</button>
+      </div>
+    </div>
+
+    <div class="vocab-empty" id="vocabEmpty">
+      <h3>🎉 All words mastered!</h3>
+      <p>You've reviewed all <span id="emptyTotal">0</span> words. Restart to practice again.</p>
+      <button class="reset-btn" id="resetVocab">Restart flashcards</button>
+    </div>
+
+    <!-- Word list -->
+    <div class="wordlist-wrap" id="wordlist">
+      <div class="wordlist-head">
+        <div>
+          <div class="wordlist-title">All vocabulary (110 words)</div>
+          <div class="wordlist-sub">Maqoladagi barcha so'zlar — daraja bo'yicha filtrlang</div>
+        </div>
+        <div class="filter-row">
+          <button class="filter-btn active" data-lv="all">All</button>
+          <button class="filter-btn" data-lv="B1">B1</button>
+          <button class="filter-btn" data-lv="B2">B2</button>
+          <button class="filter-btn" data-lv="C1">C1</button>
+        </div>
+      </div>
+      <div class="wl-grid" id="wlGrid"></div>
+      <div class="wl-count" id="wlCount"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUIZ ===== -->
+<section class="quiz" id="quiz">
+  <div class="quiz-card">
+    <div class="quiz-head">
+      <div class="quiz-title">Reading Comprehension Test</div>
+      <div class="quiz-sub">Maqola bo'yicha 10 ta savol · har biri 1 ball</div>
+    </div>
+    <div id="quizItems"></div>
+    <div class="quiz-actions">
+      <button class="quiz-submit" id="quizSubmit">Check my answers</button>
+      <button class="quiz-reset" id="quizReset">Reset</button>
+    </div>
+    <div class="quiz-result" id="quizResult">
+      <div class="score" id="quizScore">0/10</div>
+      <div class="msg" id="quizMsg">—</div>
+    </div>
+  </div>
+</section>
+
+<div id="toast" role="status" aria-live="polite"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span id="toastMsg">Done</span></div>
+
+<script>
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $=(s,c=document)=>c.querySelector(s);
+const $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const root=document.documentElement;
+let toastTimer;
+function toast(m){$('#toastMsg').textContent=m;const el=$('#toast');el.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400);}
+
+/* THEME */
+const themeBtn=$('#themeBtn');
+if(localStorage.getItem('theme'))root.dataset.theme=localStorage.getItem('theme');
+else if(matchMedia('(prefers-color-scheme:dark)').matches)root.dataset.theme='dark';
+function updTheme(){const d=root.dataset.theme==='dark';
+  themeBtn.innerHTML=d?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>':'<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';}
+updTheme();
+themeBtn.onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+  localStorage.setItem('theme',root.dataset.theme);updTheme();};
+
+/* FONT */
+let fs=parseInt(localStorage.getItem('fontSize')||'19',10);
+function applyFont(){root.style.setProperty('--fs-body',fs+'px');localStorage.setItem('fontSize',fs);}
+applyFont();
+$('#fontPlus').onclick=()=>{if(fs<26){fs++;applyFont();}};
+$('#fontMinus').onclick=()=>{if(fs>14){fs--;applyFont();}};
+
+/* PROGRESS */
+const progress=$('#progress');
+function updateProgress(){const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;
+  progress.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';}
+addEventListener('scroll',updateProgress,{passive:true});addEventListener('resize',updateProgress);
+
+/* TOC spy */
+const tocLinks=$$('#toc a');
+const headings=tocLinks.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){
+  const id=e.target.id;tocLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));}});},
+  {rootMargin:'-30% 0px -60% 0px'});
+headings.forEach(h=>spy.observe(h));
+
+/* READING MODE */
+$('#readBtn').onclick=function(){document.body.classList.toggle('reading');this.classList.toggle('active');};
+
+/* TTS */
+const speakBtn=$('#speakBtn');let speaking=false;
+function getArticleText(){const c=$('.article').cloneNode(true);c.querySelectorAll('.source').forEach(n=>n.remove());
+  return c.innerText.replace(/\s+/g,' ').trim();}
+speakBtn.onclick=()=>{if(!('speechSynthesis'in window)){toast('Speech not supported');return;}
+  if(speaking){speechSynthesis.cancel();speaking=false;speakBtn.classList.remove('active');toast('Paused');return;}
+  const u=new SpeechSynthesisUtterance(getArticleText());u.lang='en-US';u.rate=.95;
+  u.onend=()=>{speaking=false;speakBtn.classList.remove('active');};speechSynthesis.speak(u);
+  speaking=true;speakBtn.classList.add('active');toast('Reading aloud…');};
+
+/* PRINT */
+$('#printBtn').onclick=()=>window.print();
+
+/* COPY + SAVE */
+$('#copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('Link copied');}catch{toast('Could not copy');}};
+const saveBtn=$('#saveBtn');const SK='articleSaved';
+function updSave(){saveBtn.classList.toggle('active',localStorage.getItem(SK)==='1');}
+updSave();
+saveBtn.onclick=()=>{const on=localStorage.getItem(SK)==='1';localStorage.setItem(SK,on?'0':'1');updSave();toast(on?'Removed':'Saved');};
+
+/* READ TIME */
+(function(){const w=getArticleText().split(/\s+/).length;$('#readtime').textContent=Math.max(1,Math.round(w/220))+' min read';})();
+
+/* MOTIVATION LANG */
+$$('.lang-toggle button').forEach(btn=>{
+  btn.onclick=()=>{const lang=btn.dataset.lang;
+    $$('.lang-toggle button').forEach(b=>b.classList.toggle('active',b===btn));
+    $$('[data-en]').forEach(el=>{el.textContent=el.dataset[lang]||el.dataset.en;});};
+});
+
+/* TRANSLATION LANG */
+$$('.lang-pill').forEach(btn=>{
+  btn.onclick=()=>{
+    $$('.lang-pill').forEach(b=>b.classList.toggle('active',b===btn));
+    if(btn.dataset.tr==='uz'){$('#tr-uz').style.display='block';$('#tr-en').style.display='none';}
+    else{$('#tr-uz').style.display='none';$('#tr-en').style.display='block';}
+  };
+});
+
+/* ============================================================
+   VOCAB DATA (110 words)
+   ============================================================ */
+const VOCAB = [
+{w:"acquire",lv:"B2",pos:"Verb",ipa:"/əˈkwaɪər/",uz:"Egallamoq, o'zlashtirmoq",en:"To learn or develop a skill or quality.",ex:"Adults can acquire new languages.",exT:"Kattalar yangi tillarni o'zlashtira oladi."},
+{w:"cognitive",lv:"B2",pos:"Adj",ipa:"/ˈkɒɡ.nə.tɪv/",uz:"Bilish, aqliy",en:"Relating to mental processes like thinking and learning.",ex:"Cognitive benefits of bilingualism.",exT:"Ikki tillilikning aqliy foydalari."},
+{w:"proficient",lv:"B2",pos:"Adj",ipa:"/prəˈfɪʃ.ənt/",uz:"Malakali, yuqori darajada biladigan",en:"Competent or skilled in something.",ex:"She is proficient in three languages.",exT:"U uch tilni yuqori darajada biladi."},
+{w:"immerse",lv:"B2",pos:"Verb",ipa:"/ɪˈmɜːs/",uz:"Cho'mmoq, sho'ng'imoq",en:"To involve oneself deeply in an activity.",ex:"Immerse yourself in the language.",exT:"Tilga to'liq sho'ng'ing."},
+{w:"intrinsic",lv:"B2",pos:"Adj",ipa:"/ɪnˈtrɪn.zɪk/",uz:"Ichki, o'z-o'zidan kelib chiqadigan",en:"Coming from within rather than external rewards.",ex:"Intrinsic motivation drives success.",exT:"Ichki motivatsiya muvaffaqiyatga undaydi."},
+{w:"extrinsic",lv:"B2",pos:"Adj",ipa:"/ekˈstrɪn.zɪk/",uz:"Tashqi, tashqaridan keladigan",en:"Coming from outside; not essential.",ex:"Grades are extrinsic motivators.",exT:"Baholar tashqi motivatorlardir."},
+{w:"receptive",lv:"B2",pos:"Adj",ipa:"/rɪˈsep.tɪv/",uz:"Qabul qiluvchan, ochiq",en:"Willing to accept new ideas.",ex:"You're more receptive when relaxed.",exT:"Bo'shashganda ko'proq qabul qiluvchansiz."},
+{w:"falter",lv:"C1",pos:"Verb",ipa:"/ˈfɔːl.tər/",uz:"Duduqlanmoq, sustlashmoq",en:"To hesitate or lose strength.",ex:"Even when you falter, keep going.",exT:"Qiynalsangiz ham, davom eting."},
+{w:"counterintuitive",lv:"C1",pos:"Adj",ipa:"/ˌkaʊn.tər.ɪnˈtjuː.ɪ.tɪv/",uz:"Mantiqqa zid, kutilmagan",en:"Contrary to what one would expect.",ex:"It seems counterintuitive but works.",exT:"Bu mantiqqa zid tuyuladi, lekin ishlaydi."},
+{w:"gamify",lv:"B2",pos:"Verb",ipa:"/ˈɡeɪ.mɪ.faɪ/",uz:"O'yinlashtirmoq",en:"To apply game elements to learning.",ex:"Apps gamify the learning process.",exT:"Ilovalar o'rganishni o'yinlashtiradi."},
+{w:"multitask",lv:"B1",pos:"Verb",ipa:"/ˌmʌl.tiˈtɑːsk/",uz:"Bir vaqtda bir necha ishni bajarmoq",en:"To do multiple tasks at once.",ex:"Languages improve multitasking.",exT:"Tillar multitaskingni yaxshilaydi."},
+{w:"bilingual",lv:"B1",pos:"Adj",ipa:"/baɪˈlɪŋ.ɡwəl/",uz:"Ikki tilli",en:"Speaking two languages fluently.",ex:"Bilingual brains are healthier.",exT:"Ikki tilli miyalar sog'lomroq."},
+{w:"monolingual",lv:"B2",pos:"Adj",ipa:"/ˌmɒn.əʊˈlɪŋ.ɡwəl/",uz:"Bir tilli",en:"Speaking only one language.",ex:"Most adults are monolingual.",exT:"Ko'pchilik kattalar bir tilli."},
+{w:"multilingual",lv:"B2",pos:"Adj",ipa:"/ˌmʌl.tiˈlɪŋ.ɡwəl/",uz:"Ko'p tilli",en:"Speaking several languages.",ex:"Why aren't more of us multilingual?",exT:"Nega ko'pchiligimiz ko'p tilli emasmiz?"},
+{w:"incentive",lv:"B2",pos:"Noun",ipa:"/ɪnˈsen.tɪv/",uz:"Rag'bat, turtki",en:"Something that motivates action.",ex:"Grades are incentives to study.",exT:"Baholar o'qishga rag'batdir."},
+{w:"absorb",lv:"B2",pos:"Verb",ipa:"/əbˈzɔːb/",uz:"O'zlashtirmoq, singdirmoq",en:"To take in information.",ex:"Kids absorb language by listening.",exT:"Bolalar tilni tinglab o'zlashtiradi."},
+{w:"infer",lv:"B2",pos:"Verb",ipa:"/ɪnˈfɜːr/",uz:"Xulosa chiqarmoq",en:"To deduce from evidence.",ex:"Kids infer grammar rules.",exT:"Bolalar grammatika qoidalaridan xulosa chiqaradi."},
+{w:"refute",lv:"C1",pos:"Verb",ipa:"/rɪˈfjuːt/",uz:"Rad etmoq, inkor qilmoq",en:"To prove something false.",ex:"Research refutes the myth.",exT:"Tadqiqot afsonani rad etadi."},
+{w:"disqualify",lv:"B2",pos:"Verb",ipa:"/dɪsˈkwɒl.ɪ.faɪ/",uz:"Huquqdan mahrum qilmoq",en:"To declare ineligible.",ex:"Age does not disqualify you.",exT:"Yosh sizni mahrum qilmaydi."},
+{w:"solidify",lv:"B2",pos:"Verb",ipa:"/səˈlɪd.ɪ.faɪ/",uz:"Mustahkamlamoq",en:"To make stronger.",ex:"Practice solidifies learning.",exT:"Mashq o'rganishni mustahkamlaydi."},
+{w:"profound",lv:"B2",pos:"Adj",ipa:"/prəˈfaʊnd/",uz:"Chuqur, teran",en:"Very great or intense.",ex:"The rewards are profound.",exT:"Mukofotlar juda katta."},
+{w:"conventional",lv:"B2",pos:"Adj",ipa:"/kənˈven.ʃən.əl/",uz:"An'anaviy, odatiy",en:"Based on what is generally done.",ex:"Contrary to conventional thinking.",exT:"An'anaviy fikrga zid."},
+{w:"feat",lv:"B2",pos:"Noun",ipa:"/fiːt/",uz:"Yutuq, muvaffaqiyat",en:"An achievement requiring effort.",ex:"Speaking 3 languages is a feat.",exT:"3 tilda gapirish yutuqdir."},
+{w:"retort",lv:"C1",pos:"Noun",ipa:"/rɪˈtɔːt/",uz:"Qarshi javob, e'tiroz",en:"A sharp or angry reply.",ex:"One common retort is wrong.",exT:"Bitta keng tarqalgan e'tiroz noto'g'ri."},
+{w:"merit",lv:"B2",pos:"Noun",ipa:"/ˈmer.ɪt/",uz:"Qadr, asos, loyiqlik",en:"Worth or value.",ex:"That idea has little merit.",exT:"Bu fikrning asosi kam."},
+{w:"debate",lv:"B2",pos:"Verb",ipa:"/dɪˈbeɪt/",uz:"Muhokama qilmoq",en:"To argue about a topic.",ex:"Linguists debate this question.",exT:"Tilshunoslar bu savolni muhokama qiladi."},
+{w:"wholesale",lv:"C1",pos:"Adv",ipa:"/ˈhəʊl.seɪl/",uz:"Butunlay, to'liq",en:"Completely, on a large scale.",ex:"They refuted it wholesale.",exT:"Ular uni butunlay rad etishdi."},
+{w:"structure",lv:"B1",pos:"Noun",ipa:"/ˈstrʌk.tʃər/",uz:"Tuzilish, struktura",en:"The arrangement of parts.",ex:"Sentence structures vary.",exT:"Gap tuzilishlari farq qiladi."},
+{w:"instruction",lv:"B1",pos:"Noun",ipa:"/ɪnˈstrʌk.ʃən/",uz:"Ta'lim, ko'rsatma",en:"Teaching or directions.",ex:"Language instruction helps all ages.",exT:"Til ta'limi barcha yoshga yordam beradi."},
+{w:"tend",lv:"B2",pos:"Verb",ipa:"/tend/",uz:"Moyil bo'lmoq",en:"To be likely to do something.",ex:"Children tend to learn fast.",exT:"Bolalar tez o'rganishga moyil."},
+{w:"rigid",lv:"B2",pos:"Adj",ipa:"/ˈrɪdʒ.ɪd/",uz:"Qattiq, o'zgarmas",en:"Strict and not flexible.",ex:"Adults learn in rigid settings.",exT:"Kattalar qattiq sharoitda o'rganadi."},
+{w:"stake",lv:"B2",pos:"Noun",ipa:"/steɪk/",uz:"Xavf, qimor, manfaat",en:"Risk or something important at risk.",ex:"The stakes are higher for adults.",exT:"Kattalar uchun xavf yuqoriroq."},
+{w:"recall",lv:"B2",pos:"Verb",ipa:"/rɪˈkɔːl/",uz:"Eslamoq, xotirlamoq",en:"To remember something.",ex:"I can't recall his name.",exT:"Uning ismini eslay olmayman."},
+{w:"maintain",lv:"B2",pos:"Verb",ipa:"/meɪnˈteɪn/",uz:"Saqlab turmoq",en:"To keep at the same level.",ex:"Maintain your GPA.",exT:"GPA'ngizni saqlab turing."},
+{w:"horrified",lv:"B2",pos:"Adj",ipa:"/ˈhɒr.ɪ.faɪd/",uz:"Dahshatga tushgan",en:"Extremely shocked or scared.",ex:"I was horrified of mistakes.",exT:"Xatolardan dahshatga tushardim."},
+{w:"extension",lv:"B2",pos:"Noun",ipa:"/ɪkˈsten.ʃən/",uz:"Kengaytirish, davom",en:"An addition or continuation.",ex:"By extension, more successful.",exT:"Bu bilan, yanada muvaffaqiyatli."},
+{w:"fulfill",lv:"B2",pos:"Verb",ipa:"/fʊlˈfɪl/",uz:"Bajarmoq, amalga oshirmoq",en:"To complete or achieve.",ex:"Fulfill a requirement.",exT:"Talabni bajaring."},
+{w:"requirement",lv:"B2",pos:"Noun",ipa:"/rɪˈkwaɪə.mənt/",uz:"Talab",en:"Something needed or demanded.",ex:"A graduation requirement.",exT:"Bitiruv talabi."},
+{w:"invest",lv:"B2",pos:"Verb",ipa:"/ɪnˈvest/",uz:"Sarmoya kiritmoq, bag'ishlamoq",en:"To put effort or money into something.",ex:"Invest in your learning.",exT:"O'rganishingizga sarmoya kiriting."},
+{w:"trial and error",lv:"B2",pos:"Phrase",ipa:"/ˈtraɪ.əl ənd ˈer.ər/",uz:"Sinov va xato usuli",en:"Learning by trying and failing.",ex:"It takes trial and error.",exT:"Bu sinov va xato talab qiladi."},
+{w:"resource",lv:"B2",pos:"Noun",ipa:"/rɪˈzɔːs/",uz:"Manba, resurs",en:"Something useful you can use.",ex:"Find resources that work.",exT:"Ishlaydigan manbalarni toping."},
+{w:"addictive",lv:"B2",pos:"Adj",ipa:"/əˈdɪk.tɪv/",uz:"O'rgilib qoladigan, qaram",en:"Hard to stop using.",ex:"Apps can be addictive.",exT:"Ilovalar qaram bo'lishi mumkin."},
+{w:"gimmicky",lv:"C1",pos:"Adj",ipa:"/ˈɡɪm.ɪ.ki/",uz:"Hiyla-ishlatadigan, yuzaki",en:"Using tricks to attract attention.",ex:"Less gimmicky but researched.",exT:"Kamroq hiylali, lekin tadqiq qilingan."},
+{w:"rigorously",lv:"C1",pos:"Adv",ipa:"/ˈrɪɡ.ər.əs.li/",uz:"Qattiqqo'llik bilan, chuqur",en:"In a thorough and careful way.",ex:"Rigorously researched tools.",exT:"Chuqur tadqiq qilingan vositalar."},
+{w:"neglect",lv:"B2",pos:"Verb",ipa:"/nɪˈɡlekt/",uz:"E'tiborsiz qoldirmoq",en:"To fail to care for something.",ex:"Don't neglect books.",exT:"Kitoblarni e'tiborsiz qoldirmang."},
+{w:"narrative",lv:"B2",pos:"Noun",ipa:"/ˈnær.ə.tɪv/",uz:"Hikoya, rivoyat",en:"A story or account.",ex:"Easy-to-understand narratives.",exT:"Oson tushuniladigan hikoyalar."},
+{w:"periodically",lv:"B2",pos:"Adv",ipa:"/ˌpɪə.riˈɒd.ɪ.kli/",uz:"Vaqti-vaqti bilan",en:"From time to time.",ex:"Periodically look around.",exT:"Vaqti-vaqti bilan atrofga qarang."},
+{w:"label",lv:"B1",pos:"Verb",ipa:"/ˈleɪ.bəl/",uz:"Yorliq yopishtirmoq",en:"To mark with a label.",ex:"Label items around your home.",exT:"Uyingizdagi narsalarga yorliq yopishtiring."},
+{w:"aware",lv:"B1",pos:"Adj",ipa:"/əˈweər/",uz:"Xabardor",en:"Knowing about something.",ex:"Become aware of patterns.",exT:"Qoliplardan xabardor bo'ling."},
+{w:"express",lv:"B1",pos:"Verb",ipa:"/ɪkˈspres/",uz:"Ifodalamoq",en:"To show or say something.",ex:"Express your ideas clearly.",exT:"Fikrlaringizni aniq ifodalang."},
+{w:"connect",lv:"B1",pos:"Verb",ipa:"/kəˈnekt/",uz:"Bog'lamoq, ulamoq",en:"To join or link together.",ex:"Apps connect you with speakers.",exT:"Ilovalar sizni so'zlovchilar bilan bog'laydi."},
+{w:"fee",lv:"B2",pos:"Noun",ipa:"/fiː/",uz:"To'lov, haq",en:"A payment for a service.",ex:"For a small fee.",exT:"Kichik to'lov evaziga."},
+{w:"inherent",lv:"C1",pos:"Adj",ipa:"/ɪnˈhɪər.ənt/",uz:"Tug'ma, xos",en:"Existing as a natural part.",ex:"Inherent in these errors.",exT:"Bu xatolarga xos."},
+{w:"general",lv:"B1",pos:"Adj",ipa:"/ˈdʒen.ər.əl/",uz:"Umumiy, asosiy",en:"Affecting all or most.",ex:"Understand the general rules.",exT:"Umumiy qoidalarni tushuning."},
+{w:"suffix",lv:"B2",pos:"Noun",ipa:"/ˈsʌf.ɪks/",uz:"Qo'shimcha (so'z oxirida)",en:"Letters added to the end of a word.",ex:"'-ed' is a suffix.",exT:"'-ed' qo'shimchadir."},
+{w:"plural",lv:"B1",pos:"Adj",ipa:"/ˈplʊə.rəl/",uz:"Ko'plik",en:"More than one.",ex:"Add '-s' for plural.",exT:"Ko'plik uchun '-s' qo'shing."},
+{w:"misapply",lv:"C1",pos:"Verb",ipa:"/ˌmɪs.əˈplaɪ/",uz:"Noto'g'ri qo'llamoq",en:"To use incorrectly.",ex:"Kids misapply rules.",exT:"Bolalar qoidalarni noto'g'ri qo'llaydi."},
+{w:"pattern",lv:"B1",pos:"Noun",ipa:"/ˈpæt.ən/",uz:"Qolip, naqsh",en:"A repeated form or design.",ex:"Pick up language patterns.",exT:"Til qoliplarini o'zlashtiring."},
+{w:"novel",lv:"B2",pos:"Adj",ipa:"/ˈnɒv.əl/",uz:"Yangi, notanish",en:"New and unusual.",ex:"Use them in novel situations.",exT:"Ularni yangi vaziyatlarda ishlating."},
+{w:"miss the mark",lv:"C1",pos:"Phrase",ipa:"/mɪs ðə mɑːk/",uz:"Xato qilmoq, nishonga tegmaslik",en:"To fail to achieve the goal.",ex:"Sometimes you'll miss the mark.",exT:"Ba'zida xato qilasiz."},
+{w:"unknowingly",lv:"C1",pos:"Adv",ipa:"/ʌnˈnəʊ.ɪŋ.li/",uz:"Bilmasdan, o'zi sezmagan holda",en:"Without being aware.",ex:"Unknowingly stumble on errors.",exT:"Bilmasdan xatolarga duch kelmoq."},
+{w:"stumble",lv:"C1",pos:"Verb",ipa:"/ˈstʌm.bəl/",uz:"Qoqilmoq, xato qilmoq",en:"To trip or make a mistake.",ex:"Stumble on an irregular verb.",exT:"Noto'g'ri fe'lga qoqilmoq."},
+{w:"irregular",lv:"B2",pos:"Adj",ipa:"/ɪˈreɡ.jə.lər/",uz:"Noto'g'ri, tartibsiz",en:"Not following the usual pattern.",ex:"Irregular verbs are tricky.",exT:"Noto'g'ri fe'llar qiyin."},
+{w:"exception",lv:"B1",pos:"Noun",ipa:"/ɪkˈsep.ʃən/",uz:"Istisno",en:"Something that doesn't follow the rule.",ex:"Every rule has an exception.",exT:"Har bir qoidaning istisnosi bor."},
+{w:"fluent",lv:"B2",pos:"Adj",ipa:"/ˈfluː.ənt/",uz:"Erkin gapiradigan",en:"Able to speak easily and well.",ex:"Those who are fluent understand.",exT:"Erkin so'zlovchilar tushunadi."},
+{w:"hyper-focused",lv:"C1",pos:"Adj",ipa:"/ˌhaɪ.pəˈfəʊ.kəst/",uz:"Haddan tashqari diqqat jamlagan",en:"Extremely concentrated on something.",ex:"Don't be hyper-focused.",exT:"Haddan tashqari diqqat jamlamang."},
+{w:"intently",lv:"C1",pos:"Adv",ipa:"/ɪnˈtent.li/",uz:"Diqqat bilan, tikilib",en:"With great attention.",ex:"Don't stare intently at lists.",exT:"Ro'yxatlarga tikilib qaramang."},
+{w:"glance",lv:"B2",pos:"Verb",ipa:"/ɡlɑːns/",uz:"Ko'z tashlamoq",en:"To look quickly.",ex:"Glance over the words.",exT:"So'zlarga ko'z tashlang."},
+{w:"instrumental",lv:"B2",pos:"Adj",ipa:"/ˌɪn.strəˈmen.təl/",uz:"Cholg'u (musiqa)",en:"Music played by instruments, not voices.",ex:"Listen to instrumental music.",exT:"Cholg'u musiqasini tinglang."},
+{w:"devote",lv:"B2",pos:"Verb",ipa:"/dɪˈvəʊt/",uz:"Bag'ishlamoq",en:"To give time or effort to something.",ex:"Devote full attention.",exT:"To'liq diqqat bag'ishlang."},
+{w:"subtitle",lv:"B1",pos:"Noun",ipa:"/ˈsʌb.taɪ.təl/",uz:"Subtitr",en:"Text on screen translating speech.",ex:"Turn on subtitles.",exT:"Subtitrlarni yoqing."},
+{w:"stress",lv:"B1",pos:"Noun",ipa:"/stres/",uz:"Stress, zo'riqish",en:"Pressure or tension.",ex:"The less you stress, the more you learn.",exT:"Qancha kam stress bo'lsa, shuncha ko'p o'rganasiz."},
+{w:"reward",lv:"B1",pos:"Noun",ipa:"/rɪˈwɔːd/",uz:"Mukofot",en:"Something given for effort.",ex:"The rewards are profound.",exT:"Mukofotlar juda katta."},
+{w:"shield",lv:"B2",pos:"Verb",ipa:"/ʃiːld/",uz:"Himoya qilmoq",en:"To protect from harm.",ex:"Shielded against disorders.",exT:"Kasalliklardan himoyalangan."},
+{w:"disorder",lv:"B2",pos:"Noun",ipa:"/dɪsˈɔː.dər/",uz:"Kasallik, buzilish",en:"An illness or disruption.",ex:"Cognitive disorders.",exT:"Aqliy kasalliklar."},
+{w:"app",lv:"B1",pos:"Noun",ipa:"/æp/",uz:"Ilova",en:"A software application.",ex:"Language apps are useful.",exT:"Til ilovalari foydali."},
+{w:"poll",lv:"B2",pos:"Noun",ipa:"/pəʊl/",uz:"So'rovnoma",en:"A survey of opinions.",ex:"A poll by Babbel.",exT:"Babbel so'rovnomasi."},
+{w:"attractive",lv:"B1",pos:"Adj",ipa:"/əˈtræk.tɪv/",uz:"Jozibali",en:"Pleasing to look at.",ex:"Makes you seem more attractive.",exT:"Sizni yanada jozibali qiladi."},
+{w:"carry on",lv:"B2",pos:"Phrase",ipa:"/ˈkær.i ɒn/",uz:"Davom ettirmoq",en:"To continue doing something.",ex:"Carry on a conversation.",exT:"Suhbatni davom ettiring."},
+{w:"achieve",lv:"B1",pos:"Verb",ipa:"/əˈtʃiːv/",uz:"Erishmoq",en:"To succeed in doing something.",ex:"Few achieve this.",exT:"Kamchilik bunga erishadi."},
+{w:"decent",lv:"B2",pos:"Adj",ipa:"/ˈdiː.sənt/",uz:"Yaxshi, munosib",en:"Of acceptable quality.",ex:"There are decent answers.",exT:"Munosib javoblar bor."},
+{w:"magical",lv:"B2",pos:"Adj",ipa:"/ˈmædʒ.ɪ.kəl/",uz:"Sehrli",en:"Having special power.",ex:"No magical point exists.",exT:"Sehrli nuqta yo'q."},
+{w:"impossible",lv:"B1",pos:"Adj",ipa:"/ɪmˈpɒs.ə.bəl/",uz:"Imkonsiz",en:"Not able to happen.",ex:"It's not impossible to learn.",exT:"O'rganish imkonsiz emas."},
+{w:"process",lv:"B1",pos:"Verb",ipa:"/ˈprəʊ.ses/",uz:"Qayta ishlamoq, tushunmoq",en:"To handle or understand information.",ex:"Process sentence structures.",exT:"Gap tuzilishlarini qayta ishlash."},
+{w:"native",lv:"B2",pos:"Adj",ipa:"/ˈneɪ.tɪv/",uz:"Ona tili, tug'ma",en:"Belonging naturally to a place.",ex:"Native speakers.",exT:"Ona tilida so'zlovchilar."},
+{w:"separate",lv:"B1",pos:"Adj",ipa:"/ˈsep.ər.ət/",uz:"Alohida",en:"Not connected.",ex:"Separate research found this.",exT:"Alohida tadqiqot buni topdi."},
+{w:"affect",lv:"B2",pos:"Verb",ipa:"/əˈfekt/",uz:"Ta'sir qilmoq",en:"To make a change in something.",ex:"Instruction affects adults too.",exT:"Ta'lim kattalarga ham ta'sir qiladi."},
+{w:"effort",lv:"B1",pos:"Noun",ipa:"/ˈef.ət/",uz:"Harakat, kuch",en:"Physical or mental energy used.",ex:"Without much effort.",exT:"Ko'p harakatsiz."},
+{w:"contrast",lv:"B2",pos:"Noun",ipa:"/ˈkɒn.trɑːst/",uz:"Qarama-qarshilik, farq",en:"A clear difference.",ex:"By contrast, adults learn differently.",exT:"Aksincha, kattalar boshqacha o'rganadi."},
+{w:"academic",lv:"B2",pos:"Adj",ipa:"/ˌæk.əˈdem.ɪk/",uz:"Akademik, o'quv",en:"Related to education and study.",ex:"In academic settings.",exT:"Akademik sharoitlarda."},
+{w:"setting",lv:"B2",pos:"Noun",ipa:"/ˈset.ɪŋ/",uz:"Sharoit, muhit",en:"The place or environment.",ex:"Rigid academic settings.",exT:"Qattiq akademik sharoitlar."},
+{w:"pressure",lv:"B1",pos:"Noun",ipa:"/ˈpreʃ.ər/",uz:"Bosim",en:"A feeling of stress or force.",ex:"Pressure to maintain grades.",exT:"Baholarni saqlash bosimi."},
+{w:"grade point average",lv:"B2",pos:"Phrase",ipa:"/ɡreɪd pɔɪnt ˈæv.ər.ɪdʒ/",uz:"O'rtacha baho (GPA)",en:"The average of all grades.",ex:"Maintain her grade point average.",exT:"O'rtacha bahosini saqlab turish."},
+{w:"motivation",lv:"B1",pos:"Noun",ipa:"/ˌməʊ.tɪˈveɪ.ʃən/",uz:"Motivatsiya, turtki",en:"The reason for acting.",ex:"Find your motivation.",exT:"Motivatsiyangizni toping."},
+{w:"grand",lv:"B2",pos:"Adj",ipa:"/ɡrænd/",uz:"Katta, ulug'vor",en:"Large and impressive.",ex:"A grand vacation in Spain.",exT:"Ispaniyada katta ta'til."},
+{w:"couch",lv:"B1",pos:"Noun",ipa:"/kaʊtʃ/",uz:"Divan",en:"A long soft seat for several people.",ex:"On your couch watching TV.",exT:"Divanda televizor ko'rib."},
+{w:"soap opera",lv:"B2",pos:"Noun",ipa:"/ˈsəʊp ˌɒp.ər.ə/",uz:"Serial (teleserial)",en:"A TV drama series.",ex:"Watching Spanish soap operas.",exT:"Ispan seriallarini ko'rish."},
+{w:"trial",lv:"B2",pos:"Noun",ipa:"/ˈtraɪ.əl/",uz:"Sinov",en:"A test of something.",ex:"Trial and error.",exT:"Sinov va xato."},
+{w:"excellent",lv:"B1",pos:"Adj",ipa:"/ˈek.səl.ənt/",uz:"Ajoyib",en:"Extremely good.",ex:"Excellent textbooks.",exT:"Ajoyib darsliklar."},
+{w:"workbook",lv:"B2",pos:"Noun",ipa:"/ˈwɜːk.bʊk/",uz:"Mashq daftari",en:"A book with exercises.",ex:"Workbooks with answer keys.",exT:"Javob kalitli mashq daftarlari."},
+{w:"vocabulary",lv:"B1",pos:"Noun",ipa:"/vəˈkæb.jə.lər.i/",uz:"Lug'at, so'z boyligi",en:"All the words known.",ex:"Simple vocabulary.",exT:"Oddiy so'z boyligi."},
+{w:"comprehension",lv:"B2",pos:"Noun",ipa:"/ˌkɒm.prɪˈhen.ʃən/",uz:"Tushunish",en:"The ability to understand.",ex:"Reading comprehension.",exT:"O'qib tushunish."},
+{w:"impose",lv:"B2",pos:"Verb",ipa:"/ɪmˈpəʊz/",uz:"Yuklamoq, majburlamoq",en:"To force something on someone.",ex:"Self-imposed homework.",exT:"O'z-o'ziga yuklangan uy vazifasi."},
+{w:"delight",lv:"B2",pos:"Noun",ipa:"/dɪˈlaɪt/",uz:"Zavq, rohat",en:"Great pleasure.",ex:"It's a delight to read.",exT:"O'qish rohatdir."},
+{w:"profoundly",lv:"C1",pos:"Adv",ipa:"/prəˈfaʊnd.li/",uz:"Chuqur tarzda",en:"Deeply or intensely.",ex:"The rewards are profoundly important.",exT:"Mukofotlar chuqur ahamiyatga ega."},
+{w:"attempt",lv:"B2",pos:"Verb",ipa:"/əˈtempt/",uz:"Harakat qilmoq, urinmoq",en:"To try to do something.",ex:"Few attempt this.",exT:"Kamchilik bunga harakat qiladi."},
+{w:"pressure",lv:"B1",pos:"Noun",ipa:"/ˈpreʃ.ər/",uz:"Bosim",en:"Stress or force.",ex:"Pressure to maintain grades.",exT:"Baholarni saqlash bosimi."},
+{w:"sincerely",lv:"B2",pos:"Adv",ipa:"/sɪnˈsɪə.li/",uz:"Chin dildan",en:"In a genuine way.",ex:"Sincerely invested in learning.",exT:"O'rganishga chin dildan sarmoya kiritgan."},
+{w:"sustain",lv:"B2",pos:"Verb",ipa:"/səˈsteɪn/",uz:"Qo'llab-quvvatlamoq, davom ettirmoq",en:"To keep something going over time.",ex:"Intrinsic interest sustains effort.",exT:"Ichki qiziqish harakatni davom ettiradi."}
+];
+
+/* ============================================================
+   FLASHCARDS
+   ============================================================ */
+const SK_KNOWN='vocabKnown';
+let known=[];
+try{ known=JSON.parse(localStorage.getItem(SK_KNOWN)||'[]'); }catch{ known=[]; }
+
+let queue=[]; let current=null; let flipped=false;
+
+function initQueue(){
+  queue=VOCAB.map((_,i)=>i).filter(i=>!known.includes(i));
+  if(queue.length===0){showEmpty();return;}
+  hideEmpty(); nextCard();
+}
+function nextCard(){
+  if(queue.length===0){showEmpty();return;}
+  current={...VOCAB[queue[0]],_idx:queue[0]};
+  renderCard();
+}
+function renderCard(){
+  flipped=false;
+  $('#flashcard').classList.remove('flipped');
+  $('#fcWord').textContent=current.w.toUpperCase();
+  $('#fcIpa').textContent=current.ipa;
+  $('#fcLevel').textContent=current.lv;
+  $('#fcPos').textContent=current.pos;
+  $('#fcLevelBack').textContent=current.lv;
+  $('#fcPosBack').textContent=current.pos;
+  $('#fcUz').textContent=current.uz;
+  $('#fcEn').textContent=current.en;
+  $('#fcEx').innerHTML=current.ex+'<small>'+current.exT+'</small>';
+  $('#cardIndex').textContent=Math.min(known.length+1,VOCAB.length);
+  $('#cardTotal').textContent=VOCAB.length;
+  $('#cardLevelBadge').textContent='Level '+current.lv;
+  updateStats();
+}
+function flipCard(){flipped=!flipped;$('#flashcard').classList.toggle('flipped',flipped);}
+function markKnown(){
+  if(!current)return;
+  if(!known.includes(current._idx)){known.push(current._idx);localStorage.setItem(SK_KNOWN,JSON.stringify(known));}
+  toast('✓ Marked as known'); queue.shift(); updateStats();
+  if(queue.length===0){showEmpty();return;} nextCard();
+}
+function markAgain(){
+  if(!current)return;
+  const item=queue.shift(); queue.push(item); toast('↻ Will review again'); nextCard();
+}
+function updateStats(){
+  $('#statKnown').textContent=known.length;
+  $('#statRemain').textContent=VOCAB.length-known.length;
+  $('#statTotal').textContent=VOCAB.length;
+  $('#vocabProgress').style.width=(known.length/VOCAB.length)*100+'%';
+}
+function showEmpty(){$('#cardArea').style.display='none';$('#vocabEmpty').style.display='block';$('#emptyTotal').textContent=VOCAB.length;}
+function hideEmpty(){$('#cardArea').style.display='block';$('#vocabEmpty').style.display='none';}
+
+$('#flashcard').onclick=flipCard;
+$('#flashcard').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flipCard();}};
+$('#flipBtn').onclick=flipCard;
+$('#knowBtn').onclick=markKnown;
+$('#againBtn').onclick=markAgain;
+$('#resetVocab').onclick=()=>{if(!confirm('Restart all flashcards? Progress will be cleared.'))return;
+  known=[];localStorage.setItem(SK_KNOWN,'[]');initQueue();toast('Restarted');};
+
+/* ============================================================
+   WORD LIST
+   ============================================================ */
+function renderWordList(filter='all'){
+  const grid=$('#wlGrid');
+  const items=VOCAB.filter(v=>filter==='all'||v.lv===filter);
+  grid.innerHTML=items.map(v=>`
+    <div class="wl-item">
+      <div class="wl-top">
+        <span class="wl-word">${v.w}</span>
+        <span class="wl-lv">${v.lv}</span>
+      </div>
+      <div class="wl-ipa">${v.ipa} · ${v.pos}</div>
+      <div class="wl-uz">${v.uz}</div>
+    </div>
+  `).join('');
+  $('#wlCount').textContent=`Showing ${items.length} of ${VOCAB.length} words`;
+}
+$$('.filter-btn').forEach(btn=>{
+  btn.onclick=()=>{$$('.filter-btn').forEach(b=>b.classList.toggle('active',b===btn));
+    renderWordList(btn.dataset.lv);};
+});
+renderWordList();
+
+/* ============================================================
+   QUIZ (10 questions)
+   ============================================================ */
+const QUIZ = [
+  {
+    q:"What does Dulcie Shoener do every day on her smartphone?",
+    opts:["Watches Spanish soap operas","Does German lessons","Reads English books","Listens to instrumental music"],
+    a:1,
+    expl:"She has done daily German lessons for more than two years."
+  },
+  {
+    q:"According to the article, which benefit is NOT mentioned for language learners?",
+    opts:["Improved memory and focus","Better multitasking ability","Higher income and salary","Protection against cognitive disorders"],
+    a:2,
+    expl:"Income is not mentioned. Memory, multitasking, and cognitive protection are all listed."
+  },
+  {
+    q:"What percentage of American university students study a language other than English?",
+    opts:["1%","7%","15%","25%"],
+    a:1,
+    expl:"The article says just 7 percent of university students study another language."
+  },
+  {
+    q:"What did newer research at the University of Kansas show?",
+    opts:["Adults cannot learn new languages","Children learn faster than adults","Adult beginners can process sentence structures like native speakers","Only young children can become bilingual"],
+    a:2,
+    expl:"Adult learners—even as beginners—could process sentence structures much like native speakers."
+  },
+  {
+    q:"According to the article, why do children pick up languages easily?",
+    opts:["Their brains are younger","Because of how they learn — by listening naturally","They study harder than adults","They have better teachers"],
+    a:1,
+    expl:"It has more to do with HOW they learn (naturally, by listening) than their age."
+  },
+  {
+    q:"What is an 'extrinsic motivator' according to linguists?",
+    opts:["Personal joy in learning","A good grade or graduation requirement","Curiosity about culture","Natural talent"],
+    a:1,
+    expl:"Extrinsic motivators are external, like grades or requirements."
+  },
+  {
+    q:"What does the article suggest about making mistakes?",
+    opts:["Avoid them at all costs","They indicate you can't learn","Even fluent speakers still understand you when you falter","Only children should make mistakes"],
+    a:2,
+    expl:"Even when you falter, those who are fluent should still understand what you mean."
+  },
+  {
+    q:"What does 'Try less' tip recommend?",
+    opts:["Give up if it's hard","Don't be hyper-focused; relax to absorb patterns","Study only in the morning","Avoid listening to music"],
+    a:1,
+    expl:"You're more receptive to language patterns when you aren't hyper-focused on learning them."
+  },
+  {
+    q:"Which app is mentioned as making learning 'addictive'?",
+    opts:["Rosetta Stone","Pimsleur","Duolingo","Italki"],
+    a:2,
+    expl:"Duolingo and Babbel 'gamify your learning' and can feel addictive."
+  },
+  {
+    q:"What is the main message of the article?",
+    opts:["Only children can learn languages","It's too late to learn a language as an adult","Adults can learn languages effectively with the right approach","Language learning is impossible without native speakers"],
+    a:2,
+    expl:"The article argues it is NOT too late — adults can learn languages effectively with the right motivation and methods."
+  }
+];
+
+const quizItemsEl=$('#quizItems');
+const letters=['A','B','C','D'];
+let answers=Array(QUIZ.length).fill(null);
+
+function renderQuiz(){
+  quizItemsEl.innerHTML=QUIZ.map((q,qi)=>`
+    <div class="q-item" data-q="${qi}">
+      <div class="q-num">Question ${qi+1} of ${QUIZ.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="q-options">
+        ${q.opts.map((o,oi)=>`
+          <label class="q-opt" data-oi="${oi}">
+            <input type="radio" name="q${qi}" value="${oi}">
+            <span class="letter">${letters[oi]}</span>
+            <span>${o}</span>
+          </label>
+        `).join('')}
+      </div>
+      <div class="q-feedback" id="fb${qi}"></div>
+    </div>
+  `).join('');
+
+  quizItemsEl.querySelectorAll('.q-opt').forEach(opt=>{
+    opt.onclick=()=>{
+      const qItem=opt.closest('.q-item');
+      if(qItem.classList.contains('locked'))return;
+      const qi=+qItem.dataset.q, oi=+opt.dataset.oi;
+      answers[qi]=oi;
+      qItem.querySelectorAll('.q-opt').forEach(o=>o.classList.remove('selected'));
+      opt.classList.add('selected');
+    };
+  });
+}
+renderQuiz();
+
+function lockQuiz(lock){
+  quizItemsEl.querySelectorAll('.q-item').forEach(qi=>{
+    qi.classList.toggle('locked',lock);
+    qi.querySelectorAll('.q-opt').forEach(o=>o.classList.toggle('locked',lock));
+  });
+}
+
+function checkQuiz(){
+  if(answers.some(a=>a===null)){
+    toast('Please answer all questions first');
+    return;
+  }
+  let score=0;
+  QUIZ.forEach((q,qi)=>{
+    const qItem=quizItemsEl.querySelector(`.q-item[data-q="${qi}"]`);
+    const opts=qItem.querySelectorAll('.q-opt');
+    opts.forEach((o,oi)=>{
+      o.classList.remove('selected');
+      if(oi===q.a)o.classList.add('correct');
+      if(oi===answers[qi]&&oi!==q.a)o.classList.add('wrong');
+    });
+    if(answers[qi]===q.a)score++;
+    const fb=$('#fb'+qi);
+    fb.className='q-feedback show '+(answers[qi]===q.a?'ok':'bad');
+    fb.textContent=(answers[qi]===q.a?'✓ Correct — ':'✗ Correct answer: '+letters[q.a]+' — ')+q.expl;
+  });
+  lockQuiz(true);
+  const res=$('#quizResult');
+  $('#quizScore').textContent=score+'/'+QUIZ.length;
+  const pct=(score/QUIZ.length)*100;
+  let msg;
+  if(pct===100)msg='🏆 Perfect score! You fully understood the article.';
+  else if(pct>=80)msg='🌟 Excellent! You have a strong grasp of the text.';
+  else if(pct>=60)msg='👍 Good job! Review the missed sections and try again.';
+  else if(pct>=40)msg='📖 Not bad. Re-read the article and attempt once more.';
+  else msg='💪 Keep working — re-read the article and try again!';
+  $('#quizMsg').textContent=msg;
+  res.classList.add('show');
+  res.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function resetQuiz(){
+  answers=Array(QUIZ.length).fill(null);
+  $('#quizResult').classList.remove('show');
+  renderQuiz();
+  lockQuiz(false);
+  $('#quiz').scrollIntoView({behavior:'smooth'});
+}
+
+$('#quizSubmit').onclick=checkQuiz;
+$('#quizReset').onclick=resetQuiz;
+
+/* ============================================================
+   KEYBOARD SHORTCUTS
+   ============================================================ */
+addEventListener('keydown',e=>{
+  if(e.target.matches('input,textarea'))return;
+  const vocabInView=$('#vocab').getBoundingClientRect();
+  const vocabVisible=vocabInView.top<innerHeight&&vocabInView.bottom>0;
+  if(vocabVisible){
+    const k=e.key.toLowerCase();
+    if(k===' '){e.preventDefault();flipCard();}
+    if(k==='k')markKnown();
+    if(k==='a')markAgain();
+  }
+  const k=e.key.toLowerCase();
+  if(k==='d')themeBtn.click();
+  if(k==='r')$('#readBtn').click();
+  if(k==='s')speakBtn.click();
+  if(k==='p'){e.preventDefault();window.print();}
+  if(k==='='||k==='+')$('#fontPlus').click();
+  if(k==='-')$('#fontMinus').click();
+});
+
+/* Boot */
+initQueue();
+updateProgress();
+</script>
+
+<style>
+/* ===== V2 LEARNING WORKSPACE ===== */
+.v2-wrap{max-width:1180px;margin:0 auto 80px;padding:0 24px;font-family:var(--font-sans)}
+.v2-shell{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:clamp(20px,4vw,42px);box-shadow:var(--shadow)}
+.v2-eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:800}
+.v2-title{font:700 clamp(1.8rem,4vw,2.5rem)/1.1 var(--font-serif);margin:8px 0 10px;letter-spacing:-.7px}
+.v2-intro{font-size:14px;color:var(--ink-muted);max-width:720px}
+.v2-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 22px;border-bottom:1px solid var(--rule);padding-bottom:12px}
+.v2-tab,.v2-btn{border:1px solid var(--rule);background:var(--bg);color:var(--ink-soft);border-radius:9px;padding:10px 14px;font:600 13px var(--font-sans);cursor:pointer;transition:.2s}
+.v2-tab.active,.v2-btn.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.v2-tab:hover,.v2-btn:hover{border-color:var(--accent);color:var(--accent)}.v2-tab.active:hover,.v2-btn.primary:hover{color:white}
+.v2-panel{display:none}.v2-panel.active{display:block}
+.v2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.v2-stat{border:1px solid var(--rule);border-radius:10px;padding:16px;background:var(--bg)}
+.v2-stat b{display:block;font:700 1.65rem var(--font-sans);color:var(--accent)}.v2-stat span{font-size:12px;color:var(--ink-muted)}
+.v2-card{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:18px;margin:14px 0}
+.v2-card h3{font:700 1.15rem var(--font-serif);margin-bottom:8px}.v2-muted{font-size:13px;color:var(--ink-muted)}
+.v2-field{width:100%;padding:11px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink);font:14px var(--font-sans);margin:7px 0 12px}
+.v2-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.v2-tag{display:inline-block;border-radius:30px;padding:4px 9px;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:700;margin:3px 4px 3px 0}
+.v2-word{font:700 1.8rem var(--font-serif);margin:4px 0}.v2-definition{font-size:14px;line-height:1.6;color:var(--ink-soft)}
+.v2-feedback{min-height:22px;font-size:13px;margin-top:10px;color:var(--ok)}
+.v2-question{padding:16px 0;border-bottom:1px solid var(--rule)}.v2-question:last-child{border:0}.v2-question p{font-weight:650;margin-bottom:10px}
+.v2-option{display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-size:14px;cursor:pointer}.v2-option input{margin-top:4px;accent-color:var(--accent)}
+.v2-writing{min-height:170px;resize:vertical;line-height:1.6}.v2-meter{height:8px;background:var(--rule);border-radius:30px;overflow:hidden;margin:8px 0}.v2-meter span{display:block;height:100%;background:var(--accent);width:0;transition:.2s}
+.v2-checklist{display:grid;gap:8px;margin:12px 0}.v2-checklist label{font-size:13px;display:flex;gap:8px;align-items:flex-start}.v2-checklist input{accent-color:var(--accent);margin-top:3px}
+.v2-prompt{font:600 1.25rem/1.45 var(--font-serif);padding:18px;background:var(--accent-soft);border-radius:10px;margin:12px 0}
+.v2-note{font-size:12px;color:var(--ink-muted);line-height:1.55;margin-top:12px}
+@media(max-width:640px){.v2-wrap{padding:0 14px}.v2-shell{padding:20px 15px}.v2-tabs{gap:6px}.v2-tab{padding:9px 10px;font-size:12px}}
+</style>
+<section class="v2-wrap" id="learning-v2">
+ <div class="v2-shell">
+  <div class="v2-eyebrow">Learning system · Version 2.0</div>
+  <h2 class="v2-title">Turn reading into real English skills.</h2>
+  <p class="v2-intro">A practical workspace built around this article: learn vocabulary in context, review it over time, practise IELTS-style reading, analyse grammar, and produce your own English. Your progress is saved in this browser on this device.</p>
+  <div class="v2-tabs" role="tablist" aria-label="Learning workspace">
+   <button class="v2-tab active" data-v2="dashboard" role="tab" aria-selected="true">Overview</button>
+   <button class="v2-tab" data-v2="smart" role="tab" aria-selected="false">Smart review</button>
+   <button class="v2-tab" data-v2="ielts" role="tab" aria-selected="false">IELTS practice</button>
+   <button class="v2-tab" data-v2="grammar" role="tab" aria-selected="false">Grammar lab</button>
+   <button class="v2-tab" data-v2="writing" role="tab" aria-selected="false">Writing</button>
+   <button class="v2-tab" data-v2="speaking" role="tab" aria-selected="false">Speaking</button>
+  </div>
+  <div class="v2-panel active" id="v2-dashboard">
+   <div class="v2-grid">
+    <div class="v2-stat"><b id="v2-learned">0</b><span>Vocabulary items reviewed</span></div>
+    <div class="v2-stat"><b id="v2-due">0</b><span>Words due for review today</span></div>
+    <div class="v2-stat"><b id="v2-quiz">—</b><span>Latest IELTS practice score</span></div>
+    <div class="v2-stat"><b id="v2-words">0</b><span>Words in your writing draft</span></div>
+   </div>
+   <div class="v2-card"><h3>Suggested study sequence</h3><p class="v2-definition">1. Read one section without translation. 2. Check unfamiliar vocabulary in context. 3. Review due flashcards. 4. Answer the reading questions and explain your evidence. 5. Analyse one sentence. 6. Write or speak using at least three new expressions.</p></div>
+   <p class="v2-note">Progress is stored with localStorage. It stays in this browser and may not transfer to another device or browser. Clearing site data can erase it.</p>
+  </div>
+  <div class="v2-panel" id="v2-smart">
+   <div class="v2-row" style="justify-content:space-between"><div><div class="v2-eyebrow">Spaced repetition</div><h3 class="v2-title" style="font-size:1.7rem">Review what is due</h3></div><span class="v2-tag" id="v2-queue-label">Loading queue</span></div>
+   <div class="v2-card" id="v2-review-card"><div class="v2-muted" id="v2-review-count">Card 0</div><div class="v2-word" id="v2-review-word">Loading…</div><div class="v2-muted" id="v2-review-ipa"></div><div id="v2-review-answer" hidden><p class="v2-definition" id="v2-review-meaning"></p><p class="v2-definition" id="v2-review-example" style="font-style:italic"></p><div id="v2-review-relations"></div></div></div>
+   <div class="v2-row"><button class="v2-btn" id="v2-reveal">Show meaning</button><button class="v2-btn" id="v2-again">Again · 1 day</button><button class="v2-btn" id="v2-hard">Hard · 3 days</button><button class="v2-btn primary" id="v2-good">Good · 7 days</button><button class="v2-btn" id="v2-easy">Easy · 14 days</button></div>
+   <div class="v2-feedback" id="v2-review-feedback" aria-live="polite"></div>
+   <p class="v2-note">Intervals are a simple starter schedule, not a scientifically calibrated estimate of memory. Choose honestly: if you cannot recall a word without looking, select “Again”.</p>
+  </div>
+  <div class="v2-panel" id="v2-ielts">
+   <div class="v2-eyebrow">Reading skills</div><h3 class="v2-title" style="font-size:1.7rem">IELTS-style mini practice</h3>
+   <p class="v2-muted">Questions are based on the supplied article, not official IELTS questions.</p>
+   <div id="v2-questions">
+    <div class="v2-question"><p>1. TRUE / FALSE / NOT GIVEN: The article says that adults can never process new-language sentence structures in a native-like way.</p><label class="v2-option"><input type="radio" name="v2q0" value="T"> TRUE</label><label class="v2-option"><input type="radio" name="v2q0" value="F"> FALSE</label><label class="v2-option"><input type="radio" name="v2q0" value="N"> NOT GIVEN</label></div>
+    <div class="v2-question"><p>2. TRUE / FALSE / NOT GIVEN: The article says children learn partly by listening to people and media around them.</p><label class="v2-option"><input type="radio" name="v2q1" value="T"> TRUE</label><label class="v2-option"><input type="radio" name="v2q1" value="F"> FALSE</label><label class="v2-option"><input type="radio" name="v2q1" value="N"> NOT GIVEN</label></div>
+    <div class="v2-question"><p>3. Choose the best heading for the “Don’t sweat your mistakes” tip.</p><label class="v2-option"><input type="radio" name="v2q2" value="A"> A. Errors can reveal developing understanding</label><label class="v2-option"><input type="radio" name="v2q2" value="B"> B. Memorise every irregular verb first</label><label class="v2-option"><input type="radio" name="v2q2" value="C"> C. Avoid speaking until you are fluent</label></div>
+    <div class="v2-question"><p>4. Complete the phrase from the article: The most successful students are often ______ motivated.</p><input class="v2-field" id="v2q3" placeholder="One word"></div>
+    <div class="v2-question"><p>5. What is the central argument of the article?</p><label class="v2-option"><input type="radio" name="v2q4" value="A"> A. Only children can become bilingual.</label><label class="v2-option"><input type="radio" name="v2q4" value="B"> B. Adults can learn when motivation and methods support them.</label><label class="v2-option"><input type="radio" name="v2q4" value="C"> C. Apps are the only effective learning tools.</label></div>
+   </div>
+   <div class="v2-row"><button class="v2-btn primary" id="v2-check-ielts">Check answers</button><button class="v2-btn" id="v2-reset-ielts">Reset</button></div><div class="v2-feedback" id="v2-ielts-result" aria-live="polite"></div>
+  </div>
+  <div class="v2-panel" id="v2-grammar">
+   <div class="v2-eyebrow">Sentence analysis</div><h3 class="v2-title" style="font-size:1.7rem">Grammar lab</h3>
+   <div class="v2-card"><span class="v2-tag">Complex sentence</span><h3>Although children often misapply these rules, they pick up on the patterns and use them in novel situations.</h3><p class="v2-definition"><b>Although</b> introduces a subordinate concessive clause. The main clause is “they pick up on the patterns and use them in novel situations.”</p><p class="v2-definition"><b>Subject:</b> children / they · <b>Verbs:</b> misapply / pick up / use · <b>Object:</b> these rules / the patterns / them.</p><p class="v2-definition"><b>Meaning:</b> Bolalar bu qoidalarni ko‘pincha noto‘g‘ri qo‘llashsa-da, qoliplarni anglab, ularni yangi vaziyatlarda ishlatadilar.</p></div>
+   <div class="v2-card"><span class="v2-tag">Contrast linker</span><h3>By contrast, adults tend to learn in rigid academic settings.</h3><p class="v2-definition"><b>By contrast</b> = aksincha / taqqoslaganda. It introduces a contrasting idea. It is commonly followed by a comma at the beginning of a sentence.</p></div>
+   <div class="v2-card"><span class="v2-tag">Relative clause</span><h3>Resources that work best for you</h3><p class="v2-definition"><b>that work best for you</b> describes “resources”. It is a defining relative clause: it tells us which resources.</p></div>
+   <p class="v2-note">Try to identify the subject, finite verb, conjunction and clause boundary yourself before reading each explanation.</p>
+  </div>
+  <div class="v2-panel" id="v2-writing">
+   <div class="v2-eyebrow">Writing practice</div><h3 class="v2-title" style="font-size:1.7rem">Write a short response</h3>
+   <div class="v2-card"><h3>Task</h3><p class="v2-definition">Some people believe that adults find it difficult to learn a new language. To what extent do you agree or disagree? Write 120–180 words and use ideas from the article plus your own reasoning.</p><p class="v2-muted">This is a practice prompt, not an official IELTS task.</p></div>
+   <textarea id="v2-writing-text" class="v2-field v2-writing" placeholder="Write your response in English here…"></textarea>
+   <div class="v2-row" style="justify-content:space-between"><span class="v2-muted"><b id="v2-writing-count">0</b> words</span><span class="v2-muted" id="v2-writing-status">Saved locally as you type</span></div><div class="v2-meter"><span id="v2-writing-meter"></span></div>
+   <div class="v2-checklist"><label><input type="checkbox"> I clearly answered the question.</label><label><input type="checkbox"> I included a clear topic sentence.</label><label><input type="checkbox"> I supported my ideas with reasons or examples.</label><label><input type="checkbox"> I used linking words accurately.</label><label><input type="checkbox"> I checked verb tense, articles and subject–verb agreement.</label></div>
+   <button class="v2-btn" id="v2-clear-writing">Clear draft</button><p class="v2-note">The draft is saved only in this browser. No automatic AI grading is performed; use the checklist as a self-review guide.</p>
+  </div>
+  <div class="v2-panel" id="v2-speaking">
+   <div class="v2-eyebrow">Speaking practice</div><h3 class="v2-title" style="font-size:1.7rem">Speak from ideas, not memorised scripts</h3>
+   <div class="v2-card"><div class="v2-muted">PART 1 · Short answer</div><div class="v2-prompt" id="v2-speaking-prompt">Why are you learning English?</div><button class="v2-btn" id="v2-next-prompt">Next prompt</button></div>
+   <div class="v2-card"><h3>Self-evaluation</h3><p class="v2-muted">After speaking aloud, assess your attempt honestly.</p><div class="v2-checklist"><label><input type="checkbox"> I answered the question directly.</label><label><input type="checkbox"> I added a reason or example.</label><label><input type="checkbox"> I spoke in complete sentences.</label><label><input type="checkbox"> I noticed and corrected at least one mistake.</label></div><label class="v2-muted" for="v2-speaking-notes">Words or mistakes to review</label><textarea id="v2-speaking-notes" class="v2-field" rows="3" placeholder="Write brief notes…"></textarea><button class="v2-btn primary" id="v2-save-speaking">Save speaking notes</button><span class="v2-feedback" id="v2-speaking-status" aria-live="polite"></span></div>
+  </div>
+ </div>
+</section>
+<script>
+(()=>{
+ 'use strict';
+ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+ const KEY='languageReaderV2';
+ let state={reviews:{},latestScore:null,writing:'',speakingNotes:''};
+ try{state={...state,...JSON.parse(localStorage.getItem(KEY)||'{}')};}catch{}
+ const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+ const today=()=>new Date().toISOString().slice(0,10);
+ const addDays=(n)=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+ // Fix the original language toggle: English view now displays the actual English article.
+ const trEn=$('#tr-en'), mainArticle=$('#top');
+ if(trEn&&mainArticle){const clone=mainArticle.cloneNode(true);clone.querySelectorAll('.byline,.source').forEach(n=>n.remove());trEn.innerHTML=clone.innerHTML;}
+ // Correct the original TTS button's misleading pause behaviour: pause/resume where supported.
+ const speechBtn=$('#speakBtn');
+ if(speechBtn&&('speechSynthesis'in window)){
+   speechBtn.onclick=()=>{const synth=window.speechSynthesis;
+     if(synth.speaking&&!synth.paused){synth.pause();speechBtn.classList.add('active');if(typeof toast==='function')toast('Paused');return;}
+     if(synth.paused){synth.resume();speechBtn.classList.add('active');if(typeof toast==='function')toast('Resumed');return;}
+     const text=(mainArticle?.innerText||'').replace(/\s+/g,' ').trim();if(!text)return;
+     const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.9;u.onend=()=>speechBtn.classList.remove('active');u.onerror=()=>speechBtn.classList.remove('active');synth.speak(u);speechBtn.classList.add('active');
+   };
+ }
+ // Tabs
+ $$('.v2-tab').forEach(b=>b.addEventListener('click',()=>{$$('.v2-tab').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-selected',x===b?'true':'false')});$$('.v2-panel').forEach(p=>p.classList.toggle('active',p.id==='v2-'+b.dataset.v2));}));
+ // Vocabulary metadata: entries are authored where relations are reliable; otherwise clearly marked.
+ const relations={
+  acquire:{syn:['obtain','gain','develop'],ant:['lose','give up'],col:['acquire a skill','acquire knowledge','acquire a language']},
+  proficient:{syn:['skilled','competent','capable'],ant:['unskilled','inexperienced'],col:['proficient in English','highly proficient','become proficient']},
+  immerse:{syn:['involve','engage deeply'],ant:['withdraw','disengage'],col:['immerse yourself in','language immersion','fully immersed']},
+  motivation:{syn:['drive','incentive','enthusiasm'],ant:['discouragement','apathy'],col:['strong motivation','intrinsic motivation','motivation to learn']},
+  profound:{syn:['deep','significant','far-reaching'],ant:['slight','superficial','minor'],col:['profound impact','profound effect','profound change']},
+  conventional:{syn:['traditional','usual','customary'],ant:['unconventional','innovative'],col:['conventional approach','conventional wisdom']},
+  feat:{syn:['achievement','accomplishment','success'],ant:['failure'],col:['remarkable feat','difficult feat','accomplish a feat']},
+  debate:{syn:['discuss','argue','deliberate'],ant:['agree','settle'],col:['heated debate','debate an issue','widely debated']},
+  structure:{syn:['arrangement','framework','organization'],ant:['disorder','chaos'],col:['sentence structure','grammatical structure','complex structure']},
+  instruction:{syn:['teaching','guidance','direction'],ant:['—'],col:['language instruction','clear instructions','follow instructions']},
+  solidify:{syn:['strengthen','reinforce','consolidate'],ant:['weaken','undermine'],col:['solidify understanding','solidify a skill','solidify learning']},
+  reward:{syn:['benefit','advantage','payoff'],ant:['penalty','drawback'],col:['great reward','reap the rewards','rewarding experience']},
+  effort:{syn:['attempt','endeavour','work'],ant:['inaction','laziness'],col:['make an effort','considerable effort','put effort into']},
+  fluent:{syn:['articulate','smooth-speaking'],ant:['hesitant','inarticulate'],col:['fluent speaker','become fluent','fluent in a language']},
+  stress:{syn:['pressure','tension','strain'],ant:['calm','ease'],col:['reduce stress','under stress','stressful situation']},
+  achieve:{syn:['accomplish','attain','reach'],ant:['fail','fall short'],col:['achieve a goal','achieve success','achieve fluency']},
+  attempt:{syn:['try','undertake','endeavour'],ant:['avoid','abandon'],col:['make an attempt','attempt to do','first attempt']},
+  exception:{syn:['special case','exclusion'],ant:['rule','standard case'],col:['with the exception of','make an exception','rare exception']},
+  pattern:{syn:['model','trend','form'],ant:['randomness'],col:['recognise a pattern','language pattern','follow a pattern']},
+  contrast:{syn:['difference','distinction','opposition'],ant:['similarity','resemblance'],col:['by contrast','in contrast to','sharp contrast']},
+  delight:{syn:['pleasure','joy','satisfaction'],ant:['disappointment','displeasure'],col:['take delight in','great delight','to one’s delight']},
+  sustain:{syn:['maintain','continue','support'],ant:['interrupt','undermine'],col:['sustain effort','sustain interest','sustain progress']}
+ };
+ const words=(typeof VOCAB!=='undefined' && Array.isArray(VOCAB))?VOCAB:[];
+ const due=()=>words.map((w,i)=>({w,i,r:state.reviews?.[i]||{due:today(),interval:0,reps:0}})).filter(x=>x.r.due<=today());
+ let queue=due(),pos=0,current=null;
+ function renderReview(){queue=due();if(!queue.length){$('#v2-review-word').textContent='All caught up!';$('#v2-review-count').textContent='No cards due';$('#v2-queue-label').textContent='0 due';$('#v2-review-ipa').textContent='Come back when your next review is due.';$('#v2-review-answer').hidden=true;['v2-again','v2-hard','v2-good','v2-easy','v2-reveal'].forEach(id=>$('#'+id).disabled=true);return;}
+  ['v2-again','v2-hard','v2-good','v2-easy','v2-reveal'].forEach(id=>$('#'+id).disabled=false);
+  pos=Math.min(pos,queue.length-1);current=queue[pos];$('#v2-review-count').textContent=`Card ${pos+1} of ${queue.length}`;$('#v2-queue-label').textContent=`${queue.length} due`;
+  $('#v2-review-word').textContent=current.w.w;$('#v2-review-ipa').textContent=current.w.ipa+' · '+current.w.lv+' · '+current.w.pos;
+  $('#v2-review-answer').hidden=true;$('#v2-review-meaning').textContent=current.w.uz+' — '+current.w.en;$('#v2-review-example').textContent=current.w.ex+' / '+current.w.exT;
+  const rel=relations[current.w.w.toLowerCase()];$('#v2-review-relations').innerHTML=rel?`<p class="v2-definition"><b>Synonyms:</b> ${rel.syn.join(', ')}</p><p class="v2-definition"><b>Antonyms:</b> ${rel.ant.join(', ')}</p><p class="v2-definition"><b>Collocations:</b> ${rel.col.join(' · ')}</p>`:'<p class="v2-note">Additional synonyms, antonyms and collocations have not yet been verified for this entry. Use a trusted learner dictionary before memorising alternatives.</p>';
+ }
+ $('#v2-reveal').onclick=()=>$('#v2-review-answer').hidden=false;
+ function grade(days,label){if(!current)return;const old=state.reviews[current.i]||{reps:0};state.reviews[current.i]={due:addDays(days),interval:days,reps:(old.reps||0)+1,last:today(),rating:label};save();$('#v2-review-feedback').textContent=`Saved: ${current.w.w} · next review in ${days} day(s).`;pos=0;renderReview();updateDash();}
+ $('#v2-again').onclick=()=>grade(1,'again');$('#v2-hard').onclick=()=>grade(3,'hard');$('#v2-good').onclick=()=>grade(7,'good');$('#v2-easy').onclick=()=>grade(14,'easy');
+ // IELTS-style question checking
+ $('#v2-check-ielts').onclick=()=>{const expected=['F','T','A','intrinsically','B'];const vals=[...Array(3)].map((_,i)=>document.querySelector(`input[name="v2q${i}"]:checked`)?.value||'');vals.push($('#v2q3').value.trim().toLowerCase());vals.push(document.querySelector('input[name="v2q4"]:checked')?.value||'');if(vals.some(v=>!v)){ $('#v2-ielts-result').textContent='Please answer all five questions.';return;}let score=0;expected.forEach((a,i)=>{if(vals[i]===a)score++});state.latestScore=score;save();$('#v2-ielts-result').textContent=`Score: ${score}/5. Review the article and find the exact sentence that supports each answer.`;updateDash();};
+ $('#v2-reset-ielts').onclick=()=>{$$('#v2-questions input').forEach(x=>{if(x.type==='radio')x.checked=false;else x.value=''});$('#v2-ielts-result').textContent='';};
+ // Writing autosave and word count
+ const writing=$('#v2-writing-text');writing.value=state.writing||'';
+ function countWords(t){return (t.trim().match(/\S+/g)||[]).length;}
+ function updateWriting(){const n=countWords(writing.value);$('#v2-writing-count').textContent=n;$('#v2-writing-meter').style.width=Math.min(100,n/180*100)+'%';state.writing=writing.value;save();updateDash();}
+ writing.addEventListener('input',updateWriting);$('#v2-clear-writing').onclick=()=>{if(confirm('Clear your saved writing draft?')){writing.value='';updateWriting();}};updateWriting();
+ $('#v2-save-speaking').onclick=()=>{state.speakingNotes=$('#v2-speaking-notes').value;save();$('#v2-speaking-status').textContent='Saved in this browser.';};$('#v2-speaking-notes').value=state.speakingNotes||'';
+ const prompts=['Why are you learning English?','What do you find most challenging about learning a language?','Describe a skill you would like to master.','Do you prefer studying alone or with other people? Why?','How can technology help people learn languages?','Describe a time when you learned something through practice.'];let pi=0;$('#v2-next-prompt').onclick=()=>{pi=(pi+1)%prompts.length;$('#v2-speaking-prompt').textContent=prompts[pi];};
+ function updateDash(){const reviewed=Object.keys(state.reviews||{}).length;$('#v2-learned').textContent=reviewed;$('#v2-due').textContent=due().length;$('#v2-quiz').textContent=state.latestScore===null?'—':state.latestScore+'/5';$('#v2-words').textContent=countWords(writing.value);}
+ updateDash();renderReview();
+})();
+</script>
+
+</body>
+</html>

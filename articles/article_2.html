@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Underground Beauty | Metro va Ingliz Tili</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800;900&family=Open+Sans:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&family=Kalam:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* === NEON UNDERGROUND PALETTE === */
+            --neon-teal: #00f5d4;
+            --neon-teal-glow: rgba(0, 245, 212, 0.4);
+            --neon-pink: #ff006e;
+            --neon-pink-glow: rgba(255, 0, 110, 0.4);
+            --gold: #ffbe0b;
+            --gold-glow: rgba(255, 190, 11, 0.4);
+            --violet: #8338ec;
+            --violet-glow: rgba(131, 56, 236, 0.4);
+            --electric-blue: #3a86ff;
+            --electric-blue-glow: rgba(58, 134, 255, 0.4);
+            
+            --bg-dark: #0a0a1a;
+            --bg-mid: #12082e;
+            --bg-darker: #05020f;
+            --text-main: #f0f4ff;
+            --text-muted: #8b95b5;
+            --white: #ffffff;
+            
+            --glass-bg: rgba(18, 8, 46, 0.65);
+            --glass-border: rgba(0, 245, 212, 0.15);
+            --glass-border-pink: rgba(255, 0, 110, 0.2);
+            --shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+            --shadow-glow: 0 0 40px rgba(0, 245, 212, 0.15);
+            --shadow-glow-pink: 0 0 40px rgba(255, 0, 110, 0.15);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(ellipse at 15% 0%, rgba(131, 56, 236, 0.2) 0%, transparent 50%),
+                radial-gradient(ellipse at 85% 100%, rgba(255, 0, 110, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(0, 245, 212, 0.06) 0%, transparent 60%);
+        }
+
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
+        .serif-title { font-family: 'Playfair Display', serif; }
+
+        /* --- BACKGROUND --- */
+        #canvas-container {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #12082e 0%, #0a0a1a 60%, #05020f 100%);
+        }
+
+        #progress-bar {
+            position: fixed; top: 0; left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--electric-blue), var(--neon-teal), var(--gold), var(--neon-pink), var(--violet));
+            width: 0%; z-index: 1000;
+            transition: width 0.1s;
+            box-shadow: 0 0 15px var(--neon-teal), 0 0 30px var(--neon-pink);
+        }
+
+        /* --- MOTIVATIONAL BANNER --- */
+        .motivation-container {
+            padding: 30px 20px 10px;
+            display: flex; justify-content: center;
+            background: linear-gradient(180deg, rgba(10, 10, 26, 0.8) 0%, transparent 100%);
+        }
+        .motivation-paper {
+            background: linear-gradient(135deg, #fff9f0 0%, #fff0f8 100%);
+            padding: 20px 40px;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(255, 0, 110, 0.2), 0 0 0 1px rgba(0,0,0,0.05);
+            transform: rotate(-1deg);
+            position: relative;
+            display: flex; flex-direction: column; gap: 8px;
+            transition: transform 0.3s ease;
+            max-width: 600px;
+        }
+        .motivation-paper:hover { transform: rotate(0deg) scale(1.02); }
+        .motivation-paper::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(#000 1px, transparent 1px);
+            background-size: 20px 20px; opacity: 0.03; pointer-events: none; border-radius: 4px;
+        }
+        .motivation-row {
+            display: flex; align-items: center; justify-content: flex-end; gap: 15px;
+            font-size: 1.3rem; font-family: 'Montserrat', sans-serif; font-weight: 600;
+            color: #333; position: relative; z-index: 2;
+        }
+        .motivation-text { color: #666; font-weight: 400; }
+        .motivation-highlight {
+            font-family: 'Kalam', cursive; font-weight: 700; font-size: 1.6rem; color: #000;
+            position: relative; padding: 0 10px; z-index: 1;
+        }
+        .motivation-highlight::before {
+            content: ''; position: absolute; top: 10%; left: 0; right: 0; bottom: 10%;
+            background: linear-gradient(135deg, rgba(0, 245, 212, 0.9), rgba(255, 190, 11, 0.9));
+            z-index: -1; transform: skewX(-10deg) rotate(-1deg); border-radius: 2px;
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+        }
+
+        /* --- HEADER --- */
+        header {
+            text-align: center;
+            padding: 2rem 1rem 2rem;
+            background: linear-gradient(180deg, rgba(131, 56, 236, 0.3) 0%, transparent 100%);
+        }
+        header h1 {
+            font-size: 3.5rem; font-weight: 800; margin-bottom: 10px; letter-spacing: -1px;
+            background: linear-gradient(135deg, var(--electric-blue) 0%, var(--neon-teal) 25%, var(--gold) 50%, var(--neon-pink) 75%, var(--violet) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(0, 245, 212, 0.3);
+            animation: gradientShift 8s ease infinite;
+            background-size: 200% 200%;
+        }
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        header p { font-size: 1.2rem; color: var(--text-muted); letter-spacing: 1px; }
+
+        .container { max-width: 1100px; margin: 0 auto 60px; padding: 0 20px; position: relative; z-index: 10; }
+
+        /* --- LANGUAGE TABS --- */
+        .lang-switch { display: flex; justify-content: center; gap: 20px; margin: 30px 0; }
+        .lang-btn {
+            background: var(--glass-bg); border: 1px solid var(--glass-border);
+            color: var(--text-main); padding: 12px 35px; font-size: 1rem; font-weight: 600;
+            border-radius: 50px; cursor: pointer; transition: all 0.4s ease;
+            font-family: 'Montserrat', sans-serif; backdrop-filter: blur(10px);
+            position: relative; overflow: hidden;
+        }
+        .lang-btn::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, var(--neon-teal), var(--neon-pink));
+            opacity: 0; transition: opacity 0.4s;
+        }
+        .lang-btn:hover::before { opacity: 0.3; }
+        .lang-btn.active {
+            background: linear-gradient(135deg, var(--neon-teal), var(--neon-pink));
+            border-color: var(--gold);
+            box-shadow: 0 0 25px var(--neon-teal-glow), 0 0 50px var(--neon-pink-glow);
+            transform: scale(1.05);
+            color: var(--bg-dark);
+            font-weight: 800;
+        }
+
+        /* --- CONTENT CARD --- */
+        .content-card {
+            background: var(--glass-bg); backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 40px; border-radius: 24px; box-shadow: var(--shadow), var(--shadow-glow);
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .content-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--electric-blue), var(--neon-teal), var(--gold), var(--neon-pink), var(--violet));
+            border-radius: 24px 24px 0 0;
+        }
+        .tab-content { display: none; animation: fadeIn 0.6s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 { color: #fff; font-size: 2.2rem; margin-bottom: 20px; font-family: 'Playfair Display', serif; position: relative; display: inline-block; }
+        h2::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, var(--neon-teal), var(--neon-pink));
+            border-radius: 2px;
+        }
+        h3 { color: var(--gold); margin: 30px 0 15px; font-size: 1.6rem; font-family: 'Playfair Display', serif; font-style: italic; }
+        h4 { color: var(--neon-teal); margin-top: 20px; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 1px; }
+        p { margin-bottom: 15px; font-size: 1.05rem; color: #d1d5db; text-align: justify; }
+
+        .highlight {
+            background: linear-gradient(135deg, rgba(0, 245, 212, 0.25), rgba(58, 134, 255, 0.15));
+            color: var(--neon-teal); padding: 2px 6px; border-radius: 4px; font-weight: 600;
+        }
+
+        /* ============================================
+           ANIMATED VISUALS
+           ============================================ */
+        .visual-container {
+            position: relative; width: 100%; height: 280px; margin: 30px 0;
+            border-radius: 20px; overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.7), inset 0 0 100px rgba(0,0,0,0.5);
+            background: #0a0a1a;
+            border: 1px solid rgba(0, 245, 212, 0.1);
+        }
+        .visual-caption {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.95), transparent);
+            padding: 30px 20px 15px; font-size: 0.9rem; color: #ddd;
+            font-style: italic; font-family: 'Montserrat', sans-serif; z-index: 10;
+        }
+
+        /* --- 1. LONDON TUNNEL --- */
+        .london-tunnel {
+            background: linear-gradient(180deg, #1a0a2e 0%, #0a0510 100%);
+        }
+        .tunnel-arch {
+            position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 60%; height: 80%;
+            border-radius: 50% 50% 0 0;
+            border: 4px solid var(--violet);
+            border-bottom: none;
+            background: radial-gradient(ellipse at bottom, #2a1a4a 0%, #0a0510 70%);
+            box-shadow: inset 0 0 50px rgba(131, 56, 236, 0.3), 0 0 30px var(--violet-glow);
+        }
+        .tunnel-rails {
+            position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+            width: 50%; height: 4px;
+            background: var(--electric-blue);
+            box-shadow: 0 0 15px var(--electric-blue), 0 0 30px var(--electric-blue-glow);
+        }
+        .tunnel-rails::before, .tunnel-rails::after {
+            content: ''; position: absolute; top: -30px;
+            width: 2px; height: 30px;
+            background: var(--electric-blue);
+            box-shadow: 0 0 10px var(--electric-blue);
+        }
+        .tunnel-rails::before { left: 20%; }
+        .tunnel-rails::after { right: 20%; }
+        .moving-train {
+            position: absolute; bottom: 25px; left: -200px;
+            width: 150px; height: 45px;
+            background: linear-gradient(180deg, var(--neon-pink) 0%, #c0004f 100%);
+            border-radius: 8px 8px 0 0;
+            box-shadow: 0 0 25px var(--neon-pink-glow), 0 0 50px var(--neon-pink-glow);
+            animation: moveTrain 4s linear infinite;
+            z-index: 5;
+        }
+        .moving-train::before {
+            content: ''; position: absolute;
+            top: 8px; left: 10px;
+            width: 20px; height: 15px;
+            background: var(--gold);
+            box-shadow: 35px 0 0 var(--gold), 70px 0 0 var(--gold), 105px 0 0 var(--gold);
+            border-radius: 2px;
+            filter: drop-shadow(0 0 5px var(--gold));
+        }
+        .moving-train::after {
+            content: ''; position: absolute;
+            bottom: -10px; left: 10px;
+            width: 130px; height: 10px;
+            background: #1a0a2e;
+            border-radius: 0 0 5px 5px;
+        }
+        @keyframes moveTrain {
+            0% { left: -200px; }
+            100% { left: 100%; }
+        }
+        .steam {
+            position: absolute; bottom: 70px;
+            width: 30px; height: 30px;
+            background: radial-gradient(circle, rgba(0, 245, 212, 0.6) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: steamRise 3s ease-out infinite;
+            pointer-events: none;
+        }
+        .steam:nth-child(1) { left: 30%; animation-delay: 0s; }
+        .steam:nth-child(2) { left: 45%; animation-delay: 0.5s; }
+        .steam:nth-child(3) { left: 60%; animation-delay: 1s; }
+        @keyframes steamRise {
+            0% { transform: translateY(0) scale(0.5); opacity: 0; }
+            30% { opacity: 0.7; }
+            100% { transform: translateY(-80px) scale(2); opacity: 0; }
+        }
+
+        /* --- 2. CITY HALL ARCHES --- */
+        .city-hall {
+            background: radial-gradient(ellipse at top, #1a0a2e 0%, #0a0510 100%);
+        }
+        .arch-row {
+            position: absolute; bottom: 0;
+            width: 100%; height: 90%;
+            display: flex; align-items: flex-end; justify-content: center; gap: 5px;
+        }
+        .arch {
+            position: relative;
+            width: 22%; height: 80%;
+            border-radius: 100% 100% 0 0;
+            background: linear-gradient(180deg, var(--violet) 0%, #4a1a8a 100%);
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.6), 0 0 20px var(--violet-glow);
+            overflow: hidden;
+        }
+        .arch::before {
+            content: ''; position: absolute;
+            top: 10%; left: 10%;
+            width: 80%; height: 80%;
+            border-radius: 100% 100% 0 0;
+            background: 
+                repeating-linear-gradient(0deg, transparent, transparent 8px, rgba(0, 245, 212, 0.1) 8px, rgba(0, 245, 212, 0.1) 10px),
+                repeating-linear-gradient(90deg, transparent, transparent 8px, rgba(0, 245, 212, 0.1) 8px, rgba(0, 245, 212, 0.1) 10px);
+        }
+        .arch::after {
+            content: ''; position: absolute;
+            top: 20%; left: 20%;
+            width: 60%; height: 60%;
+            border-radius: 100% 100% 0 0;
+            background: radial-gradient(circle at 50% 80%, var(--gold-glow) 0%, transparent 70%);
+            animation: archGlow 3s ease-in-out infinite alternate;
+        }
+        @keyframes archGlow {
+            0% { opacity: 0.3; transform: scale(0.9); }
+            100% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        /* --- 3. T-CENTRALEN --- */
+        .t-centralen {
+            background: radial-gradient(ellipse at center, #0a1a3a 0%, #050a1a 100%);
+        }
+        .cave-wall {
+            position: absolute; top: 0;
+            width: 30%; height: 100%;
+            background: linear-gradient(90deg, #0a1530 0%, transparent 100%);
+        }
+        .cave-wall.left { left: 0; }
+        .cave-wall.right { right: 0; background: linear-gradient(-90deg, #0a1530 0%, transparent 100%); }
+        .blue-vine {
+            position: absolute; top: 10%;
+            width: 2px; height: 80%;
+            background: linear-gradient(180deg, transparent, var(--neon-teal), transparent);
+            box-shadow: 0 0 15px var(--neon-teal);
+            animation: vineGrow 3s ease-in-out infinite;
+        }
+        .blue-vine:nth-child(3) { left: 20%; animation-delay: 0s; }
+        .blue-vine:nth-child(4) { left: 25%; animation-delay: 0.5s; }
+        .blue-vine:nth-child(5) { left: 75%; animation-delay: 1s; }
+        .blue-vine:nth-child(6) { left: 80%; animation-delay: 1.5s; }
+        @keyframes vineGrow {
+            0%, 100% { transform: scaleY(0.8); opacity: 0.5; }
+            50% { transform: scaleY(1.1); opacity: 1; }
+        }
+        .blue-leaf {
+            position: absolute;
+            width: 25px; height: 15px;
+            background: var(--neon-teal);
+            border-radius: 50%;
+            opacity: 0.6;
+            box-shadow: 0 0 15px var(--neon-teal);
+            animation: leafFloat 4s ease-in-out infinite;
+        }
+        .blue-leaf:nth-child(7) { top: 20%; left: 18%; animation-delay: 0s; }
+        .blue-leaf:nth-child(8) { top: 40%; left: 22%; animation-delay: 0.7s; }
+        .blue-leaf:nth-child(9) { top: 60%; left: 19%; animation-delay: 1.4s; }
+        .blue-leaf:nth-child(10) { top: 25%; right: 18%; animation-delay: 0.3s; }
+        .blue-leaf:nth-child(11) { top: 45%; right: 22%; animation-delay: 1s; }
+        .blue-leaf:nth-child(12) { top: 65%; right: 19%; animation-delay: 1.7s; }
+        @keyframes leafFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.5; }
+            50% { transform: translateY(-15px) rotate(15deg); opacity: 0.9; }
+        }
+        .escalator {
+            position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 40%; height: 70%;
+            background: linear-gradient(180deg, #1a0a2e 0%, #0a0510 100%);
+            clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+        }
+        .escalator::before {
+            content: ''; position: absolute;
+            top: 10%; left: 50%; transform: translateX(-50%);
+            width: 60%; height: 80%;
+            background: repeating-linear-gradient(0deg, var(--neon-teal), var(--neon-teal) 4px, #1a0a2e 4px, #1a0a2e 8px);
+            animation: escalatorMove 1s linear infinite;
+            opacity: 0.4;
+        }
+        @keyframes escalatorMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 16px; }
+        }
+
+        /* --- 4. FORMOSA BOULEVARD --- */
+        .formosa {
+            background: radial-gradient(ellipse at center, #1a0a2e 0%, #05020f 100%);
+        }
+        .dome {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70%; height: 70%;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                var(--neon-pink), var(--gold), var(--neon-teal), var(--electric-blue), var(--violet), var(--neon-pink)
+            );
+            filter: blur(8px);
+            opacity: 0.7;
+            animation: domeRotate 15s linear infinite;
+        }
+        .dome::before {
+            content: ''; position: absolute;
+            top: 10%; left: 10%;
+            width: 80%; height: 80%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4) 0%, transparent 50%);
+        }
+        .dome::after {
+            content: ''; position: absolute;
+            top: 25%; left: 25%;
+            width: 50%; height: 50%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,0,0,0.9) 0%, transparent 70%);
+        }
+        @keyframes domeRotate {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        .light-ray {
+            position: absolute; top: 50%; left: 50%;
+            width: 4px; height: 50%;
+            background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            transform-origin: top center;
+            animation: rayRotate 8s linear infinite;
+        }
+        .light-ray:nth-child(2) { animation-delay: 0s; transform: rotate(0deg); }
+        .light-ray:nth-child(3) { animation-delay: 1s; transform: rotate(45deg); }
+        .light-ray:nth-child(4) { animation-delay: 2s; transform: rotate(90deg); }
+        .light-ray:nth-child(5) { animation-delay: 3s; transform: rotate(135deg); }
+        .light-ray:nth-child(6) { animation-delay: 4s; transform: rotate(180deg); }
+        .light-ray:nth-child(7) { animation-delay: 5s; transform: rotate(225deg); }
+        .light-ray:nth-child(8) { animation-delay: 6s; transform: rotate(270deg); }
+        .light-ray:nth-child(9) { animation-delay: 7s; transform: rotate(315deg); }
+        @keyframes rayRotate {
+            0% { transform: rotate(0deg); opacity: 0.3; }
+            50% { opacity: 1; }
+            100% { transform: rotate(360deg); opacity: 0.3; }
+        }
+
+        /* --- 5. ALISHER NAVOIY --- */
+        .navoiy {
+            background: linear-gradient(180deg, #0a0a2e 0%, #05020f 100%);
+        }
+        .navoiy-dome {
+            position: absolute; bottom: 0;
+            width: 28%; height: 60%;
+            border-radius: 100% 100% 0 0;
+            background: linear-gradient(180deg, var(--neon-teal) 0%, var(--electric-blue) 60%, var(--violet) 100%);
+            box-shadow: inset 0 -20px 40px rgba(0,0,0,0.5), 0 0 30px var(--neon-teal-glow);
+            overflow: hidden;
+        }
+        .navoiy-dome:nth-child(1) { left: 5%; }
+        .navoiy-dome:nth-child(2) { left: 36%; }
+        .navoiy-dome:nth-child(3) { left: 67%; }
+        .navoiy-dome::before {
+            content: ''; position: absolute;
+            top: 20%; left: 50%; transform: translateX(-50%);
+            width: 60%; height: 60%;
+            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 60%);
+            border-radius: 50%;
+            animation: domeGlow 3s ease-in-out infinite alternate;
+        }
+        .navoiy-dome::after {
+            content: ''; position: absolute;
+            top: 30%; left: 50%; transform: translateX(-50%) rotate(45deg);
+            width: 40%; height: 40%;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        @keyframes domeGlow {
+            0% { opacity: 0.3; transform: translateX(-50%) scale(0.9); }
+            100% { opacity: 0.9; transform: translateX(-50%) scale(1.1); }
+        }
+        .geometric-pattern {
+            position: absolute; bottom: 0;
+            width: 100%; height: 25%;
+            background: 
+                repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255, 190, 11, 0.15) 20px, rgba(255, 190, 11, 0.15) 22px),
+                repeating-linear-gradient(-45deg, transparent, transparent 20px, rgba(255, 190, 11, 0.15) 20px, rgba(255, 190, 11, 0.15) 22px);
+            animation: patternShift 10s linear infinite;
+        }
+        @keyframes patternShift {
+            0% { background-position: 0 0; }
+            100% { background-position: 40px 40px; }
+        }
+        .star-particle {
+            position: absolute;
+            width: 3px; height: 3px;
+            background: var(--gold);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--gold), 0 0 20px var(--gold-glow);
+            animation: starFloat 5s ease-in-out infinite;
+        }
+        .star-particle:nth-child(5) { top: 10%; left: 15%; animation-delay: 0s; }
+        .star-particle:nth-child(6) { top: 30%; left: 45%; animation-delay: 1s; }
+        .star-particle:nth-child(7) { top: 15%; left: 75%; animation-delay: 2s; }
+        .star-particle:nth-child(8) { top: 50%; left: 25%; animation-delay: 3s; }
+        .star-particle:nth-child(9) { top: 40%; left: 85%; animation-delay: 4s; }
+        @keyframes starFloat {
+            0%, 100% { transform: translateY(0); opacity: 0.3; }
+            50% { transform: translateY(-20px); opacity: 1; }
+        }
+
+        /* --- VOCABULARY SECTION --- */
+        .section-title {
+            text-align: center; font-size: 2.4rem; margin: 60px 0 10px;
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, var(--neon-teal), var(--gold), var(--neon-pink));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 30px; }
+
+        .level-filter { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .level-btn {
+            background: var(--glass-bg); border: 1px solid var(--glass-border);
+            color: #ccc; padding: 8px 20px; border-radius: 20px; cursor: pointer; transition: 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .level-btn.active {
+            background: linear-gradient(135deg, var(--neon-teal), var(--neon-pink));
+            color: var(--bg-dark); border-color: var(--gold); font-weight: 800;
+            box-shadow: 0 0 20px var(--neon-teal-glow);
+        }
+
+        .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+
+        /* --- FLASHCARD --- */
+        .flashcard { background: transparent; perspective: 1000px; height: 210px; cursor: pointer; }
+        .flashcard-inner {
+            position: relative; width: 100%; height: 100%; text-align: center;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform-style: preserve-3d;
+        }
+        .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+        .flashcard-front, .flashcard-back {
+            position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden;
+            border-radius: 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .flashcard-front {
+            background: linear-gradient(145deg, #1a0a2e, #0a0510);
+            border: 1px solid var(--glass-border);
+        }
+        .flashcard-front h4 { font-size: 1.5rem; margin-bottom: 5px; color: #fff; text-transform: none; letter-spacing: 0; }
+        .flashcard-front .pron { font-size: 0.85rem; color: var(--neon-teal); margin-bottom: 10px; font-family: monospace; }
+        .flashcard-front .level-tag {
+            font-size: 0.75rem; padding: 2px 10px; border-radius: 12px; color: var(--bg-dark); font-weight: 700;
+            background: linear-gradient(135deg, var(--neon-teal), var(--gold));
+        }
+        .flashcard-front .hint { font-size: 0.75rem; color: #888; margin-top: 8px; }
+        .flashcard-back {
+            background: linear-gradient(145deg, #1a0a2e, #2a0a1a);
+            border: 2px solid var(--neon-pink);
+            transform: rotateY(180deg);
+            box-shadow: inset 0 0 30px rgba(255, 0, 110, 0.1);
+        }
+        .flashcard-back .translation {
+            font-size: 1.3rem; font-weight: 700;
+            background: linear-gradient(135deg, var(--neon-teal), var(--gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+        .flashcard-back .example { font-size: 0.85rem; color: #9ca3af; font-style: italic; line-height: 1.4; }
+
+        .audio-btn {
+            background: linear-gradient(135deg, var(--neon-teal), var(--electric-blue));
+            color: var(--bg-dark); border: none; border-radius: 50%;
+            width: 34px; height: 34px; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center;
+            position: absolute; bottom: 12px; right: 12px; transition: 0.3s; z-index: 10;
+            box-shadow: 0 0 10px var(--neon-teal-glow);
+        }
+        .audio-btn:hover {
+            background: linear-gradient(135deg, var(--neon-pink), var(--violet));
+            transform: scale(1.1);
+            box-shadow: 0 0 20px var(--neon-pink-glow);
+        }
+
+        /* --- QUIZ --- */
+        .quiz-container {
+            background: var(--glass-bg); backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 40px; border-radius: 24px; box-shadow: var(--shadow), var(--shadow-glow);
+            margin-top: 60px;
+            position: relative;
+        }
+        .quiz-container::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--neon-pink), var(--gold), var(--neon-teal), var(--electric-blue), var(--violet));
+            border-radius: 24px 24px 0 0;
+        }
+        .quiz-question { margin-bottom: 30px; }
+        .quiz-question h4 { font-size: 1.2rem; margin-bottom: 15px; color: #fff; text-transform: none; letter-spacing: 0; }
+        .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+        .quiz-option {
+            background: rgba(255,255,255,0.03); padding: 15px 20px; border-radius: 10px; cursor: pointer;
+            transition: all 0.3s; border: 1px solid rgba(255,255,255,0.08); color: #d1d5db;
+        }
+        .quiz-option:hover {
+            background: rgba(0, 245, 212, 0.1);
+            border-color: var(--neon-teal);
+            transform: translateX(5px);
+            box-shadow: 0 0 15px var(--neon-teal-glow);
+        }
+        .quiz-option.correct {
+            background: linear-gradient(135deg, rgba(0, 245, 212, 0.3), rgba(58, 134, 255, 0.2));
+            border-color: var(--neon-teal); color: #d1f2e0;
+            transform: translateX(5px);
+            box-shadow: 0 0 20px var(--neon-teal-glow);
+        }
+        .quiz-option.wrong {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.3), rgba(131, 56, 236, 0.2));
+            border-color: var(--neon-pink); color: #f8d7da;
+        }
+
+        .quiz-result {
+            text-align: center; font-size: 1.3rem; font-weight: 700;
+            margin-top: 20px; padding: 20px;
+            background: linear-gradient(135deg, rgba(255, 190, 11, 0.15), rgba(255, 0, 110, 0.1));
+            border-radius: 12px;
+            border: 1px solid var(--gold);
+            display: none;
+            color: var(--gold);
+            box-shadow: 0 0 30px rgba(255, 190, 11, 0.2);
+        }
+
+        footer {
+            text-align: center; padding: 30px; background: rgba(5, 2, 15, 0.95);
+            color: var(--text-muted); margin-top: 60px;
+            border-top: 1px solid rgba(0, 245, 212, 0.1);
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- BACK TO TOP --- */
+        .back-to-top {
+            position: fixed; bottom: 30px; right: 30px;
+            width: 50px; height: 50px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-teal), var(--neon-pink));
+            color: var(--bg-dark); border: none; cursor: pointer;
+            font-size: 1.5rem; font-weight: 800;
+            display: none; align-items: center; justify-content: center;
+            z-index: 999;
+            box-shadow: 0 0 25px var(--neon-teal-glow), 0 0 50px var(--neon-pink-glow);
+            transition: transform 0.3s;
+        }
+        .back-to-top:hover { transform: scale(1.1) rotate(-10deg); }
+        .back-to-top.show { display: flex; }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2rem; }
+            .content-card, .quiz-container { padding: 20px; }
+            .vocab-grid { grid-template-columns: 1fr; }
+            .motivation-row { font-size: 1rem; gap: 10px; }
+            .motivation-highlight { font-size: 1.2rem; }
+            .motivation-paper { padding: 15px 20px; }
+            .visual-container { height: 220px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="canvas-container"></div>
+<div id="progress-bar"></div>
+
+<!-- MOTIVATIONAL BANNER -->
+<div class="motivation-container">
+    <div class="motivation-paper">
+        <div class="motivation-row">
+            <span class="motivation-text">No Results?</span>
+            <span class="motivation-highlight">Keep Working.</span>
+        </div>
+        <div class="motivation-row">
+            <span class="motivation-text">Bad Results?</span>
+            <span class="motivation-highlight">Keep Working.</span>
+        </div>
+        <div class="motivation-row">
+            <span class="motivation-text">Good Results?</span>
+            <span class="motivation-highlight">Keep Working.</span>
+        </div>
+    </div>
+</div>
+
+<header>
+    <h1 class="serif-title">Underground Beauty</h1>
+    <p>Metro va Ingliz Tili | Dunyoning eng go'zal bekatlari</p>
+</header>
+
+<div class="container">
+    <div class="lang-switch">
+        <button class="lang-btn active" onclick="switchLang('en', this)">🇬🇧 English</button>
+        <button class="lang-btn" onclick="switchLang('uz', this)">🇺🇿 O'zbekcha</button>
+    </div>
+
+    <div class="content-card reveal">
+        
+        <!-- ENGLISH CONTENT -->
+        <div id="content-en" class="tab-content active">
+            <h2>The History of the Metro</h2>
+            <p>The underground is typically associated with the routine of everyday life in big cities. People crowd the platform waiting for the train, then ride in identical grey carriages—sleepy in the morning, tired in the evening after work... Yawn! But in reality, the world is full of vibrant, memorable underground stations. Visiting these stations feels like touring museums!</p>
+            
+            <h3>The First Tunnels (London)</h3>
+            <p>The history of the metro begins in 19th-century London. Imagine: the population has exceeded a million, and new factories are constantly being built. People need to get to work every day, but carts and omnibuses (similar to modern minibuses, only horse-drawn) cannot handle the growing volume of passengers. A train around the city would be ideal, but where could it fit?</p>
+            <p>In 1843, the construction of a pedestrian tunnel under the Thames was completed in London—the first tunnel in history to be built under a body of water. Conventional tunnels were built by digging a trench on the street, erecting the walls of the future tunnel in the hole, and then burying it and repaving the street. But this method wouldn't work with a river! A new construction method was inspired by nature: the French inventor <span class="highlight">Marc Isambard Brunel</span> observed shipworms boring passages in wooden planks, and created a machine that mimicked this process underground. This is how the <span class="highlight">tunnelling shield</span> came to be—a huge iron "worm," whose basic design has hardly changed since then.</p>
+            <p>Inspired by the success of the underwater tunnel, the London government considered: why not run trains underground? In 1860, they began constructing the first six-kilometre underground line. The new mode of transportation was a huge success: in the first year of operations, 9.5 million passengers rode the Underground!</p>
+
+            <!-- Animated Visual: London Tunnel -->
+            <div class="visual-container london-tunnel reveal">
+                <div class="tunnel-arch">
+                    <div class="moving-train"></div>
+                    <div class="steam"></div>
+                    <div class="steam"></div>
+                    <div class="steam"></div>
+                </div>
+                <div class="tunnel-rails"></div>
+                <div class="visual-caption">London Underground 1884 — The first tunnel</div>
+            </div>
+
+            <h2>The Spectacular Stations</h2>
+            <p>The underground is not only the tunnel itself but also the stations, where people buy tickets, wait for trains, or transfer between lines. Some underground stations are quite impersonal, but then there are others, which look like real works of art! Let us introduce you to some of the most spectacular ones.</p>
+
+            <h3>City Hall Station (New York, USA)</h3>
+            <p>The tiled arches of City Hall Station are well-known to aficionados of American architecture. These are the so-called <span class="highlight">Guastavino tile arches</span>—a distinctive technique pioneered by architect Rafael Guastavino. However, you can now only admire the arches and stained glass roof of City Hall Station on a tour: the station operated from 1904 to 1945 before closing.</p>
+            
+            <!-- Animated Visual: City Hall Arches -->
+            <div class="visual-container city-hall reveal">
+                <div class="arch-row">
+                    <div class="arch"></div>
+                    <div class="arch"></div>
+                    <div class="arch"></div>
+                    <div class="arch"></div>
+                </div>
+                <div class="visual-caption">City Hall Station, NYC — Guastavino tile arches</div>
+            </div>
+
+            <h3>T-Centralen (Stockholm, Sweden)</h3>
+            <p>T-Centralen, which opened in 1957, was the first Stockholm metro station to be transformed into an art object. The station on the blue line is decorated with blue artwork—a seemingly uncreative choice, but the calming shade was chosen by designer <span class="highlight">Per Olof Sundman</span> to provide passengers with a moment of tranquility. Fascinatingly, many of these stations are carved out of rock!</p>
+
+            <!-- Animated Visual: T-Centralen -->
+            <div class="visual-container t-centralen reveal">
+                <div class="cave-wall left"></div>
+                <div class="cave-wall right"></div>
+                <div class="blue-vine"></div>
+                <div class="blue-vine"></div>
+                <div class="blue-vine"></div>
+                <div class="blue-vine"></div>
+                <div class="blue-leaf"></div>
+                <div class="blue-leaf"></div>
+                <div class="blue-leaf"></div>
+                <div class="blue-leaf"></div>
+                <div class="blue-leaf"></div>
+                <div class="blue-leaf"></div>
+                <div class="escalator"></div>
+                <div class="visual-caption">T-Centralen Station, Stockholm — Blue artwork carved in rock</div>
+            </div>
+
+            <h3>Formosa Boulevard Station (Kaohsiung, Taiwan)</h3>
+            <p>This is the largest circular station in the world, but it made it onto our list because of the <span class="highlight">Dome of Light</span>—a massive art installation adorning its ceiling. The dome consists of 4500 glass panels. Designed by Italian artist <span class="highlight">Narcissus Quagliata</span>, the stained glass depicts the stages of life: birth, prosperity and growth, the creativity spirit, and destruction.</p>
+
+            <!-- Animated Visual: Formosa Boulevard -->
+            <div class="visual-container formosa reveal">
+                <div class="dome"></div>
+                <div class="light-ray"></div>
+                <div class="light-ray"></div>
+                <div class="light-ray"></div>
+                <div class="light-ray"></div>
+                <div class="light-ray"></div>
+                <div class="light-ray"></div>
+                <div class="light-ray"></div>
+                <div class="light-ray"></div>
+                <div class="visual-caption">Dome of Light — Formosa Boulevard Station, Taiwan</div>
+            </div>
+
+            <h3>Arts et Métiers Station (Paris, France)</h3>
+            <p>Named after the National Conservatory of Arts and Crafts, the station looked completely ordinary until 1994. The unique <span class="highlight">steampunk design</span> was created by Belgian comic artist <span class="highlight">François Schuiten</span>. Inspired by the submarine Nautilus from Jules Verne's novels, the station features copper plates, gears, and mechanical parts in its décor.</p>
+
+            <h3>Akropoli Station (Athens, Greece)</h3>
+            <p>In 2000, the Akropoli metro station opened in Athens. It is essentially a vast <span class="highlight">museum exhibition</span> filled with ancient sculptures and archaeological finds. Visitors can closely examine a replica of a decorative fragment from the Parthenon. On the station's second level, funerary objects dating from the 17th to 9th centuries BCE are displayed.</p>
+
+            <h3>Museum Station (Toronto, Canada)</h3>
+            <p>Replicas of museum exhibits are stored directly on the platform, not gathering dust in display cases but <span class="highlight">serving as columns</span>. Here, you can see a statue of the Egyptian god Osiris, a stone idol from central Mexico, and a carved post in the shape of a bear.</p>
+
+            <h3>Toledo Station (Naples, Italy)</h3>
+            <p>The Toledo station in Naples was opened in 2012. Architect <span class="highlight">Oscar Tusquets Blanca</span> decided to adorn the walls and ceiling with mosaics in various shades of blue. As metro passengers descend the escalator, it's as though they are diving into the depths of the ocean.</p>
+
+            <h3>Alisher Navoi Station (Tashkent, Uzbekistan)</h3>
+            <p><span class="highlight">Alisher Navoi</span> was a 15th-century Turkic poet best known for his collection of five epic poems, titled Khamsa. The Alisher Navoi station looks like something out of a fairy tale! Geometric patterns on the floor symbolise traditional carpets, while the walls are adorned with 72 shades of local Gazgan marble. The high ceilings are embellished with three rows of classical domes, iconic in <span class="highlight">Islamic architecture</span>.</p>
+
+            <!-- Animated Visual: Alisher Navoi -->
+            <div class="visual-container navoiy reveal">
+                <div class="navoiy-dome"></div>
+                <div class="navoiy-dome"></div>
+                <div class="navoiy-dome"></div>
+                <div class="geometric-pattern"></div>
+                <div class="star-particle"></div>
+                <div class="star-particle"></div>
+                <div class="star-particle"></div>
+                <div class="star-particle"></div>
+                <div class="star-particle"></div>
+                <div class="visual-caption">Alisher Navoi Station, Tashkent — Islamic architecture with domes</div>
+            </div>
+        </div>
+
+        <!-- UZBEK CONTENT -->
+        <div id="content-uz" class="tab-content">
+            <h2>Metro Tarixi</h2>
+            <p>Metro odatda katta shaharlardagi kundalik hayotning odatiy qismi bilan bog'lanadi. Odamlar poyezd kutib platformada to'planadi, keyin bir xil kulrang vagonlarda ketishadi... Lekin aslida, dunyo yorqin va esda qolarli metro bekatlariga to'la. Bu bekatlarga tashrif buyurish muzeylarga sayohat qilishdek tuyuladi!</p>
+            
+            <h3>Birinchi Tunellar (London)</h3>
+            <p>Metro tarixi 19-asrning Londonidan boshlanadi. Tasavvur qiling: aholi soni milliondan oshib ketgan, yangi fabrikalar tinimsiz qurilmoqda. Odamlar har kuni ishga borishlari kerak, ammo aravalar va omnibuslar (zamonaviy mikroavtobuslarga o'xshash, faqat ot qo'shilgan) o'sib borayotgan yo'lovchilar hajmini ko'tara olmaydi. Shahar bo'ylab poyezd ideal bo'lardi, lekin u qayerga sig'adi?</p>
+            <p>1843 yilda London ostidagi Temza daryosi tubidan piyodalar tuneli qurilishi yakunlandi — bu tarixda suv havzasi ostidan qurilgan birinchi tunnel edi. An'anaviy tunellar ko'chada xandaq qazish, kelajakdagi tunnel devorlarini teshikka o'rnatish va keyin uni ko'mib, ko'chani qayta asfaltlash yo'li bilan qurilgan. Ammo bu usul daryo bilan ishlamaydi! Yangi qurilish usuli tabiatdan ilhomlangan: fransuz ixtirochisi <span class="highlight">Mark Isambard Brunel</span> yog'och taxtalarda teshik ochayotgan kema qurtlarini kuzatdi va yer ostida bu jarayonni taqlid qiluvchi mashina yaratdi. Shunday qilib, <span class="highlight">tonnel qalqoni</span> (tunnelling shield) paydo bo'ldi — ulkan temir "qurt" bo'lib, uning asosiy dizayni o'shandan beri deyarli o'zgarmagan.</p>
+            <p>Suv osti tunelining muvaffaqiyatidan ilhomlangan London hukumat o'ylab ko'rdi: nega poyezdlarni yer ostidan yurgizmaslik kerak? 1860 yilda ular birinchi olti kilometrlik yer osti liniyasini qurishni boshladilar. Yangi transport turi katta muvaffaqiyat qozondi: birinchi ish yilida 9,5 million yo'lovchi metroda qatnadi!</p>
+
+            <!-- Animated Visual: London Tunnel (UZ) -->
+            <div class="visual-container london-tunnel reveal">
+                <div class="tunnel-arch">
+                    <div class="moving-train"></div>
+                    <div class="steam"></div>
+                    <div class="steam"></div>
+                    <div class="steam"></div>
+                </div>
+                <div class="tunnel-rails"></div>
+                <div class="visual-caption">London Metrosi 1884 — Birinchi tunnel</div>
+            </div>
+
+            <h2>Ajoyib Bekatlar</h2>
+            <p>Metro nafaqat tunnelning o'zi, balki odamlar chipta sotib oladigan, poyezdlarni kutadigan yoki liniyalar o'rtasida o'tadigan bekatlardir. Ba'zi yer osti bekatlari juda shaxsiyatsiz, ammo boshqalari bor — ular haqiqiy san'at asarlariga o'xshaydi! Keling, sizni eng ajoyiblari bilan tanishtiramiz.</p>
+
+            <h3>City Hall Bekati (Nyu-York, AQSh)</h3>
+            <p>City Hall bekatining kafel arkalari amerikalik me'morchilik ishqibozlariga yaxshi ma'lum. Bular <span class="highlight">Guastavino kafel arkalari</span> deb ataladi — me'mor Rafael Guastavino tomonidan yaratilgan o'ziga xos texnika. Ammo endi siz City Hall bekatining arkalari va vitrajli tomiga faqat ekskursiya paytida qoyil qolishingiz mumkin: stansiya 1904 yildan 1945 yilgacha ishlagan va yopilgan.</p>
+            
+            <!-- Animated Visual: City Hall (UZ) -->
+            <div class="visual-container city-hall reveal">
+                <div class="arch-row">
+                    <div class="arch"></div>
+                    <div class="arch"></div>
+                    <div class="arch"></div>
+                    <div class="arch"></div>
+                </div>
+                <div class="visual-caption">City Hall Bekati, Nyu-York — Guastavino kafel arkalari</div>
+            </div>
+
+            <h3>T-Centralen (Stokgolm, Shvetsiya)</h3>
+            <p>1957 yilda ochilgan T-Centralen Stokgolm metrosining san'at ob'ektiga aylantirilgan birinchi bekati edi. Moviy liniyadagi stansiya moviy san'at asarlari bilan bezatilgan — bu ijodiy bo'lmagan tanlovdek tuyuladi, ammo tinchlantiruvchi soya dizayner <span class="highlight">Per Olof Sundman</span> tomonidan doimo shoshqaloq bo'lgan yo'lovchilarga bir lahzalik xotirjamlik berish uchun tanlangan. Qizig'i shundaki, bu bekatlarning ko'pchiligi toshdan o'yilgan!</p>
+
+            <!-- Animated Visual: T-Centralen (UZ) -->
+            <div class="visual-container t-centralen reveal">
+                <div class="cave-wall left"></div>
+                <div class="cave-wall right"></div>
+                <div class="blue-vine"></div>
+                <div class="blue-vine"></div>
+                <div class="blue-vine"></div>
+                <div class="blue-vine"></div>
+                <div class="blue-leaf"></div>
+                <div class="blue-leaf"></div>
+                <div class="blue-leaf"></div>
+                <div class="blue-leaf"></div>
+                <div class="blue-leaf"></div>
+                <div class="blue-leaf"></div>
+                <div class="escalator"></div>
+                <div class="visual-caption">T-Centralen Bekati, Stokgolm — Toshdan o'yilgan moviy san'at</div>
+            </div>
+
+            <h3>Formosa Boulevard Bekati (Kaohsiung, Tayvan)</h3>
+            <p>Bu dunyodagi eng katta dumaloq stansiya, ammo u bizning ro'yxatimizga <span class="highlight">Yorug'lik Gumbazi</span> (Dome of Light) tufayli kirdi — bu uning shiftini bezab turgan ulkan san'at inshootidir. Gumbaz 4500 shisha paneldan iborat. Italiyalik rassom <span class="highlight">Narcissus Quagliata</span> tomonidan ishlab chiqilgan vitraj hayot bosqichlarini tasvirlaydi: tug'ilish, farovonlik va o'sish, ijodkorlik ruhi va halokat.</p>
+
+            <!-- Animated Visual: Formosa (UZ) -->
+            <div class="visual-container formosa reveal">
+                <div class="dome"></div>
+                <div class="light-ray"></div>
+                <div class="light-ray"></div>
+                <div class="light-ray"></div>
+                <div class="light-ray"></div>
+                <div class="light-ray"></div>
+                <div class="light-ray"></div>
+                <div class="light-ray"></div>
+                <div class="light-ray"></div>
+                <div class="visual-caption">Yorug'lik Gumbazi — Formosa Boulevard Bekati, Tayvan</div>
+            </div>
+
+            <h3>Arts et Métiers Bekati (Parij, Fransiya)</h3>
+            <p>Milliy San'at va Hunarmandchilik Konservatoriyasi sharafiga nomlangan stansiya 1994 yilgacha butunlay oddiy ko'rinishga ega edi. Noyob <span class="highlight">steampunk dizayni</span> belgiyalik rassom <span class="highlight">Fransua Shyuiten</span> tomonidan yaratilgan. Jyul Vern romanlaridagi Nautilus suv osti kemasidan ilhomlangan stansiya dizaynida mis plitalar, tishli g'ildiraklar va mexanik qismlar mavjud.</p>
+
+            <h3>Akropoli Bekati (Afina, Gretsiya)</h3>
+            <p>2000 yilda Afinada Akropoli metro bekati ochildi. Bu aslida qadimiy haykallar va arxeologik topilmalar bilan to'ldirilgan ulkan <span class="highlight">muzey ekspozitsiyasidir</span>. Tashrif buyuruvchilar Parthenonning dekorativ parchasi nusxasini yaqindan ko'rishlari mumkin. Stansiyaning ikkinchi qavatida miloddan avvalgi 17-9 asrlarga oid dafn marosimi buyumlari namoyish etilgan.</p>
+
+            <h3>Museum Bekati (Toronto, Kanada)</h3>
+            <p>Muzey eksponatlarining nusxalari to'g'ridan-to'g'ri platformada saqlanadi, ular vitrinalarda chang to'plamaydi, balki <span class="highlight">ustun bo'lib xizmat qiladi</span>. Bu yerda siz Misr xudosi Osirisning haykalini, markaziy Meksikadagi tosh butni va ayiq shaklidagi o'yilgan ustunni ko'rishingiz mumkin.</p>
+
+            <h3>Toledo Bekati (Neapol, Italiya)</h3>
+            <p>Neapoldagi Toledo stansiyasi 2012 yilda ochilgan. Me'mor <span class="highlight">Oskar Tuskets Blanka</span> devor va shiftlarni turli xil ko'k rangdagi mozaikalar bilan bezashga qaror qildi. Metro yo'lovchilari eskalatordan tushayotganda, xuddi okean tubiga sho'ng'irayotgandek taassurot qoldiradi.</p>
+
+            <h3>Alisher Navoiy Bekati (Toshkent, O'zbekiston)</h3>
+            <p><span class="highlight">Alisher Navoiy</span> 15-asrda yashagan turkiy shoir bo'lib, "Xamsa" deb nomlangan beshta doston to'plami bilan mashhur. Alisher Navoiy bekati xuddi ertakdan chiqqanga o'xshaydi! Poldagi geometrik naqshlar an'anaviy gilamlarni anglatadi, devorlar esa mahalliy G'azg'on marmarining 72 xil soyasi bilan bezatilgan. Baland shiftlar <span class="highlight">Islom me'morchiligiga</span> xos bo'lgan uch qator klassik gumbazlar bilan bezatilgan.</p>
+
+            <!-- Animated Visual: Alisher Navoiy (UZ) -->
+            <div class="visual-container navoiy reveal">
+                <div class="navoiy-dome"></div>
+                <div class="navoiy-dome"></div>
+                <div class="navoiy-dome"></div>
+                <div class="geometric-pattern"></div>
+                <div class="star-particle"></div>
+                <div class="star-particle"></div>
+                <div class="star-particle"></div>
+                <div class="star-particle"></div>
+                <div class="star-particle"></div>
+                <div class="visual-caption">Alisher Navoiy Bekati, Toshkent — Islom me'morchiligi gumbazlari</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VOCABULARY SECTION -->
+    <h2 class="section-title">📚 Vocabulary Master (100+ Words)</h2>
+    <p class="section-subtitle">Maqoladan olingan <strong>100 dan ortiq</strong> so'z (B1, B2, C1). Kartochkani bosib tarjimani ko'ring.</p>
+    
+    <div class="level-filter">
+        <button class="level-btn active" onclick="filterVocab('all', this)">Barchasi</button>
+        <button class="level-btn" onclick="filterVocab('B1', this)">B1</button>
+        <button class="level-btn" onclick="filterVocab('B2', this)">B2</button>
+        <button class="level-btn" onclick="filterVocab('C1', this)">C1</button>
+    </div>
+
+    <div class="vocab-grid" id="vocab-list"></div>
+
+    <!-- QUIZ -->
+    <div class="quiz-container reveal">
+        <h2 class="section-title" style="margin-top: 0; font-size: 2rem;">🎯 Bilimingizni sinang</h2>
+        <p style="text-align: center; margin-bottom: 30px; color: #aaa;">Maqola bo'yicha savollarga javob bering.</p>
+        <div id="quiz-wrapper"></div>
+        <div class="quiz-result" id="quiz-result"></div>
+    </div>
+
+</div>
+
+<footer>
+    <p>Underground Beauty &copy; 2024. Interaktiv ta'lim platformasi.</p>
+</footer>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+<script>
+    // ==========================================
+    // 1. STARRY BACKGROUND (with palette colors)
+    // ==========================================
+    const canvasBg = document.createElement('canvas');
+    const ctxBg = canvasBg.getContext('2d');
+    document.getElementById('canvas-container').appendChild(canvasBg);
+    let wBg, hBg, stars = [], mouseX = 0, mouseY = 0;
+
+    function resizeBg() { wBg = canvasBg.width = window.innerWidth; hBg = canvasBg.height = window.innerHeight; }
+    window.addEventListener('resize', resizeBg); resizeBg();
+
+    const starColors = [
+        'rgba(0, 245, 212, ',    // neon teal
+        'rgba(255, 0, 110, ',    // neon pink
+        'rgba(255, 190, 11, ',   // gold
+        'rgba(131, 56, 236, ',   // violet
+        'rgba(58, 134, 255, ',   // electric blue
+        'rgba(255, 255, 255, '   // white
+    ];
+
+    for (let i = 0; i < 250; i++) {
+        stars.push({
+            x: Math.random() * wBg,
+            y: Math.random() * hBg,
+            z: Math.random() * wBg,
+            size: Math.random() * 2 + 0.5,
+            opacity: Math.random(),
+            speed: Math.random() * 0.05 + 0.01,
+            color: starColors[Math.floor(Math.random() * starColors.length)]
+        });
+    }
+    window.addEventListener('mousemove', (e) => { mouseX = (e.clientX - wBg / 2) * 0.05; mouseY = (e.clientY - hBg / 2) * 0.05; });
+
+    function drawStarsBg() {
+        ctxBg.clearRect(0, 0, wBg, hBg);
+        stars.forEach(star => {
+            star.opacity += star.speed;
+            if (star.opacity > 1 || star.opacity < 0.1) star.speed = -star.speed;
+            const px = mouseX * (star.z / wBg), py = mouseY * (star.z / hBg);
+            ctxBg.beginPath();
+            ctxBg.arc(star.x + px, star.y + py, star.size, 0, Math.PI * 2);
+            ctxBg.fillStyle = star.color + star.opacity + ')';
+            ctxBg.fill();
+        });
+        requestAnimationFrame(drawStarsBg);
+    }
+    drawStarsBg();
+
+    // ==========================================
+    // 2. VOCABULARY DATA (110 Words - tozalangan)
+    // ==========================================
+    const vocabData = [
+        // B1 LEVEL
+        { en: "Underground", uz: "Yer osti (metro)", pron: "/ˈʌndəɡraʊnd/", ex: "The underground is a fast way to travel in the city.", lvl: "B1" },
+        { en: "Routine", uz: "Odatdagi ish, tartib", pron: "/ruːˈtiːn/", ex: "The daily commute can be a boring routine.", lvl: "B1" },
+        { en: "Platform", uz: "Platforma, perron", pron: "/ˈplætfɔːm/", ex: "People wait on the platform for the train.", lvl: "B1" },
+        { en: "Carriage", uz: "Vagon", pron: "/ˈkærɪdʒ/", ex: "The train has ten carriages.", lvl: "B1" },
+        { en: "Tunnel", uz: "Tunnel", pron: "/ˈtʌnl/", ex: "They built a tunnel under the river.", lvl: "B1" },
+        { en: "Sculpture", uz: "Haykal", pron: "/ˈskʌlptʃər/", ex: "The station is filled with ancient sculptures.", lvl: "B1" },
+        { en: "Station", uz: "Bekat, stansiya", pron: "/ˈsteɪʃn/", ex: "The station is decorated with mosaics.", lvl: "B1" },
+        { en: "Train", uz: "Poyezd", pron: "/treɪn/", ex: "The train arrives every five minutes.", lvl: "B1" },
+        { en: "Passenger", uz: "Yo'lovchi", pron: "/ˈpæsɪndʒər/", ex: "Passengers wait for the train.", lvl: "B1" },
+        { en: "City", uz: "Shahar", pron: "/ˈsɪti/", ex: "London is a busy city.", lvl: "B1" },
+        { en: "River", uz: "Daryo", pron: "/ˈrɪvər/", ex: "They built a tunnel under the river.", lvl: "B1" },
+        { en: "Bridge", uz: "Ko'prik", pron: "/brɪdʒ/", ex: "The bridge connects the two banks.", lvl: "B1" },
+        { en: "Build", uz: "Qurmoq", pron: "/bɪld/", ex: "They build new stations every year.", lvl: "B1" },
+        { en: "Travel", uz: "Sayohat qilmoq", pron: "/ˈtrævl/", ex: "I travel by metro every day.", lvl: "B1" },
+        { en: "Wait", uz: "Kutmoq", pron: "/weɪt/", ex: "We wait for the train on the platform.", lvl: "B1" },
+        { en: "Ticket", uz: "Chipta", pron: "/ˈtɪkɪt/", ex: "Buy a ticket before you travel.", lvl: "B1" },
+        { en: "Art", uz: "San'at", pron: "/ɑːrt/", ex: "The station is a work of art.", lvl: "B1" },
+        { en: "Design", uz: "Dizayn", pron: "/dɪˈzaɪn/", ex: "The design of the station is unique.", lvl: "B1" },
+        { en: "Color", uz: "Rang", pron: "/ˈkʌlər/", ex: "The station is decorated in blue colors.", lvl: "B1" },
+        { en: "Light", uz: "Yorug'lik", pron: "/laɪt/", ex: "The light installation is beautiful.", lvl: "B1" },
+        { en: "Wall", uz: "Devor", pron: "/wɔːl/", ex: "The walls are adorned with marble.", lvl: "B1" },
+        { en: "Floor", uz: "Pol", pron: "/flɔːr/", ex: "The floor has geometric patterns.", lvl: "B1" },
+        { en: "Ceiling", uz: "Shift", pron: "/ˈsiːlɪŋ/", ex: "The ceiling is decorated with domes.", lvl: "B1" },
+        { en: "Glass", uz: "Shisha", pron: "/ɡlæs/", ex: "The dome consists of glass panels.", lvl: "B1" },
+        { en: "Stone", uz: "Tosh", pron: "/stoʊn/", ex: "Many stations are carved out of stone.", lvl: "B1" },
+        { en: "Marble", uz: "Marmar", pron: "/ˈmɑːrbl/", ex: "The walls are adorned with marble.", lvl: "B1" },
+        { en: "Gold", uz: "Oltin", pron: "/ɡoʊld/", ex: "The station features gold decorations.", lvl: "B1" },
+        { en: "Blue", uz: "Ko'k", pron: "/bluː/", ex: "The blue line is decorated with blue artwork.", lvl: "B1" },
+        { en: "White", uz: "Oq", pron: "/waɪt/", ex: "The white ceilings evoke sea foam.", lvl: "B1" },
+        { en: "Beautiful", uz: "Go'zal", pron: "/ˈbjuːtɪfl/", ex: "The station is beautiful.", lvl: "B1" },
+        { en: "Famous", uz: "Mashhur", pron: "/ˈfeɪməs/", ex: "This is a famous metro station.", lvl: "B1" },
+        { en: "Visit", uz: "Tashrif buyurmoq", pron: "/ˈvɪzɪt/", ex: "Tourists visit this station every day.", lvl: "B1" },
+        { en: "Tour", uz: "Ekskursiya", pron: "/tʊər/", ex: "You can only visit the station on a tour.", lvl: "B1" },
+        { en: "Open", uz: "Ochmoq", pron: "/ˈoʊpən/", ex: "The station opened in 1957.", lvl: "B1" },
+        { en: "Arch", uz: "Ravoq, arka", pron: "/ɑːrtʃ/", ex: "The station has beautiful tiled arches.", lvl: "B1" },
+        { en: "Dome", uz: "Gumbaz", pron: "/doʊm/", ex: "The dome consists of glass panels.", lvl: "B1" },
+        { en: "Mosaic", uz: "Mozaika", pron: "/məʊˈzeɪɪk/", ex: "The walls are adorned with mosaics.", lvl: "B1" },
+        { en: "Tile", uz: "Kafel", pron: "/taɪl/", ex: "The arches are made of tile.", lvl: "B1" },
+
+        // B2 LEVEL
+        { en: "Volume", uz: "Hajm, miqdor", pron: "/ˈvɒljuːm/", ex: "Omnibuses cannot handle the growing volume of passengers.", lvl: "B2" },
+        { en: "Conventional", uz: "An'anaviy, oddiy", pron: "/kənˈvenʃənl/", ex: "Conventional tunnels are built by digging a trench.", lvl: "B2" },
+        { en: "Mimic", uz: "Taqlid qilmoq", pron: "/ˈmɪmɪk/", ex: "The machine mimics the process of shipworms.", lvl: "B2" },
+        { en: "Spectacular", uz: "Ajoyib, hayratlanarli", pron: "/spekˈtækjələr/", ex: "The station looks spectacular.", lvl: "B2" },
+        { en: "Intersect", uz: "Kesishmoq", pron: "/ˌɪntəˈsekt/", ex: "All underground lines intersect here.", lvl: "B2" },
+        { en: "Installation", uz: "O'rnatish, inshoot", pron: "/ˌɪnstəˈleɪʃn/", ex: "The Dome of Light is a massive art installation.", lvl: "B2" },
+        { en: "Depict", uz: "Tasvirlamoq", pron: "/dɪˈpɪkt/", ex: "The stained glass depicts the stages of life.", lvl: "B2" },
+        { en: "Correspond", uz: "Mos kelmoq, to'g'ri kelmoq", pron: "/ˌkɒrəˈspɒnd/", ex: "Each element corresponds to a natural element.", lvl: "B2" },
+        { en: "Replica", uz: "Nusxa", pron: "/ˈreplɪkə/", ex: "You can see a replica of the Parthenon fragment.", lvl: "B2" },
+        { en: "Revive", uz: "Jonlantirmoq, qayta tiklamoq", pron: "/rɪˈvaɪv/", ex: "The metro was transformed to revive interest.", lvl: "B2" },
+        { en: "Descend", uz: "Pastga tushmoq", pron: "/dɪˈsend/", ex: "As passengers descend the escalator...", lvl: "B2" },
+        { en: "Iconic", uz: "Ikonik, mashhur", pron: "/aɪˈkɒnɪk/", ex: "Domes are iconic in Islamic architecture.", lvl: "B2" },
+        { en: "Transform", uz: "O'zgartirmoq", pron: "/trænsˈfɔːrm/", ex: "The station was transformed into an art object.", lvl: "B2" },
+        { en: "Carved", uz: "O'yilgan", pron: "/kɑːrvd/", ex: "The stations are carved out of rock.", lvl: "B2" },
+        { en: "Cave", uz: "G'or", pron: "/keɪv/", ex: "The station looks like a cave.", lvl: "B2" },
+        { en: "Tranquility", uz: "Xotirjamlik", pron: "/træŋˈkwɪləti/", ex: "The blue color provides tranquility.", lvl: "B2" },
+        { en: "Geometric", uz: "Geometrik", pron: "/ˌdʒiːəˈmetrɪk/", ex: "The floor has geometric patterns.", lvl: "B2" },
+        { en: "Symbolise", uz: "Ramz bo'lmoq", pron: "/ˈsɪmbəlaɪz/", ex: "The patterns symbolise traditional carpets.", lvl: "B2" },
+        { en: "Adorn", uz: "Bezamoq", pron: "/əˈdɔːrn/", ex: "The walls are adorned with marble.", lvl: "B2" },
+        { en: "Embellish", uz: "Bezamoq, chiroyllamoq", pron: "/ɪmˈbelɪʃ/", ex: "The ceilings are embellished with domes.", lvl: "B2" },
+        { en: "Stained glass", uz: "Vitraj", pron: "/steɪnd ɡlæs/", ex: "The stained glass depicts the stages of life.", lvl: "B2" },
+        { en: "Steampunk", uz: "Stimpank (uslub)", pron: "/ˈstiːmpʌŋk/", ex: "The station features a steampunk design.", lvl: "B2" },
+        { en: "Gear", uz: "Tishli g'ildirak", pron: "/ɡɪr/", ex: "The design features copper plates and gears.", lvl: "B2" },
+        { en: "Copper", uz: "Mis", pron: "/ˈkɒpər/", ex: "The walls are covered with copper plates.", lvl: "B2" },
+        { en: "Mechanical", uz: "Mexanik", pron: "/məˈkænɪkl/", ex: "The station has mechanical parts in its decor.", lvl: "B2" },
+        { en: "Archaeological", uz: "Arxeologik", pron: "/ˌɑːkiəˈlɒdʒɪkl/", ex: "Archaeological finds are displayed in the station.", lvl: "B2" },
+        { en: "Ancient", uz: "Qadimiy", pron: "/ˈeɪnʃənt/", ex: "Ancient sculptures are displayed here.", lvl: "B2" },
+        { en: "Exhibition", uz: "Ko'rgazma", pron: "/ˌeksɪˈbɪʃn/", ex: "The station is a vast museum exhibition.", lvl: "B2" },
+        { en: "Fragment", uz: "Parcha, bo'lak", pron: "/ˈfræɡmənt/", ex: "A replica of a decorative fragment is displayed.", lvl: "B2" },
+        { en: "Funerary", uz: "Dafn marosimiga oid", pron: "/ˈfjuːnərəri/", ex: "Funerary objects are displayed on the second level.", lvl: "B2" },
+        { en: "Idol", uz: "But, sanam", pron: "/ˈaɪdl/", ex: "A stone idol from Mexico is on display.", lvl: "B2" },
+        { en: "Column", uz: "Ustun", pron: "/ˈkɒləm/", ex: "Replicas serve as columns on the platform.", lvl: "B2" },
+        { en: "Shade", uz: "Soya, rang toni", pron: "/ʃeɪd/", ex: "The walls use 72 shades of marble.", lvl: "B2" },
+        { en: "Pattern", uz: "Naqsh, shakl", pron: "/ˈpætərn/", ex: "Geometric patterns symbolise carpets.", lvl: "B2" },
+        { en: "Classical", uz: "Klassik", pron: "/ˈklæsɪkl/", ex: "The ceilings have classical domes.", lvl: "B2" },
+        { en: "Architecture", uz: "Me'morchilik", pron: "/ˈɑːrkɪtektʃər/", ex: "Domes are iconic in Islamic architecture.", lvl: "B2" },
+        { en: "Heritage", uz: "Meros", pron: "/ˈherɪtɪdʒ/", ex: "The station is part of cultural heritage.", lvl: "B2" },
+        { en: "Preserve", uz: "Saqlab qolmoq", pron: "/prɪˈzɜːrv/", ex: "We must preserve these historic stations.", lvl: "B2" },
+        { en: "Restore", uz: "Qayta tiklamoq", pron: "/rɪˈstɔːr/", ex: "The station was restored in 1994.", lvl: "B2" },
+        { en: "Renovate", uz: "Yangilamoq", pron: "/ˈrenəveɪt/", ex: "The old station was renovated.", lvl: "B2" },
+        { en: "Construct", uz: "Qurmoq", pron: "/kənˈstrʌkt/", ex: "They constructed the first underground line.", lvl: "B2" },
+        { en: "Operation", uz: "Ishlash, faoliyat", pron: "/ˌɒpəˈreɪʃn/", ex: "In the first year of operations, 9.5 million rode.", lvl: "B2" },
+        { en: "Exceed", uz: "Oshib ketmoq", pron: "/ɪkˈsiːd/", ex: "The population exceeded a million.", lvl: "B2" },
+        { en: "Handle", uz: "Ko'tara olmoq, boshqarmoq", pron: "/ˈhændl/", ex: "Omnibuses cannot handle the volume.", lvl: "B2" },
+        { en: "Inventor", uz: "Ixtirochi", pron: "/ɪnˈventər/", ex: "The French inventor created a machine.", lvl: "B2" },
+        { en: "Observe", uz: "Kuzatmoq", pron: "/əbˈzɜːrv/", ex: "He observed shipworms boring passages.", lvl: "B2" },
+        { en: "Trench", uz: "Xandaq", pron: "/trentʃ/", ex: "Conventional tunnels are built by digging a trench.", lvl: "B2" },
+        { en: "Erect", uz: "Qurmoq, tiklamoq", pron: "/ɪˈrekt/", ex: "They erected the walls of the tunnel.", lvl: "B2" },
+        { en: "Bury", uz: "Ko'mmoq", pron: "/ˈberi/", ex: "They buried the tunnel and repaved the street.", lvl: "B2" },
+
+        // C1 LEVEL
+        { en: "Aesthetic", uz: "Estetik, go'zal", pron: "/iːsˈθetɪk/", ex: "Some stations have no aesthetic appeal.", lvl: "C1" },
+        { en: "Aficionado", uz: "Ishqiboz, muxlis", pron: "/əˌfɪʃəˈnɑːdəʊ/", ex: "Architecture aficionados love this station.", lvl: "C1" },
+        { en: "Vaulted", uz: "Gumbazli, ravoqli", pron: "/ˈvɔːltɪd/", ex: "The station features a unique vaulted design.", lvl: "C1" },
+        { en: "Overshadow", uz: "Soya solmoq, ortda qoldirmoq", pron: "/ˌəʊvəˈʃædəʊ/", ex: "It was overshadowed by a more popular station.", lvl: "C1" },
+        { en: "Unveil", uz: "Ochmoq, taqdim etmoq", pron: "/ʌnˈveɪl/", ex: "The installation was unveiled in 2009.", lvl: "C1" },
+        { en: "Citadel", uz: "Qal'a, qo'rg'on", pron: "/ˈsɪtədəl/", ex: "The Acropolis is a citadel situated on a hill.", lvl: "C1" },
+        { en: "Reside", uz: "Yashamoq, saqlanmoq", pron: "/rɪˈzaɪd/", ex: "The original resides in the British Museum.", lvl: "C1" },
+        { en: "Evoke", uz: "Uyg'otmoq, eslatmoq", pron: "/ɪˈvəʊk/", ex: "The white ceilings evoke the image of sea foam.", lvl: "C1" },
+        { en: "Revere", uz: "Hurmat qilmoq, ulug'lamoq", pron: "/rɪˈvɪər/", ex: "Navoi is revered as the founder of classical Uzbek poetry.", lvl: "C1" },
+        { en: "Intricate", uz: "Murakkab, nozik", pron: "/ˈɪntrɪkət/", ex: "The station features intricate tilework.", lvl: "C1" },
+        { en: "Subsequent", uz: "Keyingi, ketma-ket", pron: "/ˈsʌbsɪkwənt/", ex: "Subsequent renovations preserved the design.", lvl: "C1" },
+        { en: "Conducive", uz: "Qulay, yordam beruvchi", pron: "/kənˈdjuːsɪv/", ex: "The blue color is conducive to calm.", lvl: "C1" },
+        { en: "Discrepancy", uz: "Farq, nomuvofiqlik", pron: "/dɪsˈkrepənsi/", ex: "There was a discrepancy in the design.", lvl: "C1" },
+        { en: "Articulate", uz: "Aniq ifoda etmoq", pron: "/ɑːˈtɪkjuleɪt/", ex: "The architect articulated his vision clearly.", lvl: "C1" },
+        { en: "Withstand", uz: "Bardosh bermoq, chidamoq", pron: "/wɪðˈstænd/", ex: "The arches can withstand heavy traffic.", lvl: "C1" },
+        { en: "Inevitably", uz: "Muqarrar ravishda", pron: "/ɪnˈevɪtəbli/", ex: "The station inevitably became famous.", lvl: "C1" },
+        { en: "Precise", uz: "Aniq, mukammal", pron: "/prɪˈsaɪs/", ex: "The precise detail of the tiles is remarkable.", lvl: "C1" },
+        { en: "Proceed", uz: "Davom etmoq", pron: "/prəˈsiːd/", ex: "Passengers may proceed to the platform.", lvl: "C1" },
+        { en: "Advocate", uz: "Targ'ib qilmoq", pron: "/ˈædvəkeɪt/", ex: "He advocates for better public transport.", lvl: "C1" },
+        { en: "Coherent", uz: "Mantiqiy, izchil", pron: "/kəʊˈhɪərənt/", ex: "She gave a coherent explanation of the design.", lvl: "C1" },
+        { en: "Deteriorate", uz: "Yomonlashmoq", pron: "/dɪˈtɪəriəreɪt/", ex: "The old station began to deteriorate.", lvl: "C1" },
+        { en: "Feasible", uz: "Amalga oshirish mumkin", pron: "/ˈfiːzəbl/", ex: "It is feasible to restore the station.", lvl: "C1" },
+        { en: "Meticulous", uz: "Puxta, sinchkov", pron: "/məˈtɪkjələs/", ex: "The restoration required meticulous work.", lvl: "C1" },
+        { en: "Resilience", uz: "Bardoshlilik, chidamlilik", pron: "/rɪˈzɪliəns/", ex: "The resilience of the structure is impressive.", lvl: "C1" },
+        { en: "Impede", uz: "To'sqinlik qilmoq", pron: "/ɪmˈpiːd/", ex: "The renovation did not impede operations.", lvl: "C1" },
+        { en: "Inadvertently", uz: "Bilmasdan, tasodifan", pron: "/ˌɪnədˈvɜːtəntli/", ex: "He inadvertently discovered the old tiles.", lvl: "C1" },
+        { en: "Oscillation", uz: "Tebranish", pron: "/ˌɒsɪˈleɪʃn/", ex: "The oscillation of the train is gentle.", lvl: "C1" },
+        { en: "Frivolous", uz: "Befoyda, yengil-yelpi", pron: "/ˈfrɪvələs/", ex: "The decoration is not frivolous but meaningful.", lvl: "C1" },
+        { en: "Bureaucracy", uz: "Byurokratiya", pron: "/bjʊəˈrɒkrəsi/", ex: "Small businesses often complain about too much bureaucracy.", lvl: "C1" },
+        { en: "Amalgamate", uz: "Birlashtirmoq", pron: "/əˈmælɡəmeɪt/", ex: "The design amalgamates tradition and modernity.", lvl: "C1" },
+        { en: "Juxtapose", uz: "Yonma-yon qo'ymoq", pron: "/ˌdʒʌkstəˈpəʊz/", ex: "The artist juxtaposes old and new elements.", lvl: "C1" },
+        { en: "Quintessential", uz: "Eng tipik, asosiy", pron: "/ˌkwɪntɪˈsenʃl/", ex: "This is the quintessential metro station.", lvl: "C1" },
+        { en: "Epitomise", uz: "Aks ettirmoq, ifodalamoq", pron: "/ɪˈpɪtəmaɪz/", ex: "The station epitomises underground beauty.", lvl: "C1" },
+        { en: "Monumental", uz: "Ulkan, mahobatli", pron: "/ˌmɒnjuˈmentl/", ex: "The station is a monumental achievement.", lvl: "C1" },
+        { en: "Culmination", uz: "Yakun, eng yuqori nuqta", pron: "/ˌkʌlmɪˈneɪʃn/", ex: "The station is the culmination of years of work.", lvl: "C1" }
+    ];
+
+    const vocabContainer = document.getElementById('vocab-list');
+
+    function renderVocab(filter = 'all') {
+        vocabContainer.innerHTML = '';
+        const filtered = filter === 'all' ? vocabData : vocabData.filter(v => v.lvl === filter);
+        
+        filtered.forEach((word, index) => {
+            const card = document.createElement('div');
+            card.className = 'flashcard reveal active';
+            card.style.transitionDelay = `${index * 0.01}s`;
+            card.innerHTML = `
+                <div class="flashcard-inner">
+                    <div class="flashcard-front">
+                        <h4>${word.en}</h4>
+                        <div class="pron">${word.pron}</div>
+                        <div class="level-tag">${word.lvl} Level</div>
+                        <div class="hint">Bosing va tarjimani ko'ring</div>
+                        <button class="audio-btn" onclick="event.stopPropagation(); speak('${word.en}', 'en-US')">🔊</button>
+                    </div>
+                    <div class="flashcard-back">
+                        <div class="translation">${word.uz}</div>
+                        <div class="example">"${word.ex}"</div>
+                        <button class="audio-btn" style="top: 12px; right: 12px; bottom: auto; left: auto; background: linear-gradient(135deg, var(--neon-pink), var(--violet)); color: white;" onclick="event.stopPropagation(); speak('${word.uz}', 'uz-UZ')">🔊</button>
+                    </div>
+                </div>
+            `;
+            card.addEventListener('click', () => card.classList.toggle('flipped'));
+            vocabContainer.appendChild(card);
+        });
+    }
+
+    function filterVocab(level, btn) {
+        document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderVocab(level);
+    }
+
+    renderVocab('all');
+
+    function speak(text, lang) {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = lang;
+            utterance.rate = 0.9;
+            window.speechSynthesis.speak(utterance);
+        }
+    }
+
+    // ==========================================
+    // QUIZ
+    // ==========================================
+    const quizData = [
+        { q: "Qaysi shaharda metro tarixi boshlangan?", options: ["Parij", "London", "Nyu-York", "Berlin"], correct: 1 },
+        { q: "Tunnel qurishda qanday yangi usul ixtiro qilindi?", options: ["Cut-and-cover", "Tunnelling shield", "Open trench", "Bridge building"], correct: 1 },
+        { q: "Qaysi bekatda 'Yorug'lik Gumbazi' (Dome of Light) bor?", options: ["T-Centralen", "Toledo", "Formosa Boulevard", "Akropoli"], correct: 2 },
+        { q: "Alisher Navoiy qaysi asari bilan mashhur?", options: ["Ruboiyot", "Xamsa", "Devonu Lug'atit Turk", "Boburnoma"], correct: 1 },
+        { q: "Qaysi bekat o'zining stimpank dizayni bilan mashhur?", options: ["City Hall", "Museum", "Arts et Métiers", "Toledo"], correct: 2 }
+    ];
+
+    const quizWrapper = document.getElementById('quiz-wrapper');
+    let totalAnswered = 0;
+    let totalCorrect = 0;
+
+    quizData.forEach((item, qIndex) => {
+        const qDiv = document.createElement('div');
+        qDiv.className = 'quiz-question';
+        qDiv.innerHTML = `<h4>${qIndex + 1}. ${item.q}</h4>`;
+        
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'quiz-options';
+        
+        item.options.forEach((opt, oIndex) => {
+            const optDiv = document.createElement('div');
+            optDiv.className = 'quiz-option';
+            optDiv.innerText = opt;
+            optDiv.onclick = () => {
+                if (optionsDiv.classList.contains('answered')) return;
+                optionsDiv.classList.add('answered');
+                totalAnswered++;
+                if (oIndex === item.correct) {
+                    optDiv.classList.add('correct');
+                    totalCorrect++;
+                } else {
+                    optDiv.classList.add('wrong');
+                    optionsDiv.children[item.correct].classList.add('correct');
+                }
+                if (totalAnswered === quizData.length) {
+                    const resultDiv = document.getElementById('quiz-result');
+                    resultDiv.style.display = 'block';
+                    const pct = Math.round((totalCorrect / quizData.length) * 100);
+                    let msg = '';
+                    if (pct === 100) msg = '🏆 Mukammal! Siz metro bo\'yicha mutaxxassiz!';
+                    else if (pct >= 70) msg = '🌟 Ajoyib natija! Yaxshi bilasiz!';
+                    else if (pct >= 50) msg = '👍 Yaxshi! Yana bir oz mashq qiling.';
+                    else msg = '📖 Maqolani qayta o\'qing va urinib ko\'ring.';
+                    resultDiv.innerHTML = `Natija: ${totalCorrect}/${quizData.length} to'g'ri (${pct}%)<br><small>${msg}</small>`;
+                }
+            };
+            optionsDiv.appendChild(optDiv);
+        });
+        qDiv.appendChild(optionsDiv);
+        quizWrapper.appendChild(qDiv);
+    });
+
+    function switchLang(lang, btn) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.lang-btn').forEach(el => el.classList.remove('active'));
+        document.getElementById('content-' + lang).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    window.addEventListener('scroll', () => {
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        document.getElementById('progress-bar').style.width = scrolled + '%';
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            if (el.getBoundingClientRect().top < window.innerHeight - 100) el.classList.add('active');
+        });
+
+        const backToTop = document.getElementById('backToTop');
+        if (winScroll > 500) backToTop.classList.add('show');
+        else backToTop.classList.remove('show');
+    });
+
+    window.dispatchEvent(new Event('scroll'));
+</script>
+
+</body>
+</html>

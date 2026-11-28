@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <meta name="description" content="Climate Change: causes, effects, bilingual reading, vocabulary practice and quiz.">
+    <title>Climate Change | Causes & Effects</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800;900&family=Open+Sans:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&family=Kalam:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* === ICE TO FIRE PALETTE === */
+            --mint: #00d4aa;
+            --mint-glow: rgba(0, 212, 170, 0.4);
+            --fire: #ff6b35;
+            --fire-glow: rgba(255, 107, 53, 0.4);
+            --sun: #ffd23f;
+            --sun-glow: rgba(255, 210, 63, 0.4);
+            --danger: #ff3864;
+            --danger-glow: rgba(255, 56, 100, 0.4);
+            --ice: #4cc9f0;
+            --ice-glow: rgba(76, 201, 240, 0.4);
+            --violet: #7b2cbf;
+            --violet-glow: rgba(123, 44, 191, 0.4);
+            
+            --bg-dark: #0a0612;
+            --bg-mid: #1a0a2e;
+            --bg-darker: #050308;
+            --text-main: #f0f4f8;
+            --text-muted: #8b95a5;
+            --white: #ffffff;
+            
+            --glass-bg: rgba(26, 10, 46, 0.6);
+            --glass-border: rgba(0, 212, 170, 0.15);
+            --glass-border-fire: rgba(255, 107, 53, 0.2);
+            --shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+            --shadow-glow: 0 0 40px rgba(0, 212, 170, 0.15);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(ellipse at 20% 0%, rgba(123, 44, 191, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 100%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(0, 212, 170, 0.05) 0%, transparent 60%);
+        }
+
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
+        .serif-title { font-family: 'Playfair Display', serif; }
+
+        /* === BACKGROUND CANVAS === */
+        #canvas-container {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #1a0a2e 0%, #0a0612 60%, #050308 100%);
+        }
+
+        /* === PROGRESS BAR === */
+        #progress-bar {
+            position: fixed; top: 0; left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--ice), var(--mint), var(--sun), var(--fire), var(--danger));
+            width: 0%; z-index: 1000;
+            transition: width 0.1s;
+            box-shadow: 0 0 15px var(--mint), 0 0 30px var(--fire);
+        }
+
+        /* === MOTIVATIONAL BANNER === */
+        .motivation-container {
+            padding: 30px 20px 10px;
+            display: flex; justify-content: center;
+            background: linear-gradient(180deg, rgba(10, 6, 18, 0.8) 0%, transparent 100%);
+        }
+        .motivation-paper {
+            background: linear-gradient(135deg, #fff9f0 0%, #fff0e0 100%);
+            padding: 20px 40px;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.2), 0 0 0 1px rgba(0,0,0,0.05);
+            transform: rotate(-1deg);
+            position: relative;
+            display: flex; flex-direction: column; gap: 8px;
+            transition: transform 0.3s ease;
+            max-width: 600px;
+        }
+        .motivation-paper:hover { transform: rotate(0deg) scale(1.02); }
+        .motivation-paper::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(#000 1px, transparent 1px);
+            background-size: 20px 20px; opacity: 0.03; pointer-events: none; border-radius: 4px;
+        }
+        .motivation-row {
+            display: flex; align-items: center; justify-content: flex-end; gap: 15px;
+            font-size: 1.3rem; font-family: 'Montserrat', sans-serif; font-weight: 600;
+            color: #333; position: relative; z-index: 2;
+        }
+        .motivation-text { color: #666; font-weight: 400; }
+        .motivation-highlight {
+            font-family: 'Kalam', cursive; font-weight: 700; font-size: 1.6rem; color: #000;
+            position: relative; padding: 0 10px; z-index: 1;
+        }
+        .motivation-highlight::before {
+            content: ''; position: absolute; top: 10%; left: 0; right: 0; bottom: 10%;
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.9), rgba(255, 210, 63, 0.9));
+            z-index: -1; transform: skewX(-10deg) rotate(-1deg); border-radius: 2px;
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+        }
+
+        /* === HEADER === */
+        header {
+            text-align: center;
+            padding: 2rem 1rem 2rem;
+            background: linear-gradient(180deg, rgba(123, 44, 191, 0.3) 0%, transparent 100%);
+        }
+        header h1 {
+            font-size: 3.5rem; font-weight: 800; margin-bottom: 10px; letter-spacing: -1px;
+            background: linear-gradient(135deg, var(--ice) 0%, var(--mint) 25%, var(--sun) 50%, var(--fire) 75%, var(--danger) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(0, 212, 170, 0.3);
+            animation: gradientShift 8s ease infinite;
+            background-size: 200% 200%;
+        }
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        header p { font-size: 1.2rem; color: var(--text-muted); letter-spacing: 1px; }
+
+        .container { max-width: 1100px; margin: 0 auto 60px; padding: 0 20px; position: relative; z-index: 10; }
+
+        /* === LANGUAGE TABS === */
+        .lang-switch { display: flex; justify-content: center; gap: 20px; margin: 30px 0; }
+        .lang-btn {
+            background: var(--glass-bg); border: 1px solid var(--glass-border);
+            color: var(--text-main); padding: 12px 35px; font-size: 1rem; font-weight: 600;
+            border-radius: 50px; cursor: pointer; transition: all 0.4s ease;
+            font-family: 'Montserrat', sans-serif; backdrop-filter: blur(10px);
+            position: relative; overflow: hidden;
+        }
+        .lang-btn::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, var(--mint), var(--fire));
+            opacity: 0; transition: opacity 0.4s;
+        }
+        .lang-btn:hover::before { opacity: 0.3; }
+        .lang-btn.active {
+            background: linear-gradient(135deg, var(--mint), var(--fire));
+            border-color: var(--sun);
+            box-shadow: 0 0 25px var(--mint-glow), 0 0 50px var(--fire-glow);
+            transform: scale(1.05);
+            color: #0a0612;
+            font-weight: 800;
+        }
+
+        /* === QUOTE BANNER === */
+        .quote-banner {
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.12), rgba(76, 201, 240, 0.08));
+            border-left: 4px solid var(--mint);
+            padding: 25px 30px; border-radius: 12px; margin-bottom: 30px;
+            font-style: italic; font-family: 'Playfair Display', serif;
+            font-size: 1.2rem; color: #d1f2e0;
+            position: relative; overflow: hidden;
+        }
+        .quote-banner::before {
+            content: '"'; position: absolute; top: -20px; right: 20px;
+            font-size: 8rem; color: var(--mint); opacity: 0.1; font-family: 'Playfair Display', serif;
+        }
+        .quote-banner .quote-author {
+            display: block; margin-top: 10px; font-size: 0.95rem;
+            color: var(--sun); font-style: normal; font-family: 'Montserrat', sans-serif;
+        }
+
+        /* === CONTENT CARD === */
+        .content-card {
+            background: var(--glass-bg); backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 40px; border-radius: 24px; box-shadow: var(--shadow), var(--shadow-glow);
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .content-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--ice), var(--mint), var(--sun), var(--fire), var(--danger));
+            border-radius: 24px 24px 0 0;
+        }
+        .tab-content { display: none; animation: fadeIn 0.6s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 { color: #fff; font-size: 2.2rem; margin-bottom: 20px; font-family: 'Playfair Display', serif; position: relative; display: inline-block; }
+        h2::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, var(--mint), var(--fire));
+            border-radius: 2px;
+        }
+        h3 { color: var(--sun); margin: 30px 0 15px; font-size: 1.6rem; font-family: 'Playfair Display', serif; font-style: italic; }
+        h4 { color: var(--mint); margin-top: 20px; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 1px; }
+        p { margin-bottom: 15px; font-size: 1.05rem; color: #d1d5db; text-align: justify; }
+
+        .highlight {
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.25), rgba(76, 201, 240, 0.15));
+            color: var(--mint); padding: 2px 6px; border-radius: 4px; font-weight: 600;
+        }
+        .highlight-danger {
+            background: linear-gradient(135deg, rgba(255, 56, 100, 0.25), rgba(255, 107, 53, 0.15));
+            color: var(--danger); padding: 2px 6px; border-radius: 4px; font-weight: 600;
+        }
+
+        /* ============================================
+           ANIMATED VISUALS
+           ============================================ */
+        .visual-container {
+            position: relative; width: 100%; height: 280px; margin: 30px 0;
+            border-radius: 20px; overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.7), inset 0 0 100px rgba(0,0,0,0.5);
+            background: #0a0612;
+            border: 1px solid rgba(0, 212, 170, 0.1);
+        }
+        .visual-caption {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.95), transparent);
+            padding: 30px 20px 15px; font-size: 0.9rem; color: #ddd;
+            font-style: italic; font-family: 'Montserrat', sans-serif; z-index: 10;
+        }
+
+        /* --- 1. GLOBE WARMING --- */
+        .globe-warming { background: radial-gradient(ellipse at center, #2a0a1a 0%, #0a0508 100%); }
+        .globe {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 160px; height: 160px; border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #4cc9f0 0%, #1a3a52 40%, #0a0f18 100%);
+            box-shadow: 0 0 60px rgba(76, 201, 240, 0.5), inset -20px -20px 40px rgba(0,0,0,0.6);
+            overflow: hidden;
+        }
+        .globe::before {
+            content: ''; position: absolute; inset: 0; border-radius: 50%;
+            background: 
+                radial-gradient(ellipse 40px 25px at 30% 40%, #00d4aa 0%, transparent 70%),
+                radial-gradient(ellipse 30px 20px at 65% 35%, #00d4aa 0%, transparent 70%),
+                radial-gradient(ellipse 25px 15px at 50% 65%, #00d4aa 0%, transparent 70%),
+                radial-gradient(ellipse 20px 12px at 25% 70%, #00d4aa 0%, transparent 70%);
+            animation: landShift 8s linear infinite;
+        }
+        @keyframes landShift {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-20px); }
+        }
+        .heat-wave {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 220px; height: 220px; border-radius: 50%;
+            border: 2px dashed rgba(255, 107, 53, 0.6);
+            animation: heatPulse 3s ease-in-out infinite;
+        }
+        .heat-wave:nth-child(2) { width: 260px; height: 260px; animation-delay: 0.5s; border-color: rgba(255, 56, 100, 0.5); }
+        .heat-wave:nth-child(3) { width: 300px; height: 300px; animation-delay: 1s; border-color: rgba(255, 210, 63, 0.4); }
+        @keyframes heatPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.3; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
+        }
+        .sun-ray {
+            position: absolute; top: 15%; left: 50%;
+            width: 4px; height: 80px;
+            background: linear-gradient(180deg, var(--sun), transparent);
+            transform-origin: top center;
+            animation: rayShine 4s ease-in-out infinite;
+            box-shadow: 0 0 15px var(--sun);
+        }
+        .sun-ray:nth-child(4) { transform: rotate(-20deg); animation-delay: 0s; }
+        .sun-ray:nth-child(5) { transform: rotate(0deg); animation-delay: 0.5s; }
+        .sun-ray:nth-child(6) { transform: rotate(20deg); animation-delay: 1s; }
+        @keyframes rayShine {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* --- 2. FACTORY SMOKE --- */
+        .factory-smoke { background: linear-gradient(180deg, #1a0a1a 0%, #0a0508 100%); }
+        .factory {
+            position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 70%; height: 50%; display: flex; align-items: flex-end; justify-content: center; gap: 10px;
+        }
+        .chimney {
+            width: 30px; height: 80%;
+            background: linear-gradient(180deg, #5d4037, #2a1810);
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+        .chimney:nth-child(1) { height: 60%; }
+        .chimney:nth-child(2) { height: 90%; }
+        .chimney:nth-child(3) { height: 75%; }
+        .chimney:nth-child(4) { height: 85%; }
+        .smoke {
+            position: absolute; top: -20px; left: 50%;
+            width: 20px; height: 20px;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.7) 0%, rgba(123, 44, 191, 0.3) 40%, transparent 70%);
+            border-radius: 50%;
+            animation: smokeRise 3s ease-out infinite;
+        }
+        .chimney:nth-child(1) .smoke { animation-delay: 0s; }
+        .chimney:nth-child(2) .smoke { animation-delay: 0.8s; }
+        .chimney:nth-child(3) .smoke { animation-delay: 1.5s; }
+        .chimney:nth-child(4) .smoke { animation-delay: 2s; }
+        @keyframes smokeRise {
+            0% { transform: translate(-50%, 0) scale(0.5); opacity: 0; }
+            30% { opacity: 0.8; }
+            100% { transform: translate(-50%, -120px) scale(3); opacity: 0; }
+        }
+
+        /* --- 3. DEFORESTATION --- */
+        .deforestation { background: linear-gradient(180deg, #0a1a0f 0%, #050a07 100%); }
+        .tree {
+            position: absolute; bottom: 20%;
+            width: 0; height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-bottom: 40px solid var(--mint);
+            filter: drop-shadow(0 0 5px var(--mint-glow));
+        }
+        .tree::before {
+            content: ''; position: absolute;
+            bottom: -40px; left: -3px;
+            width: 6px; height: 20px; background: #5d4037;
+        }
+        .tree:nth-child(1) { left: 10%; bottom: 25%; }
+        .tree:nth-child(2) { left: 25%; bottom: 20%; }
+        .tree:nth-child(3) { left: 40%; bottom: 22%; }
+        .tree:nth-child(5) { left: 70%; bottom: 20%; }
+        .tree:nth-child(6) { left: 85%; bottom: 25%; }
+        .stump {
+            position: absolute; bottom: 20%;
+            width: 20px; height: 15px;
+            background: #5d4037;
+            border-radius: 50% 50% 0 0;
+        }
+        .stump:nth-child(4) { left: 55%; bottom: 22%; }
+        .stump:nth-child(4)::after {
+            content: ''; position: absolute; top: -3px; left: 2px;
+            width: 16px; height: 6px; border-radius: 50%;
+            background: #8d6e63;
+        }
+        .falling-tree {
+            position: absolute; bottom: 20%; left: 55%;
+            width: 0; height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-bottom: 40px solid var(--danger);
+            transform-origin: bottom center;
+            animation: treeFall 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px var(--danger-glow));
+        }
+        @keyframes treeFall {
+            0%, 60%, 100% { transform: rotate(0deg); opacity: 0; }
+            70% { opacity: 1; }
+            85% { transform: rotate(90deg); opacity: 1; }
+        }
+
+        /* --- 4. MELTING ICE --- */
+        .melting-ice { background: linear-gradient(180deg, #0a0a2a 0%, #050508 100%); }
+        .iceberg {
+            position: absolute; bottom: 20%; left: 50%;
+            transform: translateX(-50%);
+            width: 120px; height: 100px;
+            background: linear-gradient(180deg, #e8f8ff 0%, var(--ice) 60%, #1a3a52 100%);
+            clip-path: polygon(20% 0%, 80% 0%, 100% 40%, 100% 100%, 0% 100%, 0% 40%);
+            box-shadow: 0 0 40px var(--ice-glow);
+        }
+        .iceberg::before {
+            content: ''; position: absolute; top: 10%; left: 20%;
+            width: 30%; height: 60%;
+            background: rgba(255,255,255,0.3);
+            clip-path: polygon(0 0, 100% 20%, 80% 100%, 20% 80%);
+        }
+        .drip {
+            position: absolute; bottom: 20%; left: 50%;
+            width: 4px; height: 4px;
+            background: var(--ice);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--ice);
+            animation: dripFall 2s ease-in infinite;
+        }
+        .drip:nth-child(3) { left: 42%; animation-delay: 0s; }
+        .drip:nth-child(4) { left: 48%; animation-delay: 0.5s; }
+        .drip:nth-child(5) { left: 54%; animation-delay: 1s; }
+        .drip:nth-child(6) { left: 58%; animation-delay: 1.5s; }
+        @keyframes dripFall {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(60px); opacity: 0; }
+        }
+        .water-level {
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 20%;
+            background: linear-gradient(180deg, rgba(76, 201, 240, 0.4), rgba(0, 212, 170, 0.6));
+            animation: waterRise 3s ease-in-out infinite alternate;
+            box-shadow: 0 -5px 20px rgba(76, 201, 240, 0.3);
+        }
+        @keyframes waterRise {
+            0% { height: 18%; }
+            100% { height: 24%; }
+        }
+
+        /* --- 5. EXTREME WEATHER --- */
+        .extreme-weather { background: linear-gradient(180deg, #1a0a2e 0%, #0a0508 100%); }
+        .storm-cloud {
+            position: absolute; top: 15%; left: 50%;
+            transform: translateX(-50%);
+            width: 200px; height: 60px;
+            background: radial-gradient(ellipse, #5a4a6a 0%, transparent 70%);
+            border-radius: 50%;
+            animation: cloudFloat 4s ease-in-out infinite alternate;
+        }
+        .storm-cloud::before, .storm-cloud::after {
+            content: ''; position: absolute;
+            width: 100px; height: 50px;
+            background: radial-gradient(ellipse, #5a4a6a 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .storm-cloud::before { top: -20px; left: 20px; }
+        .storm-cloud::after { top: -15px; right: 20px; }
+        @keyframes cloudFloat {
+            0% { transform: translateX(-50%) translateY(0); }
+            100% { transform: translateX(-50%) translateY(-10px); }
+        }
+        .lightning {
+            position: absolute; top: 30%; left: 50%;
+            width: 3px; height: 80px;
+            background: linear-gradient(180deg, var(--sun), #fff, transparent);
+            transform: rotate(15deg);
+            animation: lightningFlash 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px var(--sun)) drop-shadow(0 0 20px var(--fire));
+        }
+        .lightning:nth-child(2) { left: 40%; transform: rotate(-10deg); animation-delay: 1.5s; }
+        @keyframes lightningFlash {
+            0%, 85%, 100% { opacity: 0; }
+            88%, 92% { opacity: 1; }
+        }
+        .rain-drop {
+            position: absolute;
+            width: 2px; height: 15px;
+            background: linear-gradient(180deg, var(--ice), transparent);
+            animation: rainFall 0.6s linear infinite;
+            box-shadow: 0 0 5px var(--ice);
+        }
+        .rain-drop:nth-child(3) { top: 40%; left: 20%; animation-delay: 0s; }
+        .rain-drop:nth-child(4) { top: 35%; left: 35%; animation-delay: 0.1s; }
+        .rain-drop:nth-child(5) { top: 45%; left: 50%; animation-delay: 0.2s; }
+        .rain-drop:nth-child(6) { top: 38%; left: 65%; animation-delay: 0.3s; }
+        .rain-drop:nth-child(7) { top: 42%; left: 80%; animation-delay: 0.4s; }
+        .rain-drop:nth-child(8) { top: 50%; left: 15%; animation-delay: 0.5s; }
+        .rain-drop:nth-child(9) { top: 48%; left: 90%; animation-delay: 0.6s; }
+        @keyframes rainFall {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(100px); opacity: 0; }
+        }
+
+        /* === VOCABULARY === */
+        .section-title {
+            text-align: center; font-size: 2.4rem; margin: 60px 0 10px;
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, var(--mint), var(--sun), var(--fire));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 30px; }
+
+        .level-filter { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .level-btn {
+            background: var(--glass-bg); border: 1px solid var(--glass-border);
+            color: #ccc; padding: 8px 20px; border-radius: 20px; cursor: pointer; transition: 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .level-btn.active {
+            background: linear-gradient(135deg, var(--mint), var(--fire));
+            color: var(--bg-dark); border-color: var(--sun); font-weight: 800;
+            box-shadow: 0 0 20px var(--mint-glow);
+        }
+
+        .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+
+        /* === FLASHCARD === */
+        .flashcard { background: transparent; perspective: 1000px; height: 220px; cursor: pointer; }
+        .flashcard-inner {
+            position: relative; width: 100%; height: 100%; text-align: center;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform-style: preserve-3d;
+        }
+        .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+        .flashcard-front, .flashcard-back {
+            position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden;
+            border-radius: 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .flashcard-front {
+            background: linear-gradient(145deg, #1a0a2e, #0a0612);
+            border: 1px solid var(--glass-border);
+        }
+        .flashcard-front h4 { font-size: 1.4rem; margin-bottom: 5px; color: #fff; text-transform: none; letter-spacing: 0; }
+        .flashcard-front .pron { font-size: 0.85rem; color: var(--mint); margin-bottom: 10px; font-family: monospace; }
+        .flashcard-front .level-tag {
+            font-size: 0.75rem; padding: 2px 10px; border-radius: 12px; color: var(--bg-dark); font-weight: 700;
+            background: linear-gradient(135deg, var(--mint), var(--sun));
+        }
+        .flashcard-front .hint { font-size: 0.75rem; color: #888; margin-top: 8px; }
+        .flashcard-back {
+            background: linear-gradient(145deg, #1a0a2e, #2a0a1a);
+            border: 2px solid var(--fire);
+            transform: rotateY(180deg);
+            box-shadow: inset 0 0 30px rgba(255, 107, 53, 0.1);
+        }
+        .flashcard-back .translation {
+            font-size: 1.2rem; font-weight: 700;
+            background: linear-gradient(135deg, var(--mint), var(--sun));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+        .flashcard-back .example { font-size: 0.82rem; color: #9ca3af; font-style: italic; line-height: 1.4; }
+
+        .audio-btn {
+            background: linear-gradient(135deg, var(--mint), var(--ice));
+            color: var(--bg-dark); border: none; border-radius: 50%;
+            width: 34px; height: 34px; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center;
+            position: absolute; bottom: 12px; right: 12px; transition: 0.3s; z-index: 10;
+            box-shadow: 0 0 10px var(--mint-glow);
+        }
+        .audio-btn:hover {
+            background: linear-gradient(135deg, var(--fire), var(--danger));
+            transform: scale(1.1);
+            box-shadow: 0 0 20px var(--fire-glow);
+        }
+
+        /* === QUIZ === */
+        .quiz-container {
+            background: var(--glass-bg); backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 40px; border-radius: 24px; box-shadow: var(--shadow), var(--shadow-glow);
+            margin-top: 60px;
+            position: relative;
+        }
+        .quiz-container::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--danger), var(--fire), var(--sun), var(--mint), var(--ice));
+            border-radius: 24px 24px 0 0;
+        }
+        .quiz-question { margin-bottom: 30px; }
+        .quiz-question h4 { font-size: 1.2rem; margin-bottom: 15px; color: #fff; text-transform: none; letter-spacing: 0; }
+        .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+        .quiz-option {
+            background: rgba(255,255,255,0.03); padding: 15px 20px; border-radius: 10px; cursor: pointer;
+            transition: all 0.3s; border: 1px solid rgba(255,255,255,0.08); color: #d1d5db;
+        }
+        .quiz-option:hover {
+            background: rgba(0, 212, 170, 0.1);
+            border-color: var(--mint);
+            transform: translateX(5px);
+            box-shadow: 0 0 15px var(--mint-glow);
+        }
+        .quiz-option.correct {
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.3), rgba(76, 201, 240, 0.2));
+            border-color: var(--mint); color: #d1f2e0;
+            transform: translateX(5px);
+            box-shadow: 0 0 20px var(--mint-glow);
+        }
+        .quiz-option.wrong {
+            background: linear-gradient(135deg, rgba(255, 56, 100, 0.3), rgba(255, 107, 53, 0.2));
+            border-color: var(--danger); color: #f8d7da;
+        }
+
+        .quiz-result {
+            text-align: center; font-size: 1.3rem; font-weight: 700;
+            margin-top: 20px; padding: 20px;
+            background: linear-gradient(135deg, rgba(255, 210, 63, 0.15), rgba(255, 107, 53, 0.1));
+            border-radius: 12px;
+            border: 1px solid var(--sun);
+            display: none;
+            color: var(--sun);
+            box-shadow: 0 0 30px rgba(255, 210, 63, 0.2);
+        }
+
+        footer {
+            text-align: center; padding: 30px; background: rgba(5, 3, 8, 0.95);
+            color: var(--text-muted); margin-top: 60px;
+            border-top: 1px solid rgba(0, 212, 170, 0.1);
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* === BACK TO TOP === */
+        .back-to-top {
+            position: fixed; bottom: 30px; right: 30px;
+            width: 50px; height: 50px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--mint), var(--fire));
+            color: var(--bg-dark); border: none; cursor: pointer;
+            font-size: 1.5rem; font-weight: 800;
+            display: none; align-items: center; justify-content: center;
+            z-index: 999;
+            box-shadow: 0 0 25px var(--mint-glow), 0 0 50px var(--fire-glow);
+            transition: transform 0.3s;
+        }
+        .back-to-top:hover { transform: scale(1.1) rotate(-10deg); }
+        .back-to-top.show { display: flex; }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2rem; }
+            .content-card, .quiz-container { padding: 20px; }
+            .vocab-grid { grid-template-columns: 1fr; }
+            .motivation-row { font-size: 1rem; gap: 10px; }
+            .motivation-highlight { font-size: 1.2rem; }
+            .motivation-paper { padding: 15px 20px; }
+            .visual-container { height: 220px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    
+        /* === V2 LEARNING SYSTEM === */
+        .v2-dashboard {
+            display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px;
+            margin:28px 0 22px;
+        }
+        .v2-stat {
+            padding:18px; border:1px solid var(--glass-border); border-radius:16px;
+            background:linear-gradient(145deg,rgba(0,212,170,.10),rgba(123,44,191,.12));
+            text-align:center;
+        }
+        .v2-stat strong { display:block; font:800 1.8rem 'Montserrat',sans-serif; color:var(--mint); }
+        .v2-stat span { color:var(--text-muted); font-size:.85rem; }
+        .v2-tools {
+            display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:center;
+            margin:20px 0 24px;
+        }
+        .v2-search {
+            flex:1 1 260px; max-width:520px; padding:13px 16px; border-radius:30px;
+            border:1px solid var(--glass-border); background:rgba(255,255,255,.06);
+            color:var(--text-main); outline:none; font:inherit;
+        }
+        .v2-search:focus { border-color:var(--mint); box-shadow:0 0 0 3px var(--mint-glow); }
+        .v2-action {
+            border:1px solid var(--glass-border); border-radius:24px; padding:10px 16px;
+            color:var(--text-main); background:var(--glass-bg); cursor:pointer; font-weight:700;
+        }
+        .v2-action:hover { border-color:var(--mint); }
+        .v2-action.primary { background:linear-gradient(135deg,var(--mint),var(--ice)); color:#07121a; }
+        .v2-card-actions { display:flex; gap:7px; margin-top:9px; flex-wrap:wrap; justify-content:center; }
+        .v2-card-actions button {
+            border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.07);
+            color:#fff; border-radius:16px; padding:6px 10px; cursor:pointer; font-size:.72rem;
+        }
+        .v2-card-actions button.selected { background:var(--mint); color:#07121a; border-color:var(--mint); font-weight:800; }
+        .v2-card-status { font-size:.72rem; color:var(--sun); min-height:1em; margin-top:5px; }
+        .v2-empty { text-align:center; color:var(--text-muted); padding:28px; grid-column:1/-1; }
+        .v2-quiz-tools { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:20px; }
+        .v2-feedback { margin-top:9px; color:#c8e9df; font-size:.9rem; line-height:1.5; }
+        .v2-progress-track { height:8px; border-radius:20px; background:rgba(255,255,255,.1); overflow:hidden; margin-top:10px; }
+        .v2-progress-fill { height:100%; width:0; background:linear-gradient(90deg,var(--ice),var(--mint),var(--sun)); transition:width .3s; }
+        .v2-note { color:var(--text-muted); font-size:.82rem; text-align:center; margin:10px auto 0; max-width:780px; }
+        @media(max-width:650px) { .v2-dashboard { grid-template-columns:1fr; } .v2-stat { padding:13px; } }
+
+    </style>
+</head>
+<body>
+
+<div id="canvas-container"></div>
+<div id="progress-bar"></div>
+
+<!-- MOTIVATIONAL BANNER -->
+<div class="motivation-container">
+    <div class="motivation-paper">
+        <div class="motivation-row">
+            <span class="motivation-text">No Results?</span>
+            <span class="motivation-highlight">Keep Working.</span>
+        </div>
+        <div class="motivation-row">
+            <span class="motivation-text">Bad Results?</span>
+            <span class="motivation-highlight">Keep Working.</span>
+        </div>
+        <div class="motivation-row">
+            <span class="motivation-text">Good Results?</span>
+            <span class="motivation-highlight">Keep Working.</span>
+        </div>
+    </div>
+</div>
+
+<header>
+    <h1 class="serif-title">Climate Change</h1>
+    <p>Causes & Effects | Sabablari va Oqibatlari</p>
+</header>
+
+<div class="container">
+    <div class="lang-switch">
+        <button class="lang-btn active" onclick="switchLang('en', this)">🇬🇧 English</button>
+        <button class="lang-btn" onclick="switchLang('uz', this)">🇺🇿 O'zbekcha</button>
+    </div>
+
+    <div class="content-card reveal">
+        
+        <!-- ENGLISH CONTENT -->
+        <div id="content-en" class="tab-content active">
+            <div class="quote-banner">
+                "The Earth does not belong to us: we belong to the Earth."
+                <span class="quote-author">— Chief Seattle</span>
+            </div>
+
+            <h2>What is Climate Change?</h2>
+            <p>Climate change refers to <span class="highlight">long-term changes</span> in the Earth's normal weather conditions. Although the Earth's climate has changed naturally in the past, the rapid warming we are experiencing today is mainly caused by <span class="highlight-danger">human activities</span>. These changes affect our environment, our health, our food and water supplies, and the future of our planet. Understanding the causes and effects of climate change is the first step towards finding solutions.</p>
+
+            <h3>Causes of Climate Change</h3>
+            <p>One of the main causes of climate change is the burning of <span class="highlight">fossil fuels</span>. Fossil fuels such as coal, oil and natural gas are used to generate electricity, run factories and power vehicles. When these fuels are burned, they release <span class="highlight-danger">carbon dioxide</span> and other greenhouse gases into the atmosphere. These gases trap heat from the sun and prevent it from escaping into space, causing the Earth to become warmer.</p>
+            <p><span class="highlight">Deforestation</span> is another major cause. Trees play an important role in keeping the climate balanced because they absorb carbon dioxide from the air and release oxygen. However, when forests are cut down for farming, construction or other activities, fewer trees are available to absorb carbon dioxide. In addition, when trees are burned or left to decay, the carbon stored in them is released back into the atmosphere.</p>
+            <p><span class="highlight">Agriculture and livestock farming</span> also contribute to climate change. Livestock such as cattle produce <span class="highlight-danger">methane gas</span> during digestion, and the use of fertilisers in farming releases <span class="highlight-danger">nitrous oxide</span>. Both of these gases are much more powerful than carbon dioxide in trapping heat. Waste from landfills is another source, as it produces methane when it breaks down.</p>
+
+            <!-- Visual 1: Factory Smoke -->
+            <div class="visual-container factory-smoke reveal">
+                <div class="factory">
+                    <div class="chimney"><div class="smoke"></div></div>
+                    <div class="chimney"><div class="smoke"></div></div>
+                    <div class="chimney"><div class="smoke"></div></div>
+                    <div class="chimney"><div class="smoke"></div></div>
+                </div>
+                <div class="visual-caption">Burning fossil fuels — CO₂ emission</div>
+            </div>
+
+            <p>All these human activities lead to an increase in greenhouse gases, and this is what drives climate change.</p>
+
+            <h2>Effects of Climate Change</h2>
+            <p>The effects of climate change are already being felt in many parts of the world. One of the most obvious effects is the <span class="highlight-danger">rise in global temperatures</span>. As the Earth gets warmer, heat waves are becoming more frequent and more intense. These extreme temperatures can be dangerous to human health, especially for the elderly, children and people with existing illnesses. Changes in temperature also affect rainfall patterns. Some areas receive less rain and experience long droughts, while others face heavy rains and floods.</p>
+
+            <!-- Visual 2: Globe Warming -->
+            <div class="visual-container globe-warming reveal">
+                <div class="heat-wave"></div>
+                <div class="heat-wave"></div>
+                <div class="heat-wave"></div>
+                <div class="sun-ray"></div>
+                <div class="sun-ray"></div>
+                <div class="sun-ray"></div>
+                <div class="globe"></div>
+                <div class="visual-caption">Global warming — rising temperatures</div>
+            </div>
+
+            <h3>Melting Ice & Rising Seas</h3>
+            <p>Melting of glaciers and ice sheets is another serious effect. As temperatures rise, ice in polar regions and on mountains melts at a faster rate. This adds more water to the oceans, causing <span class="highlight-danger">sea levels to rise</span>. Rising sea levels threaten coastal communities, leading to flooding, erosion and even the loss of land. Many small islands are at risk of disappearing in the future.</p>
+
+            <!-- Visual 3: Melting Ice -->
+            <div class="visual-container melting-ice reveal">
+                <div class="iceberg"></div>
+                <div class="drip"></div>
+                <div class="drip"></div>
+                <div class="drip"></div>
+                <div class="drip"></div>
+                <div class="water-level"></div>
+                <div class="visual-caption">Melting glaciers — rising sea levels</div>
+            </div>
+
+            <h3>Threats to Food & Wildlife</h3>
+            <p>Climate change also affects agriculture and food production. Farmers depend on suitable weather and enough rainfall to grow crops. Droughts, floods and extreme heat can destroy crops, reduce yields and make farming more difficult. When food production is affected, food prices go up and some people may not have enough to eat. This can lead to hunger and poverty, especially in developing countries.</p>
+            <p>Plants and animals are not left out. Many species struggle to survive because their habitats are changing or disappearing. Some animals have to move to new areas, while others are unable to adapt and may become <span class="highlight-danger">extinct</span>. Loss of biodiversity affects the balance of ecosystems, which are important for clean air, clean water and overall life on Earth.</p>
+
+            <!-- Visual 4: Deforestation -->
+            <div class="visual-container deforestation reveal">
+                <div class="tree"></div>
+                <div class="tree"></div>
+                <div class="tree"></div>
+                <div class="stump"></div>
+                <div class="tree"></div>
+                <div class="tree"></div>
+                <div class="falling-tree"></div>
+                <div class="visual-caption">Deforestation — loss of biodiversity</div>
+            </div>
+
+            <h3>Human Health Risks</h3>
+            <p>Climate change also affects human health in other ways. Poor air quality, caused by heat and pollution, can lead to breathing problems. The spread of diseases like malaria and dengue fever may increase as warmer temperatures allow mosquitoes to live in more areas.</p>
+
+            <!-- Visual 5: Extreme Weather -->
+            <div class="visual-container extreme-weather reveal">
+                <div class="storm-cloud"></div>
+                <div class="lightning"></div>
+                <div class="lightning"></div>
+                <div class="rain-drop"></div>
+                <div class="rain-drop"></div>
+                <div class="rain-drop"></div>
+                <div class="rain-drop"></div>
+                <div class="rain-drop"></div>
+                <div class="rain-drop"></div>
+                <div class="rain-drop"></div>
+                <div class="visual-caption">Extreme weather — storms, floods, droughts</div>
+            </div>
+
+            <h2>Conclusion</h2>
+            <p>In conclusion, climate change is a serious issue that affects everyone and everything on Earth. It is largely caused by human activities such as burning fossil fuels, cutting down forests, farming and poor waste management. Its effects include rising temperatures, extreme weather, rising sea levels, threats to food production, loss of wildlife and risks to human health.</p>
+            <p>The good news is that we can all play a part in solving this problem. By <span class="highlight">saving energy</span>, <span class="highlight">planting trees</span>, <span class="highlight">reducing waste</span>, using clean transport and supporting green technologies, we can protect our planet for ourselves and for future generations.</p>
+
+            <div class="quote-banner">
+                <strong>Remember:</strong> We do not inherit the Earth from our ancestors; we borrow it from our children.
+            </div>
+        </div>
+
+        <!-- UZBEK CONTENT -->
+        <div id="content-uz" class="tab-content">
+            <div class="quote-banner">
+                "Yer bizga tegishli emas: biz Yerga tegishlimiz."
+                <span class="quote-author">— Bosh Seattle</span>
+            </div>
+
+            <h2>Iqlim O'zgarishi Nima?</h2>
+            <p>Iqlim o'zgarishi — bu Yerning oddiy ob-havo sharoitlaridagi <span class="highlight">uzoq muddatli o'zgarishlar</span>. Garchi Yer iqlimi o'tmishda tabiiy ravishda o'zgargan bo'lsa-da, bugungi kunda biz boshdan kechirayotgan tez isish asosan <span class="highlight-danger">inson faoliyati</span> tufayli yuzaga kelmoqda. Bu o'zgarishlar atrof-muhitimizga, sog'lig'imizga, oziq-ovqat va suv ta'minotimizga hamda sayyoramiz kelajagiga ta'sir qiladi. Iqlim o'zgarishining sabablari va oqibatlarini tushunish — yechim topish yo'lidagi birinchi qadamdir.</p>
+
+            <h3>Iqlim O'zgarishining Sabablari</h3>
+            <p>Iqlim o'zgarishining asosiy sabablaridan biri — <span class="highlight">qazib olinadigan yoqilg'ilarni</span> yoqishdir. Ko'mir, neft va tabiiy gaz kabi qazib olinadigan yoqilg'ilar elektr energiyasi ishlab chiqarish, fabrikalarni ishga tushirish va transport vositalarini harakatlantirish uchun ishlatiladi. Bu yoqilg'ilar yoqilganda, ular atmosferaga <span class="highlight-danger">karbonat angidrid</span> va boshqa issiqxona gazlarini chiqaradi. Bu gazlar quyosh issiqligini ushlab qoladi va uning kosmosga chiqishiga to'sqinlik qiladi, natijada Yer isiy boshlaydi.</p>
+            <p><span class="highlight">O'rmonlarning kesilishi</span> — yana bir asosiy sabab. Daraxtlar iqlim muvozanatini saqlashda muhim rol o'ynaydi, chunki ular havodan karbonat angidridni yutadi va kislorod chiqaradi. Ammo o'rmonlar dehqonchilik, qurilish yoki boshqa faoliyatlar uchun kesilganda, karbonat angidridni yutadigan daraxtlar kamayadi. Bundan tashqari, daraxtlar yoqilganda yoki chirishga qoldirilganda, ularda saqlangan uglerod yana atmosferaga chiqariladi.</p>
+            <p><span class="highlight">Dehqonchilik va chorvachilik</span> ham iqlim o'zgarishiga hissa qo'shadi. Qoramol kabi chorva mollari hazm qilish jarayonida <span class="highlight-danger">metan gazi</span> ishlab chiqaradi, dehqonchilikda o'g'itlardan foydalanish esa <span class="highlight-danger">azot oksidi</span>ni chiqaradi. Bu ikkala gaz ham issiqlikni ushlab qolishda karbonat angidriddan ancha kuchliroqdir. Chiqindixonalardagi chiqindilar ham boshqa manba bo'lib, ular parchalanganda metan ishlab chiqaradi.</p>
+
+            <!-- Visual 1: Factory Smoke (UZ) -->
+            <div class="visual-container factory-smoke reveal">
+                <div class="factory">
+                    <div class="chimney"><div class="smoke"></div></div>
+                    <div class="chimney"><div class="smoke"></div></div>
+                    <div class="chimney"><div class="smoke"></div></div>
+                    <div class="chimney"><div class="smoke"></div></div>
+                </div>
+                <div class="visual-caption">Qazib olinadigan yoqilg'ilarni yoqish — CO₂ chiqindisi</div>
+            </div>
+
+            <p>Bu barcha inson faoliyatlari issiqxona gazlarining ko'payishiga olib keladi va bu iqlim o'zgarishini keltirib chiqaradi.</p>
+
+            <h2>Iqlim O'zgarishining Oqibatlari</h2>
+            <p>Iqlim o'zgarishining oqibatlari dunyoning ko'p joylarida allaqachon sezilmoqda. Eng aniq oqibatlardan biri — <span class="highlight-danger">global haroratning ko'tarilishi</span>. Yer isigan sari, issiqlik to'lqinlari tez-tez va kuchliroq bo'lib bormoqda. Bu ekstremal haroratlar inson sog'lig'i uchun xavfli bo'lishi mumkin, ayniqsa qariyalar, bolalar va kasalligi bor odamlar uchun. Haroratning o'zgarishi yog'ingarchilik shakllariga ham ta'sir qiladi. Ba'zi hududlar kamroq yomg'ir oladi va uzoq qurg'oqchilikni boshdan kechiradi, boshqalari esa kuchli yomg'ir va suv toshqinlariga duch keladi.</p>
+
+            <!-- Visual 2: Globe Warming (UZ) -->
+            <div class="visual-container globe-warming reveal">
+                <div class="heat-wave"></div>
+                <div class="heat-wave"></div>
+                <div class="heat-wave"></div>
+                <div class="sun-ray"></div>
+                <div class="sun-ray"></div>
+                <div class="sun-ray"></div>
+                <div class="globe"></div>
+                <div class="visual-caption">Global isish — haroratning ko'tarilishi</div>
+            </div>
+
+            <h3>Muzlarning Erishi va Dengizlarning Ko'tarilishi</h3>
+            <p>Muzliklar va muz qatlamlarining erishi — yana bir jiddiy oqibat. Harorat ko'tarilganda, qutb hududlaridagi va tog'lardagi muz tezroq eriydi. Bu okeanlarga ko'proq suv qo'shadi va <span class="highlight-danger">dengiz sathining ko'tarilishiga</span> olib keladi. Dengiz sathining ko'tarilishi qirg'oq bo'yidagi jamoalarga tahdid soladi, suv toshqinlari, eroziya va hatto erlarning yo'qolishiga olib keladi. Ko'plab kichik orollar kelajakda yo'q bo'lib ketish xavfi ostida.</p>
+
+            <!-- Visual 3: Melting Ice (UZ) -->
+            <div class="visual-container melting-ice reveal">
+                <div class="iceberg"></div>
+                <div class="drip"></div>
+                <div class="drip"></div>
+                <div class="drip"></div>
+                <div class="drip"></div>
+                <div class="water-level"></div>
+                <div class="visual-caption">Muzliklarning erishi — dengiz sathining ko'tarilishi</div>
+            </div>
+
+            <h3>Oziq-ovqat va Yovvoyi Tabiatga Tahdidlar</h3>
+            <p>Iqlim o'zgarishi dehqonchilik va oziq-ovqat ishlab chiqarishga ham ta'sir qiladi. Fermerlar ekin yetishtirish uchun mos ob-havo va yetarli yog'ingarchilikka bog'liq. Qurg'oqchilik, suv toshqinlari va ekstremal issiqlik ekinlarni yo'q qilishi, hosilni kamaytirishi va dehqonchilikni qiyinlashtirishi mumkin. Oziq-ovqat ishlab chiqarish ta'sirlanganda, oziq-ovqat narxlari ko'tariladi va ba'zi odamlar yetarli ovqatga ega bo'lmaydilar. Bu, ayniqsa rivojlanayotgan mamlakatlarda ochlik va qashshoqlikka olib kelishi mumkin.</p>
+            <p>O'simliklar va hayvonlar ham chetda qolmaydi. Ko'plab turlar yashash joylari o'zgarayotgani yoki yo'qolayotgani sababli omon qolish uchun kurashmoqda. Ba'zi hayvonlar yangi hududlarga ko'chishga majbur bo'lishadi, boshqalari esa moslasha olmaydi va <span class="highlight-danger">yo'q bo'lib ketishi</span> mumkin. Biologik xilma-xillikning yo'qolishi ekotizimlar muvozanatiga ta'sir qiladi, bu esa toza havo, toza suv va Yerdagi umumiy hayot uchun muhimdir.</p>
+
+            <!-- Visual 4: Deforestation (UZ) -->
+            <div class="visual-container deforestation reveal">
+                <div class="tree"></div>
+                <div class="tree"></div>
+                <div class="tree"></div>
+                <div class="stump"></div>
+                <div class="tree"></div>
+                <div class="tree"></div>
+                <div class="falling-tree"></div>
+                <div class="visual-caption">O'rmonlarning kesilishi — biologik xilma-xillikning yo'qolishi</div>
+            </div>
+
+            <h3>Inson Salomatligiga Xavflar</h3>
+            <p>Iqlim o'zgarishi inson salomatligiga boshqa yo'llar bilan ham ta'sir qiladi. Issiqlik va ifloslanish tufayli yuzaga keladigan havoning past sifati nafas olish muammolariga olib kelishi mumkin. Bezgak va dang kasalliklari kabi kasalliklarning tarqalishi kuchayishi mumkin, chunki issiqroq harorat chivinlarga ko'proq hududlarda yashash imkonini beradi.</p>
+
+            <!-- Visual 5: Extreme Weather (UZ) -->
+            <div class="visual-container extreme-weather reveal">
+                <div class="storm-cloud"></div>
+                <div class="lightning"></div>
+                <div class="lightning"></div>
+                <div class="rain-drop"></div>
+                <div class="rain-drop"></div>
+                <div class="rain-drop"></div>
+                <div class="rain-drop"></div>
+                <div class="rain-drop"></div>
+                <div class="rain-drop"></div>
+                <div class="rain-drop"></div>
+                <div class="visual-caption">Ekstremal ob-havo — bo'ronlar, suv toshqinlari, qurg'oqchilik</div>
+            </div>
+
+            <h2>Xulosa</h2>
+            <p>Xulosa qilib aytganda, iqlim o'zgarishi — bu Yerdagi har bir kishi va har bir narsaga ta'sir qiladigan jiddiy muammo. Bu asosan qazib olinadigan yoqilg'ilarni yoqish, o'rmonlarni kesish, dehqonchilik va chiqindilarni yomon boshqarish kabi inson faoliyatlari tufayli yuzaga keladi. Uning oqibatlariga haroratning ko'tarilishi, ekstremal ob-havo, dengiz sathining ko'tarilishi, oziq-ovqat ishlab chiqarishga tahdidlar, yovvoyi tabiatning yo'qolishi va inson salomatligiga xavflar kiradi.</p>
+            <p>Yaxshi xabar shundaki, barchamiz bu muammoni hal qilishda o'z hissamizni qo'sha olamiz. <span class="highlight">Energiyani tejash</span>, <span class="highlight">daraxt ekish</span>, <span class="highlight">chiqindilarni kamaytirish</span>, toza transportdan foydalanish va yashil texnologiyalarni qo'llab-quvvatlash orqali biz sayyoramizni o'zimiz va kelajak avlodlar uchun himoya qila olamiz.</p>
+
+            <div class="quote-banner">
+                <strong>Esda tuting:</strong> Biz Yerni ajdodlarimizdan meros qilib olmaymiz; biz uni bolalarimizdan qarzga olamiz.
+            </div>
+        </div>
+    </div>
+
+    <!-- VOCABULARY SECTION -->
+    <h2 class="section-title">📚 Vocabulary Master (125+ Words)</h2>
+    <p class="section-subtitle">Maqoladan olingan <strong>125 dan ortiq</strong> so'z (B1, B2, C1). Kartochkani bosib tarjimani ko'ring.</p>
+    
+    <section class="v2-dashboard" aria-label="O‘rganish statistikasi">
+        <div class="v2-stat"><strong id="v2-known">0</strong><span>Bilaman deb belgilangan</span></div>
+        <div class="v2-stat"><strong id="v2-review">0</strong><span>Takrorlash kerak</span></div>
+        <div class="v2-stat"><strong id="v2-total">0</strong><span>Jami lug‘at kartochkasi</span></div>
+    </section>
+    <div class="v2-progress-track" aria-label="Lug‘atni o‘zlashtirish progressi">
+        <div class="v2-progress-fill" id="v2-vocab-progress"></div>
+    </div>
+    <p class="v2-note">Kartochkani oching, so‘zni bilsangiz “Bilaman”, qiynalsangiz “Takrorlash” tugmasini bosing. Holatingiz shu brauzerda saqlanadi.</p>
+    <div class="v2-tools">
+        <input class="v2-search" id="v2-vocab-search" type="search" placeholder="So‘z, tarjima yoki misolni qidiring..." aria-label="Lug‘atni qidirish">
+        <button class="v2-action" type="button" onclick="showVocabStatus('review')">Takrorlashlar</button>
+        <button class="v2-action" type="button" onclick="showVocabStatus('all')">Barchasini ko‘rish</button>
+    </div>
+    <div class="level-filter">
+        <button class="level-btn active" onclick="filterVocab('all', this)">Barchasi</button>
+        <button class="level-btn" onclick="filterVocab('B1', this)">B1</button>
+        <button class="level-btn" onclick="filterVocab('B2', this)">B2</button>
+        <button class="level-btn" onclick="filterVocab('C1', this)">C1</button>
+    </div>
+
+    <div class="vocab-grid" id="vocab-list"></div>
+
+    <!-- QUIZ -->
+    <div class="quiz-container reveal">
+        <h2 class="section-title" style="margin-top: 0; font-size: 2rem;">🎯 Bilimingizni sinang</h2>
+        <p style="text-align: center; margin-bottom: 30px; color: #aaa;">Maqola bo'yicha savollarga javob bering.</p>
+        <div id="quiz-wrapper"></div>
+        <div class="quiz-result" id="quiz-result"></div>
+    </div>
+
+</div>
+
+<footer>
+    <p>Climate Change &copy; 2024. Interaktiv ta'lim platformasi.</p>
+</footer>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+<script>
+    // ==========================================
+    // 1. STARRY BACKGROUND (with palette colors)
+    // ==========================================
+    const canvasBg = document.createElement('canvas');
+    const ctxBg = canvasBg.getContext('2d');
+    document.getElementById('canvas-container').appendChild(canvasBg);
+    let wBg, hBg, stars = [], mouseX = 0, mouseY = 0;
+
+    function resizeBg() { wBg = canvasBg.width = window.innerWidth; hBg = canvasBg.height = window.innerHeight; }
+    window.addEventListener('resize', resizeBg); resizeBg();
+
+    const starColors = [
+        'rgba(0, 212, 170, ',   // mint
+        'rgba(255, 107, 53, ',  // fire
+        'rgba(255, 210, 63, ',  // sun
+        'rgba(76, 201, 240, ',  // ice
+        'rgba(123, 44, 191, ',  // violet
+        'rgba(255, 255, 255, '  // white
+    ];
+
+    for (let i = 0; i < 250; i++) {
+        stars.push({
+            x: Math.random() * wBg,
+            y: Math.random() * hBg,
+            z: Math.random() * wBg,
+            size: Math.random() * 2 + 0.5,
+            opacity: Math.random(),
+            speed: Math.random() * 0.05 + 0.01,
+            color: starColors[Math.floor(Math.random() * starColors.length)]
+        });
+    }
+    window.addEventListener('mousemove', (e) => { mouseX = (e.clientX - wBg / 2) * 0.05; mouseY = (e.clientY - hBg / 2) * 0.05; });
+
+    function drawStarsBg() {
+        ctxBg.clearRect(0, 0, wBg, hBg);
+        stars.forEach(star => {
+            star.opacity += star.speed;
+            if (star.opacity > 1 || star.opacity < 0.1) star.speed = -star.speed;
+            const px = mouseX * (star.z / wBg), py = mouseY * (star.z / hBg);
+            ctxBg.beginPath();
+            ctxBg.arc(star.x + px, star.y + py, star.size, 0, Math.PI * 2);
+            ctxBg.fillStyle = star.color + star.opacity + ')';
+            ctxBg.fill();
+        });
+        requestAnimationFrame(drawStarsBg);
+    }
+    drawStarsBg();
+
+    // ==========================================
+    // 2. VOCABULARY DATA (125 Words)
+    // ==========================================
+    const vocabData = [
+        // B1 LEVEL (43)
+        { en: "Climate", uz: "Iqlim", pron: "/ˈklaɪmət/", ex: "Climate change affects everyone.", lvl: "B1" },
+        { en: "Weather", uz: "Ob-havo", pron: "/ˈweðər/", ex: "The weather is changing rapidly.", lvl: "B1" },
+        { en: "Earth", uz: "Yer", pron: "/ɜːrθ/", ex: "We must protect the Earth.", lvl: "B1" },
+        { en: "Change", uz: "O'zgarish", pron: "/tʃeɪndʒ/", ex: "Climate change is a global issue.", lvl: "B1" },
+        { en: "Cause", uz: "Sabab", pron: "/kɔːz/", ex: "What causes climate change?", lvl: "B1" },
+        { en: "Effect", uz: "Oqibat", pron: "/ɪˈfekt/", ex: "The effects are already visible.", lvl: "B1" },
+        { en: "Warm", uz: "Iliq, isimoq", pron: "/wɔːrm/", ex: "The Earth is getting warmer.", lvl: "B1" },
+        { en: "Hot", uz: "Issiq", pron: "/hɒt/", ex: "It is very hot this summer.", lvl: "B1" },
+        { en: "Cold", uz: "Sovuq", pron: "/koʊld/", ex: "Winters are becoming colder.", lvl: "B1" },
+        { en: "Rain", uz: "Yomg'ir", pron: "/reɪn/", ex: "Heavy rain causes floods.", lvl: "B1" },
+        { en: "Snow", uz: "Qor", pron: "/snoʊ/", ex: "Snow is melting faster now.", lvl: "B1" },
+        { en: "Wind", uz: "Shamol", pron: "/wɪnd/", ex: "Strong winds damage crops.", lvl: "B1" },
+        { en: "Sun", uz: "Quyosh", pron: "/sʌn/", ex: "The sun heats the Earth.", lvl: "B1" },
+        { en: "Heat", uz: "Issiqlik", pron: "/hiːt/", ex: "Heat waves are more frequent.", lvl: "B1" },
+        { en: "Water", uz: "Suv", pron: "/ˈwɔːtər/", ex: "Clean water is essential.", lvl: "B1" },
+        { en: "Air", uz: "Havo", pron: "/er/", ex: "Air pollution is a problem.", lvl: "B1" },
+        { en: "Tree", uz: "Daraxt", pron: "/triː/", ex: "Trees absorb carbon dioxide.", lvl: "B1" },
+        { en: "Forest", uz: "O'rmon", pron: "/ˈfɒrɪst/", ex: "Forests are being cut down.", lvl: "B1" },
+        { en: "Animal", uz: "Hayvon", pron: "/ˈænɪml/", ex: "Many animals lose their homes.", lvl: "B1" },
+        { en: "Plant", uz: "O'simlik", pron: "/plænt/", ex: "Plants need water and sunlight.", lvl: "B1" },
+        { en: "Food", uz: "Oziq-ovqat", pron: "/fuːd/", ex: "Food production is affected.", lvl: "B1" },
+        { en: "Farmer", uz: "Fermer", pron: "/ˈfɑːrmər/", ex: "Farmers depend on good weather.", lvl: "B1" },
+        { en: "Crop", uz: "Hosil, ekin", pron: "/krɒp/", ex: "Drought destroys crops.", lvl: "B1" },
+        { en: "Health", uz: "Salomatlik", pron: "/helθ/", ex: "Climate change affects health.", lvl: "B1" },
+        { en: "Disease", uz: "Kasallik", pron: "/dɪˈziːz/", ex: "Some diseases spread faster.", lvl: "B1" },
+        { en: "Future", uz: "Kelajak", pron: "/ˈfjuːtʃər/", ex: "We must think about the future.", lvl: "B1" },
+        { en: "Solution", uz: "Yechim", pron: "/səˈluːʃn/", ex: "We need solutions to this problem.", lvl: "B1" },
+        { en: "Energy", uz: "Energiya", pron: "/ˈenərdʒi/", ex: "Save energy at home.", lvl: "B1" },
+        { en: "Waste", uz: "Chiqindi", pron: "/weɪst/", ex: "Reduce waste in your daily life.", lvl: "B1" },
+        { en: "Pollution", uz: "Ifloslanish", pron: "/pəˈluːʃn/", ex: "Pollution harms the environment.", lvl: "B1" },
+        { en: "Environment", uz: "Atrof-muhit", pron: "/ɪnˈvaɪrənmənt/", ex: "We must protect the environment.", lvl: "B1" },
+        { en: "Ocean", uz: "Okean", pron: "/ˈoʊʃn/", ex: "Oceans are getting warmer.", lvl: "B1" },
+        { en: "Sea", uz: "Dengiz", pron: "/siː/", ex: "Sea levels are rising.", lvl: "B1" },
+        { en: "Island", uz: "Orol", pron: "/ˈaɪlənd/", ex: "Small islands may disappear.", lvl: "B1" },
+        { en: "Level", uz: "Sath, daraja", pron: "/ˈlevl/", ex: "The water level is rising.", lvl: "B1" },
+        { en: "Land", uz: "Yer, quruqlik", pron: "/lænd/", ex: "Coastal land is being lost.", lvl: "B1" },
+        { en: "Coast", uz: "Qirg'oq", pron: "/koʊst/", ex: "Coastal communities are at risk.", lvl: "B1" },
+        { en: "Flood", uz: "Suv toshqini", pron: "/flʌd/", ex: "Floods destroy homes.", lvl: "B1" },
+        { en: "Drought", uz: "Qurg'oqchilik", pron: "/draʊt/", ex: "Droughts are becoming longer.", lvl: "B1" },
+        { en: "Storm", uz: "Bo'ron", pron: "/stɔːrm/", ex: "Storms are more intense now.", lvl: "B1" },
+        { en: "Ice", uz: "Muz", pron: "/aɪs/", ex: "Ice is melting at the poles.", lvl: "B1" },
+        { en: "Melt", uz: "Erimoq", pron: "/melt/", ex: "Glaciers are melting fast.", lvl: "B1" },
+        { en: "Problem", uz: "Muammo", pron: "/ˈprɒbləm/", ex: "Climate change is a global problem.", lvl: "B1" },
+        { en: "Help", uz: "Yordam bermoq", pron: "/help/", ex: "We can all help the planet.", lvl: "B1" },
+
+        // B2 LEVEL (48)
+        { en: "Atmosphere", uz: "Atmosfera", pron: "/ˈætməsfɪr/", ex: "Greenhouse gases fill the atmosphere.", lvl: "B2" },
+        { en: "Carbon dioxide", uz: "Karbonat angidrid", pron: "/ˈkɑːrbən daɪˈɒksaɪd/", ex: "Carbon dioxide traps heat.", lvl: "B2" },
+        { en: "Fossil fuel", uz: "Qazib olinadigan yoqilg'i", pron: "/ˈfɒsl fjuːəl/", ex: "Burning fossil fuels releases CO₂.", lvl: "B2" },
+        { en: "Coal", uz: "Ko'mir", pron: "/koʊl/", ex: "Coal is a fossil fuel.", lvl: "B2" },
+        { en: "Oil", uz: "Neft", pron: "/ɔɪl/", ex: "Oil is used to power vehicles.", lvl: "B2" },
+        { en: "Natural gas", uz: "Tabiiy gaz", pron: "/ˈnætʃrəl ɡæs/", ex: "Natural gas is a fossil fuel.", lvl: "B2" },
+        { en: "Generate", uz: "Ishlab chiqarmoq", pron: "/ˈdʒenəreɪt/", ex: "Power plants generate electricity.", lvl: "B2" },
+        { en: "Electricity", uz: "Elektr energiyasi", pron: "/ɪˌlekˈtrɪsəti/", ex: "We need clean electricity.", lvl: "B2" },
+        { en: "Vehicle", uz: "Transport vositasi", pron: "/ˈviːəkl/", ex: "Vehicles produce emissions.", lvl: "B2" },
+        { en: "Release", uz: "Chiqarmoq (gaz)", pron: "/rɪˈliːs/", ex: "Factories release harmful gases.", lvl: "B2" },
+        { en: "Greenhouse gas", uz: "Issiqxona gazi", pron: "/ˈɡriːnhaʊs ɡæs/", ex: "Greenhouse gases cause warming.", lvl: "B2" },
+        { en: "Trap", uz: "Ushlab qolmoq", pron: "/træp/", ex: "These gases trap heat in the atmosphere.", lvl: "B2" },
+        { en: "Escape", uz: "Chiqib ketmoq", pron: "/ɪˈskeɪp/", ex: "Heat cannot escape into space.", lvl: "B2" },
+        { en: "Deforestation", uz: "O'rmonlarning kesilishi", pron: "/ˌdiːˌfɒrɪˈsteɪʃn/", ex: "Deforestation worsens climate change.", lvl: "B2" },
+        { en: "Absorb", uz: "Yutmoq, shimmoq", pron: "/əbˈzɔːrb/", ex: "Trees absorb carbon dioxide.", lvl: "B2" },
+        { en: "Oxygen", uz: "Kislorod", pron: "/ˈɒksɪdʒən/", ex: "Trees release oxygen.", lvl: "B2" },
+        { en: "Decay", uz: "Chirimoq", pron: "/dɪˈkeɪ/", ex: "Decaying trees release carbon.", lvl: "B2" },
+        { en: "Livestock", uz: "Chorva mollari", pron: "/ˈlaɪvstɒk/", ex: "Livestock produces methane.", lvl: "B2" },
+        { en: "Cattle", uz: "Qoramol", pron: "/ˈkætl/", ex: "Cattle produce methane during digestion.", lvl: "B2" },
+        { en: "Methane", uz: "Metan", pron: "/ˈmeθeɪn/", ex: "Methane is a powerful greenhouse gas.", lvl: "B2" },
+        { en: "Digestion", uz: "Hazm qilish", pron: "/daɪˈdʒestʃən/", ex: "Methane is produced during digestion.", lvl: "B2" },
+        { en: "Fertiliser", uz: "O'g'it", pron: "/ˈfɜːrtəlaɪzər/", ex: "Fertilisers release nitrous oxide.", lvl: "B2" },
+        { en: "Nitrous oxide", uz: "Azot oksidi", pron: "/ˈnaɪtrəs ˈɒksaɪd/", ex: "Nitrous oxide traps heat effectively.", lvl: "B2" },
+        { en: "Landfill", uz: "Chiqindixona", pron: "/ˈlændfɪl/", ex: "Landfills produce methane gas.", lvl: "B2" },
+        { en: "Global", uz: "Global, dunyo miqyosidagi", pron: "/ˈɡloʊbl/", ex: "Global temperatures are rising.", lvl: "B2" },
+        { en: "Temperature", uz: "Harorat", pron: "/ˈtemprətʃər/", ex: "Global temperatures are increasing.", lvl: "B2" },
+        { en: "Heat wave", uz: "Issiqlik to'lqini", pron: "/hiːt weɪv/", ex: "Heat waves are more frequent.", lvl: "B2" },
+        { en: "Frequent", uz: "Tez-tez uchraydigan", pron: "/ˈfriːkwənt/", ex: "Heat waves are becoming frequent.", lvl: "B2" },
+        { en: "Intense", uz: "Kuchli, jiddiy", pron: "/ɪnˈtens/", ex: "Storms are more intense now.", lvl: "B2" },
+        { en: "Extreme", uz: "Ekstremal, haddan tashqari", pron: "/ɪkˈstriːm/", ex: "Extreme weather is a big problem.", lvl: "B2" },
+        { en: "Elderly", uz: "Qariyalar", pron: "/ˈeldərli/", ex: "The elderly are vulnerable to heat.", lvl: "B2" },
+        { en: "Illness", uz: "Kasallik", pron: "/ˈɪlnəs/", ex: "People with illnesses suffer more.", lvl: "B2" },
+        { en: "Rainfall", uz: "Yog'ingarchilik", pron: "/ˈreɪnfɔːl/", ex: "Rainfall patterns are changing.", lvl: "B2" },
+        { en: "Pattern", uz: "Shakl, naqsh", pron: "/ˈpætərn/", ex: "Weather patterns are changing.", lvl: "B2" },
+        { en: "Glacier", uz: "Muzlik", pron: "/ˈɡleɪʃər/", ex: "Glaciers are melting rapidly.", lvl: "B2" },
+        { en: "Ice sheet", uz: "Muz qatlami", pron: "/aɪs ʃiːt/", ex: "Ice sheets are losing mass.", lvl: "B2" },
+        { en: "Polar", uz: "Qutbiy", pron: "/ˈpoʊlər/", ex: "Polar regions are warming fast.", lvl: "B2" },
+        { en: "Erosion", uz: "Eroziya, yemirilish", pron: "/ɪˈroʊʒn/", ex: "Erosion destroys coastal land.", lvl: "B2" },
+        { en: "Community", uz: "Jamoa", pron: "/kəˈmjuːnəti/", ex: "Coastal communities face risks.", lvl: "B2" },
+        { en: "Threaten", uz: "Tahdid solmoq", pron: "/ˈθretn/", ex: "Rising seas threaten coastal towns.", lvl: "B2" },
+        { en: "Agriculture", uz: "Dehqonchilik", pron: "/ˈæɡrɪkʌltʃər/", ex: "Agriculture is affected by droughts.", lvl: "B2" },
+        { en: "Production", uz: "Ishlab chiqarish", pron: "/prəˈdʌkʃn/", ex: "Food production may decline.", lvl: "B2" },
+        { en: "Yield", uz: "Hosil, mahsulot", pron: "/jiːld/", ex: "Droughts reduce crop yields.", lvl: "B2" },
+        { en: "Species", uz: "Tur (biologik)", pron: "/ˈspiːʃiːz/", ex: "Many species are at risk.", lvl: "B2" },
+        { en: "Habitat", uz: "Yashash muhiti", pron: "/ˈhæbɪtæt/", ex: "Habitat loss threatens animals.", lvl: "B2" },
+        { en: "Survive", uz: "Omon qolmoq", pron: "/sərˈvaɪv/", ex: "Some species struggle to survive.", lvl: "B2" },
+        { en: "Adapt", uz: "Moslashmoq", pron: "/əˈdæpt/", ex: "Not all animals can adapt.", lvl: "B2" },
+        { en: "Extinct", uz: "Qirilib ketgan", pron: "/ɪkˈstɪŋkt/", ex: "Some species may become extinct.", lvl: "B2" },
+        { en: "Biodiversity", uz: "Biologik xilma-xillik", pron: "/ˌbaɪoʊdaɪˈvɜːrsəti/", ex: "Loss of biodiversity is serious.", lvl: "B2" },
+        { en: "Ecosystem", uz: "Ekotizim", pron: "/ˈiːkoʊsɪstəm/", ex: "Ecosystems maintain balance.", lvl: "B2" },
+        { en: "Balance", uz: "Muvozanat", pron: "/ˈbæləns/", ex: "Nature needs balance.", lvl: "B2" },
+
+        // C1 LEVEL (34)
+        { en: "Long-term", uz: "Uzoq muddatli", pron: "/ˌlɒŋ ˈtɜːrm/", ex: "Climate change is a long-term problem.", lvl: "C1" },
+        { en: "Rapid", uz: "Tez, jadal", pron: "/ˈræpɪd/", ex: "Rapid warming is a serious concern.", lvl: "C1" },
+        { en: "Essential", uz: "Muhim, zarur", pron: "/ɪˈsenʃl/", ex: "Water is essential for life.", lvl: "C1" },
+        { en: "Supply", uz: "Ta'minot", pron: "/səˈplaɪ/", ex: "Food supply is threatened.", lvl: "C1" },
+        { en: "Understanding", uz: "Tushunish", pron: "/ˌʌndərˈstændɪŋ/", ex: "Understanding the causes is key.", lvl: "C1" },
+        { en: "Mainly", uz: "Asosan", pron: "/ˈmeɪnli/", ex: "The warming is mainly caused by humans.", lvl: "C1" },
+        { en: "Naturally", uz: "Tabiiy ravishda", pron: "/ˈnætʃrəli/", ex: "The climate has changed naturally before.", lvl: "C1" },
+        { en: "Emit", uz: "Chiqarmoq (gaz)", pron: "/ɪˈmɪt/", ex: "Factories emit harmful gases.", lvl: "C1" },
+        { en: "Emission", uz: "Chiqindi (gaz)", pron: "/ɪˈmɪʃn/", ex: "Carbon emissions must be reduced.", lvl: "C1" },
+        { en: "Consequence", uz: "Natija, oqibat", pron: "/ˈkɒnsɪkwəns/", ex: "Global warming has serious consequences.", lvl: "C1" },
+        { en: "Significant", uz: "Muhim, sezilarli", pron: "/sɪɡˈnɪfɪkənt/", ex: "There is a significant rise in temperature.", lvl: "C1" },
+        { en: "Dramatic", uz: "Keskin, ta'sirchan", pron: "/drəˈmætɪk/", ex: "We see a dramatic change in weather.", lvl: "C1" },
+        { en: "Decade", uz: "O'n yillik", pron: "/ˈdekeɪd/", ex: "The last decade was the warmest.", lvl: "C1" },
+        { en: "Accelerate", uz: "Tezlashtirmoq", pron: "/əkˈseləreɪt/", ex: "Warming has accelerated recently.", lvl: "C1" },
+        { en: "Contribute", uz: "Hissa qo'shmoq", pron: "/kənˈtrɪbjuːt/", ex: "Human activities contribute to warming.", lvl: "C1" },
+        { en: "Primarily", uz: "Asosan, birinchi navbatda", pron: "/praɪˈmerəli/", ex: "The problem is primarily caused by humans.", lvl: "C1" },
+        { en: "Vulnerable", uz: "Zaif, himoyasiz", pron: "/ˈvʌlnərəbl/", ex: "Coastal areas are vulnerable to floods.", lvl: "C1" },
+        { en: "Phenomenon", uz: "Hodisa", pron: "/fəˈnɒmɪnən/", ex: "Global warming is a global phenomenon.", lvl: "C1" },
+        { en: "Catastrophic", uz: "Falokatli", pron: "/ˌkætəˈstrɒfɪk/", ex: "The effects could be catastrophic.", lvl: "C1" },
+        { en: "Unprecedented", uz: "Misli ko'rilmagan", pron: "/ʌnˈpresɪdentɪd/", ex: "We face unprecedented challenges.", lvl: "C1" },
+        { en: "Irreversible", uz: "Qaytarib bo'lmaydigan", pron: "/ˌɪrɪˈvɜːrsəbl/", ex: "Some damage is irreversible.", lvl: "C1" },
+        { en: "Mitigate", uz: "Yumshatmoq, kamaytirmoq", pron: "/ˈmɪtɪɡeɪt/", ex: "We must mitigate the effects.", lvl: "C1" },
+        { en: "Adaptation", uz: "Moslashish", pron: "/ˌædæpˈteɪʃn/", ex: "Adaptation is necessary for survival.", lvl: "C1" },
+        { en: "Resilience", uz: "Bardoshlilik, chidamlilik", pron: "/rɪˈzɪliəns/", ex: "We need to build climate resilience.", lvl: "C1" },
+        { en: "Sustain", uz: "Qo'llab-quvvatlamoq", pron: "/səˈsteɪn/", ex: "We must sustain our ecosystems.", lvl: "C1" },
+        { en: "Deplete", uz: "Tugatmoq, kamaytirmoq", pron: "/dɪˈpliːt/", ex: "We are depleting natural resources.", lvl: "C1" },
+        { en: "Resource", uz: "Resurs", pron: "/ˈriːsɔːrs/", ex: "Natural resources are limited.", lvl: "C1" },
+        { en: "Exacerbate", uz: "Kuchaytirmoq, yomonlashtirmoq", pron: "/ɪɡˈzæsərbeɪt/", ex: "Pollution exacerbates climate change.", lvl: "C1" },
+        { en: "Inevitable", uz: "Muqarrar", pron: "/ɪnˈevɪtəbl/", ex: "Some warming is inevitable now.", lvl: "C1" },
+        { en: "Fluctuation", uz: "Tebranish, o'zgarish", pron: "/ˌflʌktʃuˈeɪʃn/", ex: "Temperature fluctuations are normal.", lvl: "C1" },
+        { en: "Equilibrium", uz: "Muvozanat", pron: "/ˌiːkwɪˈlɪbriəm/", ex: "The ecosystem is losing equilibrium.", lvl: "C1" },
+        { en: "Unravel", uz: "Buzilmoq, yechilmoq", pron: "/ʌnˈrævl/", ex: "The climate system may unravel.", lvl: "C1" },
+        { en: "Detrimental", uz: "Zararli", pron: "/ˌdetrɪˈmentl/", ex: "Fossil fuels are detrimental to health.", lvl: "C1" },
+        { en: "Consensus", uz: "Umumiy fikr", pron: "/kənˈsensəs/", ex: "There is scientific consensus on climate change.", lvl: "C1" },
+        { en: "Preserve", uz: "Saqlab qolmoq", pron: "/prɪˈzɜːrv/", ex: "We must preserve natural habitats.", lvl: "C1" }
+    ];
+
+
+    const vocabContainer = document.getElementById('vocab-list');
+    const VOCAB_STATE_KEY = 'climate-change-v2-vocab-state';
+    let vocabState = {};
+    try { vocabState = JSON.parse(localStorage.getItem(VOCAB_STATE_KEY) || '{}') || {}; }
+    catch (_) { vocabState = {}; }
+    let currentVocabFilter = 'all';
+    let currentVocabStatus = 'all';
+    let currentVocabSearch = '';
+
+    function saveVocabState() {
+        try { localStorage.setItem(VOCAB_STATE_KEY, JSON.stringify(vocabState)); } catch (_) {}
+        updateVocabDashboard();
+    }
+
+    function updateVocabDashboard() {
+        const known = Object.values(vocabState).filter(x => x === 'known').length;
+        const review = Object.values(vocabState).filter(x => x === 'review').length;
+        const total = vocabData.length;
+        document.getElementById('v2-known').textContent = known;
+        document.getElementById('v2-review').textContent = review;
+        document.getElementById('v2-total').textContent = total;
+        document.getElementById('v2-vocab-progress').style.width = (total ? known / total * 100 : 0) + '%';
+    }
+
+    function setVocabStatus(word, status, event) {
+        if (event) event.stopPropagation();
+        if (vocabState[word.en] === status) delete vocabState[word.en];
+        else vocabState[word.en] = status;
+        saveVocabState();
+        renderVocab(currentVocabFilter);
+    }
+
+    function showVocabStatus(status) {
+        currentVocabStatus = status;
+        renderVocab(currentVocabFilter);
+    }
+
+    function renderVocab(filter = 'all') {
+        currentVocabFilter = filter;
+        vocabContainer.innerHTML = '';
+        const filtered = vocabData.filter(v => {
+            const levelOK = filter === 'all' || v.lvl === filter;
+            const status = vocabState[v.en] || '';
+            const stateOK = currentVocabStatus === 'all' || status === currentVocabStatus;
+            const q = currentVocabSearch.trim().toLowerCase();
+            const searchOK = !q || [v.en, v.uz, v.pron, v.ex].some(s => s.toLowerCase().includes(q));
+            return levelOK && stateOK && searchOK;
+        });
+
+        if (!filtered.length) {
+            vocabContainer.innerHTML = '<div class="v2-empty">Mos so‘z topilmadi. Qidiruvni yoki filtrni o‘zgartiring.</div>';
+            return;
+        }
+
+        filtered.forEach((word, index) => {
+            const card = document.createElement('div');
+            card.className = 'flashcard reveal active';
+            card.style.transitionDelay = `${Math.min(index, 20) * 0.01}s`;
+            const status = vocabState[word.en] || '';
+            card.innerHTML = `
+                <div class="flashcard-inner">
+                    <div class="flashcard-front">
+                        <h4>${word.en}</h4>
+                        <div class="pron">${word.pron}</div>
+                        <div class="level-tag">${word.lvl} Level</div>
+                        <div class="hint">Kartochkani bosing — tarjimani oching</div>
+                        <div class="v2-card-status">${status === 'known' ? '✓ Bilaman' : status === 'review' ? '↻ Takrorlash kerak' : 'Hali belgilanmagan'}</div>
+                        <button class="audio-btn" type="button" aria-label="${word.en} talaffuzini eshitish" onclick="event.stopPropagation(); speak(${JSON.stringify(word.en)}, 'en-US')">🔊</button>
+                    </div>
+                    <div class="flashcard-back">
+                        <div class="translation">${word.uz}</div>
+                        <div class="example">"${word.ex}"</div>
+                        <div class="v2-card-actions">
+                            <button type="button" class="${status === 'known' ? 'selected' : ''}" data-status="known">✓ Bilaman</button>
+                            <button type="button" class="${status === 'review' ? 'selected' : ''}" data-status="review">↻ Takrorlash</button>
+                        </div>
+                        <button class="audio-btn" type="button" aria-label="Tarjimani eshitish" style="top: 12px; right: 12px; bottom: auto; left: auto; background: linear-gradient(135deg, var(--fire), var(--danger)); color: white;" onclick="event.stopPropagation(); speak(${JSON.stringify(word.uz)}, 'uz-UZ')">🔊</button>
+                    </div>
+                </div>
+            `;
+            card.addEventListener('click', () => card.classList.toggle('flipped'));
+            card.querySelectorAll('[data-status]').forEach(btn => {
+                btn.addEventListener('click', e => setVocabStatus(word, btn.dataset.status, e));
+            });
+            vocabContainer.appendChild(card);
+        });
+        updateVocabDashboard();
+    }
+
+    function filterVocab(level, btn) {
+        document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentVocabStatus = 'all';
+        renderVocab(level);
+    }
+
+    document.getElementById('v2-vocab-search').addEventListener('input', e => {
+        currentVocabSearch = e.target.value;
+        renderVocab(currentVocabFilter);
+    });
+
+    renderVocab('all');
+    updateVocabDashboard();
+
+    function speak(text, lang) {
+        if (!('speechSynthesis' in window)) {
+            alert('Bu brauzerda matnni ovozli o‘qish qo‘llab-quvvatlanmaydi.');
+            return;
+        }
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = lang;
+        utterance.rate = 0.88;
+        window.speechSynthesis.speak(utterance);
+    }
+
+    // ==========================================
+    // QUIZ
+    // ==========================================
+    const quizData = [
+        { q: "Iqlim o'zgarishining asosiy sababi nima?", options: ["Quyosh faolligi", "Inson faoliyati", "Tabiiy ofatlar", "Okean oqimlari"], correct: 1 },
+        { q: "Qaysi gaz issiqxona effektiga eng ko'p hissa qo'shadi (asosiy)?", options: ["Kislorod", "Azot", "Karbonat angidrid", "Vodorod"], correct: 2 },
+        { q: "O'rmonlarning kesilishi nima uchun iqlim o'zgarishini kuchaytiradi?", options: ["Yog'ingarchilikni kamaytiradi", "CO₂ yutuvchi daraxtlar kamayadi", "Tuproqni buzadi", "Shamolni kuchaytiradi"], correct: 1 },
+        { q: "Dengiz sathining ko'tarilishiga nima sabab bo'ladi?", options: ["Yomg'ir ko'payishi", "Muzliklarning erishi", "Daryolar toshishi", "Suv bug'lanishi"], correct: 1 },
+        { q: "Iqlim o'zgarishi inson salomatligiga qanday ta'sir qiladi?", options: ["Faqat jismoniy kuchni oshiradi", "Nafas olish va kasalliklar orqali", "Hech qanday ta'siri yo'q", "Faqat teri kasalliklarini keltiradi"], correct: 1 },
+        { q: "Iqlim o'zgarishini yumshatish uchun nima qilish mumkin?", options: ["Ko'proq ko'mir yoqish", "O'rmonlarni kesish", "Energiyani tejash va daraxt ekish", "Ko'proq mashina ishlatish"], correct: 2 }
+    ];
+
+
+    const quizWrapper = document.getElementById('quiz-wrapper');
+    let totalAnswered = 0;
+    let totalCorrect = 0;
+
+    const quizExplanations = [
+        "Maqolada bugungi tez isish asosan inson faoliyati bilan bog‘langan.",
+        "Maqola CO₂ ni yoqilg‘i yoqilishidan chiqadigan asosiy issiqxona gazlaridan biri sifatida tushuntiradi. Boshqa gazlar ham muhim.",
+        "O‘rmonlar kamayganda atmosferadagi CO₂ ni yutadigan daraxtlar ham kamayadi.",
+        "Maqola muzliklar va muz qatlamlarining erishi okean sathining ko‘tarilishiga hissa qo‘shishini aytadi.",
+        "Matnda issiqlik, havo sifati va ayrim kasalliklar tarqalishi sog‘liq bilan bog‘langan.",
+        "Energiya tejash, daraxt ekish va chiqindilarni kamaytirish maqoladagi yechimlar qatorida."
+    ];
+
+    function renderQuiz() {
+        quizWrapper.innerHTML = '';
+        document.getElementById('quiz-result').style.display = 'none';
+        totalAnswered = 0;
+        totalCorrect = 0;
+
+        quizData.forEach((item, qIndex) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'quiz-question';
+            const heading = document.createElement('h4');
+            heading.textContent = `${qIndex + 1}. ${item.q}`;
+            qDiv.appendChild(heading);
+
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'quiz-options';
+
+            item.options.forEach((opt, oIndex) => {
+                const optBtn = document.createElement('button');
+                optBtn.type = 'button';
+                optBtn.className = 'quiz-option';
+                optBtn.textContent = opt;
+                optBtn.style.textAlign = 'left';
+                optBtn.style.font = 'inherit';
+                optBtn.style.width = '100%';
+                optBtn.setAttribute('aria-label', `Savol ${qIndex + 1}: ${opt}`);
+                optBtn.addEventListener('click', () => {
+                    if (optionsDiv.classList.contains('answered')) return;
+                    optionsDiv.classList.add('answered');
+                    totalAnswered++;
+                    const isCorrect = oIndex === item.correct;
+                    if (isCorrect) {
+                        optBtn.classList.add('correct');
+                        totalCorrect++;
+                    } else {
+                        optBtn.classList.add('wrong');
+                        optionsDiv.children[item.correct].classList.add('correct');
+                    }
+                    const feedback = document.createElement('p');
+                    feedback.className = 'v2-feedback';
+                    feedback.textContent = (isCorrect ? 'To‘g‘ri. ' : 'Bu safar to‘g‘ri emas. ') + quizExplanations[qIndex];
+                    qDiv.appendChild(feedback);
+                    if (totalAnswered === quizData.length) showQuizResult();
+                });
+                optionsDiv.appendChild(optBtn);
+            });
+            qDiv.appendChild(optionsDiv);
+            quizWrapper.appendChild(qDiv);
+        });
+    }
+
+    function showQuizResult() {
+        const resultDiv = document.getElementById('quiz-result');
+        const pct = Math.round((totalCorrect / quizData.length) * 100);
+        const msg = pct === 100 ? 'Ajoyib — barcha savollarga to‘g‘ri javob berdingiz.' :
+                    pct >= 70 ? 'Yaxshi natija. Xato javoblaringiz izohlarini ham ko‘rib chiqing.' :
+                    pct >= 50 ? 'Yana bir bor maqolani o‘qib, qayta urinib ko‘ring.' :
+                    'Asosiy bo‘limlarni qayta o‘qish foydali bo‘ladi.';
+        resultDiv.innerHTML = `Natija: ${totalCorrect}/${quizData.length} (${pct}%)<br><small>${msg}</small>`;
+        resultDiv.style.display = 'block';
+        const tools = document.createElement('div');
+        tools.className = 'v2-quiz-tools';
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'v2-action primary';
+        retry.textContent = '↻ Qayta ishlash';
+        retry.addEventListener('click', renderQuiz);
+        tools.appendChild(retry);
+        resultDiv.appendChild(tools);
+    }
+
+    renderQuiz();
+
+    function switchLang(lang, btn) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.lang-btn').forEach(el => el.classList.remove('active'));
+        document.getElementById('content-' + lang).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+    });
+
+    window.addEventListener('scroll', () => {
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+        document.getElementById('progress-bar').style.width = scrolled + '%';
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            if (el.getBoundingClientRect().top < window.innerHeight - 100) el.classList.add('active');
+        });
+
+        const backToTop = document.getElementById('backToTop');
+        if (winScroll > 500) backToTop.classList.add('show');
+        else backToTop.classList.remove('show');
+    });
+
+    window.dispatchEvent(new Event('scroll'));
+</script>
+
+</body>
+</html>
