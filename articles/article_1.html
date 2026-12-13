@@ -3,407 +3,289 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Billiard Master Pro | Fizika va Ingliz Tili</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Open+Sans:wght@400;600&family=Kalam:wght@700&display=swap" rel="stylesheet">
+    <title</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;500;600;700&family=Kalam:wght@400;700&family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* === NEW UNIQUE PALETTE: BILLIARD CLUB === */
-            --felt-dark: #0d3b2e;
-            --felt-mid: #145a43;
-            --felt-light: #1e7a5a;
-            --wood-dark: #3d1f0f;
-            --wood-mid: #6b3a1f;
-            --wood-light: #a86b3c;
-            --gold: #e8b84b;
-            --gold-glow: rgba(232, 184, 75, 0.4);
-            --crimson: #c1121f;
-            --crimson-glow: rgba(193, 18, 31, 0.4);
-            --cue-blue: #3a86ff;
-            --cue-blue-glow: rgba(58, 134, 255, 0.4);
-            --chalk: #f1faee;
-            --chalk-muted: #a8b8b0;
-            --bg-dark: #07090c;
-            --bg-mid: #0f1419;
-            --glass-bg: rgba(13, 59, 46, 0.45);
-            --glass-border: rgba(232, 184, 75, 0.18);
-            --shadow: 0 15px 35px rgba(0,0,0,0.7);
-            --shadow-glow: 0 0 40px rgba(232, 184, 75, 0.12);
+            --felt-dark: #0d3b2e; --felt-mid: #145a43; --felt-light: #1e7a5a;
+            --wood-dark: #3d1f0f; --wood-mid: #6b3a1f; --wood-light: #a86b3c;
+            --gold: #e8b84b; --gold-bright: #ffd166; --gold-glow: rgba(232,184,75,0.5);
+            --crimson: #c1121f; --crimson-bright: #ff4d5a; --crimson-glow: rgba(193,18,31,0.5);
+            --cue-blue: #3a86ff; --cue-blue-bright: #60a5fa; --cue-blue-glow: rgba(58,134,255,0.5);
+            --purple: #8b5cf6; --purple-glow: rgba(139,92,246,0.5);
+            --chalk: #f1faee; --chalk-muted: #a8b8b0;
+            --bg-dark: #07090c; --bg-mid: #0f1419;
+            --glass-bg: rgba(13,59,46,0.45); --glass-border: rgba(232,184,75,0.2);
+            --shadow: 0 15px 35px rgba(0,0,0,0.7); --shadow-glow: 0 0 40px rgba(232,184,75,0.15);
         }
-
+        body.light-mode {
+            --bg-dark: #f0f4f8; --bg-mid: #e2e8f0;
+            --chalk: #1a202c; --chalk-muted: #4a5568;
+            --glass-bg: rgba(255,255,255,0.7); --glass-border: rgba(232,184,75,0.4);
+            --shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
         html { scroll-behavior: smooth; }
-
         body {
-            font-family: 'Open Sans', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--chalk);
-            line-height: 1.7;
-            overflow-x: hidden;
-            user-select: none;
+            font-family: 'Open Sans', sans-serif; background-color: var(--bg-dark); color: var(--chalk);
+            line-height: 1.7; overflow-x: hidden; user-select: none;
+            transition: background-color 0.5s, color 0.5s;
             background-image:
-                radial-gradient(ellipse at 15% 0%, rgba(20, 90, 67, 0.35) 0%, transparent 55%),
-                radial-gradient(ellipse at 85% 100%, rgba(107, 58, 31, 0.25) 0%, transparent 55%),
-                radial-gradient(ellipse at 50% 50%, rgba(232, 184, 75, 0.05) 0%, transparent 70%);
+                radial-gradient(ellipse at 15% 0%, rgba(20,90,67,0.35) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 100%, rgba(107,58,31,0.25) 0%, transparent 55%),
+                radial-gradient(ellipse at 50% 50%, rgba(232,184,75,0.05) 0%, transparent 70%);
         }
-
-        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
-
-        #canvas-container {
-            position: fixed; top: 0; left: 0;
-            width: 100%; height: 100%;
-            z-index: -1;
-            background: radial-gradient(circle at center, #0f1419 0%, #07090c 100%);
-        }
-
-        #progress-bar {
-            position: fixed; top: 0; left: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--cue-blue), var(--gold), var(--crimson));
-            width: 0%; z-index: 1000;
-            transition: width 0.1s;
-            box-shadow: 0 0 15px var(--gold), 0 0 30px var(--crimson);
-        }
-
-        /* --- MOTIVATIONAL BANNER --- */
-        .motivation-container {
-            padding: 30px 20px 10px;
-            display: flex; justify-content: center;
-            background: linear-gradient(180deg, rgba(7, 9, 12, 0.8) 0%, transparent 100%);
-        }
-        .motivation-paper {
-            background: linear-gradient(135deg, #fdf6e3 0%, #f5e6c8 100%);
-            padding: 20px 40px;
-            border-radius: 4px;
-            box-shadow: 0 10px 30px rgba(232, 184, 75, 0.25), 0 0 0 1px rgba(0,0,0,0.05);
-            transform: rotate(-1deg);
-            position: relative;
-            display: flex; flex-direction: column; gap: 8px;
-            transition: transform 0.3s ease;
-            max-width: 600px;
-        }
+        h1,h2,h3,h4 { font-family: 'Montserrat', sans-serif; }
+        #canvas-container { position: fixed; top:0; left:0; width:100%; height:100%; z-index:-1;
+            background: radial-gradient(circle at center, #0f1419 0%, #07090c 100%); transition: opacity 0.5s; }
+        body.light-mode #canvas-container { opacity: 0.25; }
+        #progress-bar { position: fixed; top:0; left:0; height:4px;
+            background: linear-gradient(90deg, var(--cue-blue), var(--gold), var(--crimson), var(--purple));
+            width:0%; z-index:1000; transition: width 0.1s;
+            box-shadow: 0 0 15px var(--gold), 0 0 30px var(--crimson); }
+        .theme-toggle { position: fixed; top:15px; right:15px; width:50px; height:50px; border-radius:50%;
+            background: var(--glass-bg); backdrop-filter: blur(20px); border:2px solid var(--gold);
+            cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:1.4rem;
+            z-index:1001; transition: all 0.3s; box-shadow: 0 0 20px var(--gold-glow); }
+        .theme-toggle:hover { transform: scale(1.1) rotate(20deg); box-shadow: 0 0 30px var(--gold-glow); }
+        .float-btn { position: fixed; bottom:30px; left:30px; width:55px; height:55px; border-radius:50%;
+            background: linear-gradient(135deg, var(--purple), var(--cue-blue)); color:white; border:none;
+            cursor:pointer; font-size:1.4rem; display:flex; align-items:center; justify-content:center;
+            z-index:999; box-shadow: 0 0 25px var(--purple-glow); transition: all 0.3s; }
+        .float-btn:hover { transform: scale(1.15) rotate(-10deg); }
+        .motivation-container { padding: 30px 20px 10px; display:flex; justify-content:center;
+            background: linear-gradient(180deg, rgba(7,9,12,0.8) 0%, transparent 100%); }
+        .motivation-paper { background: linear-gradient(135deg, #fdf6e3 0%, #f5e6c8 100%);
+            padding: 25px 45px; border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(232,184,75,0.3), 0 0 0 1px rgba(0,0,0,0.05);
+            transform: rotate(-1deg); position: relative; display:flex; flex-direction:column; gap:10px;
+            transition: transform 0.3s ease; max-width: 650px; }
         .motivation-paper:hover { transform: rotate(0deg) scale(1.02); }
-        .motivation-paper::before {
-            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-            background-image: radial-gradient(#000 1px, transparent 1px);
-            background-size: 20px 20px; opacity: 0.03; pointer-events: none; border-radius: 4px;
-        }
-        .motivation-row {
-            display: flex; align-items: center; justify-content: flex-end; gap: 15px;
-            font-size: 1.3rem; font-family: 'Montserrat', sans-serif; font-weight: 600;
-            color: #333; position: relative; z-index: 2;
-        }
-        .motivation-text { color: #666; font-weight: 400; }
-        .motivation-highlight {
-            font-family: 'Kalam', cursive; font-weight: 700; font-size: 1.6rem; color: #000;
-            position: relative; padding: 0 10px; z-index: 1;
-        }
-        .motivation-highlight::before {
-            content: ''; position: absolute; top: 10%; left: 0; right: 0; bottom: 10%;
-            background: linear-gradient(135deg, rgba(232, 184, 75, 0.95), rgba(193, 18, 31, 0.85));
-            z-index: -1; transform: skewX(-10deg) rotate(-1deg); border-radius: 2px;
-            box-shadow: 2px 2px 0px rgba(0,0,0,0.1);
-        }
-
-        header {
-            text-align: center;
-            padding: 2rem 1rem 1.5rem;
-            background: linear-gradient(180deg, rgba(13, 59, 46, 0.8) 0%, rgba(7, 9, 12, 0) 100%);
-        }
-        header h1 {
-            font-size: 3rem; font-weight: 800; margin-bottom: 10px; letter-spacing: -1.5px;
-            background: linear-gradient(135deg, var(--chalk) 0%, var(--gold) 50%, var(--crimson) 100%);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-shadow: 0 0 40px var(--gold-glow);
-            animation: titleShimmer 6s ease infinite;
-            background-size: 200% 200%;
-        }
-        @keyframes titleShimmer {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-        header p { font-size: 1.1rem; color: var(--chalk-muted); letter-spacing: 2px; }
-
-        .container {
-            max-width: 1100px; margin: 0 auto 60px; padding: 0 20px;
-            position: relative; z-index: 10;
-        }
-
-        /* --- GAME SECTION --- */
-        .game-section {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            padding: 25px; border-radius: 24px;
-            box-shadow: var(--shadow), var(--shadow-glow);
-            margin-bottom: 40px;
-            position: relative;
-        }
-        .game-section::before {
-            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-            background: linear-gradient(90deg, var(--cue-blue), var(--gold), var(--crimson));
-            border-radius: 24px 24px 0 0;
-        }
-
-        .game-header {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 15px; flex-wrap: wrap; gap: 10px;
-        }
-        .game-title { font-size: 1.4rem; color: var(--gold); font-weight: 600; }
-        .game-controls { display: flex; gap: 10px; flex-wrap: wrap; }
-        .game-controls button {
-            background: linear-gradient(135deg, var(--felt-mid), var(--felt-dark));
-            color: var(--chalk); border: 1px solid var(--glass-border);
-            padding: 8px 18px; border-radius: 20px; cursor: pointer;
-            font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 0.85rem;
-            transition: 0.3s;
-        }
-        .game-controls button:hover {
-            background: linear-gradient(135deg, var(--gold), var(--crimson));
-            color: var(--bg-dark); border-color: var(--gold);
-            transform: translateY(-2px); box-shadow: 0 0 20px var(--gold-glow);
-        }
-
-        .game-instruction {
-            font-size: 0.95rem; color: var(--chalk-muted); margin-bottom: 15px;
-            text-align: center;
-            background: linear-gradient(135deg, rgba(232, 184, 75, 0.12), rgba(58, 134, 255, 0.08));
-            padding: 12px; border-radius: 10px;
-            border-left: 4px solid var(--gold);
-        }
-
-        #billiard-game-canvas {
-            width: 100%; max-width: 900px; border-radius: 15px; cursor: grab;
+        .motivation-paper::before { content:''; position:absolute; top:0; left:0; right:0; bottom:0;
+            background-image: radial-gradient(#000 1px, transparent 1px); background-size:20px 20px;
+            opacity:0.03; pointer-events:none; border-radius:4px; }
+        .motivation-row { display:flex; align-items:center; justify-content:flex-end; gap:15px;
+            font-size:1.35rem; font-family:'Montserrat',sans-serif; font-weight:600; color:#333;
+            position:relative; z-index:2; }
+        .motivation-text { color:#666; font-weight:400; }
+        .motivation-highlight { font-family:'Kalam',cursive; font-weight:700; font-size:1.7rem; color:#000;
+            position:relative; padding:0 12px; z-index:1; }
+        .motivation-highlight::before { content:''; position:absolute; top:10%; left:0; right:0; bottom:10%;
+            background: linear-gradient(135deg, rgba(232,184,75,0.95), rgba(193,18,31,0.85));
+            z-index:-1; transform: skewX(-10deg) rotate(-1deg); border-radius:2px;
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.1); }
+        header { text-align:center; padding: 2rem 1rem 1.5rem;
+            background: linear-gradient(180deg, rgba(13,59,46,0.8) 0%, rgba(7,9,12,0) 100%); }
+        header h1 { font-size:3.2rem; font-weight:900; margin-bottom:10px; letter-spacing:-2px;
+            background: linear-gradient(135deg, var(--chalk) 0%, var(--gold) 35%, var(--crimson) 70%, var(--cue-blue) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            background-size: 300% 300%; text-shadow: 0 0 40px var(--gold-glow);
+            animation: titleShimmer 6s ease infinite; font-family:'Orbitron','Montserrat',sans-serif; }
+        @keyframes titleShimmer { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+        header p { font-size:1.1rem; color:var(--chalk-muted); letter-spacing:2px; }
+        .container { max-width:1200px; margin:0 auto 60px; padding:0 20px; position:relative; z-index:10; }
+        .game-section { background: var(--glass-bg); backdrop-filter: blur(20px);
+            border:1px solid var(--glass-border); padding:25px; border-radius:24px;
+            box-shadow: var(--shadow), var(--shadow-glow); margin-bottom:40px; position:relative; overflow:hidden; }
+        .game-section::before { content:''; position:absolute; top:0; left:0; right:0; height:3px;
+            background: linear-gradient(90deg, var(--cue-blue), var(--gold), var(--crimson), var(--purple));
+            border-radius: 24px 24px 0 0; }
+        .game-header { display:flex; justify-content:space-between; align-items:center;
+            margin-bottom:15px; flex-wrap:wrap; gap:10px; }
+        .game-title { font-size:1.4rem; color:var(--gold); font-weight:700; }
+        .game-controls { display:flex; gap:10px; flex-wrap:wrap; }
+        .game-controls button { background: linear-gradient(135deg, var(--felt-mid), var(--felt-dark));
+            color: var(--chalk); border:1px solid var(--glass-border); padding:8px 18px; border-radius:20px;
+            cursor:pointer; font-family:'Montserrat',sans-serif; font-weight:600; font-size:0.85rem; transition:0.3s; }
+        .game-controls button:hover { background: linear-gradient(135deg, var(--gold), var(--crimson));
+            color: var(--bg-dark); border-color: var(--gold); transform: translateY(-2px);
+            box-shadow: 0 0 20px var(--gold-glow); }
+        .game-instruction { font-size:0.95rem; color:var(--chalk-muted); margin-bottom:15px; text-align:center;
+            background: linear-gradient(135deg, rgba(232,184,75,0.12), rgba(58,134,255,0.08));
+            padding:12px; border-radius:10px; border-left:4px solid var(--gold); }
+        #billiard-game-canvas { width:100%; max-width:1000px; border-radius:15px; cursor:grab;
             box-shadow: 0 10px 30px rgba(0,0,0,0.8), inset 0 0 50px rgba(0,0,0,0.5);
-            display: block; margin: 0 auto; touch-action: none;
-            background: var(--felt-dark);
-        }
+            display:block; margin:0 auto; touch-action:none; background: var(--felt-dark); }
         #billiard-game-canvas:active { cursor: grabbing; }
-
-        .game-stats {
-            margin-top: 20px;
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-            gap: 15px; text-align: center;
-        }
-        .stat-item {
-            background: rgba(255,255,255,0.04); padding: 10px; border-radius: 12px;
-            border: 1px solid rgba(232, 184, 75, 0.12);
-            transition: 0.3s;
-        }
-        .stat-item:hover { border-color: var(--gold); box-shadow: 0 0 20px var(--gold-glow); }
-        .stat-label { font-size: 0.75rem; color: var(--chalk-muted); text-transform: uppercase; letter-spacing: 1px; }
-        .stat-value {
-            font-size: 1.4rem; color: var(--gold); font-weight: bold;
-            font-family: 'Montserrat', sans-serif;
-        }
-
-        /* Language Tabs */
-        .lang-switch { display: flex; justify-content: center; gap: 20px; margin: 30px 0; }
-        .lang-btn {
-            background: var(--glass-bg); border: 1px solid var(--glass-border);
-            color: var(--chalk); padding: 12px 35px; font-size: 1rem; font-weight: 600;
-            border-radius: 50px; cursor: pointer; transition: all 0.4s ease;
-            font-family: 'Montserrat', sans-serif; backdrop-filter: blur(10px);
-            position: relative; overflow: hidden;
-        }
-        .lang-btn::before {
-            content: ''; position: absolute; inset: 0;
-            background: linear-gradient(135deg, var(--gold), var(--crimson));
-            opacity: 0; transition: opacity 0.4s;
-        }
+        .game-stats { margin-top:20px; display:grid; grid-template-columns: repeat(auto-fit, minmax(120px,1fr));
+            gap:15px; text-align:center; }
+        .stat-item { background: rgba(255,255,255,0.04); padding:12px; border-radius:12px;
+            border:1px solid rgba(232,184,75,0.12); transition:0.3s; }
+        .stat-item:hover { border-color: var(--gold); box-shadow: 0 0 20px var(--gold-glow); transform: translateY(-3px); }
+        .stat-label { font-size:0.75rem; color:var(--chalk-muted); text-transform:uppercase; letter-spacing:1px; }
+        .stat-value { font-size:1.5rem; color:var(--gold); font-weight:800; font-family:'Orbitron','Montserrat',sans-serif; }
+        .lang-switch { display:flex; justify-content:center; gap:20px; margin:30px 0; flex-wrap:wrap; }
+        .lang-btn { background: var(--glass-bg); border:1px solid var(--glass-border); color: var(--chalk);
+            padding:12px 35px; font-size:1rem; font-weight:600; border-radius:50px; cursor:pointer;
+            transition: all 0.4s ease; font-family:'Montserrat',sans-serif; backdrop-filter: blur(10px);
+            position:relative; overflow:hidden; }
+        .lang-btn::before { content:''; position:absolute; inset:0;
+            background: linear-gradient(135deg, var(--gold), var(--crimson)); opacity:0; transition: opacity 0.4s; }
         .lang-btn:hover::before { opacity: 0.25; }
-        .lang-btn.active {
-            background: linear-gradient(135deg, var(--felt-mid), var(--felt-light));
-            border-color: var(--gold);
-            box-shadow: 0 0 25px var(--gold-glow), 0 0 50px var(--crimson-glow);
-            transform: scale(1.05); color: var(--chalk); font-weight: 800;
-        }
-
-        .content-card {
-            background: var(--glass-bg); backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            padding: 40px; border-radius: 24px;
-            box-shadow: var(--shadow), var(--shadow-glow);
-            margin-bottom: 40px; position: relative;
-        }
-        .content-card::before {
-            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+        .lang-btn.active { background: linear-gradient(135deg, var(--felt-mid), var(--felt-light));
+            border-color: var(--gold); box-shadow: 0 0 25px var(--gold-glow), 0 0 50px var(--crimson-glow);
+            transform: scale(1.05); color: var(--chalk); font-weight:800; }
+        .content-card { background: var(--glass-bg); backdrop-filter: blur(20px);
+            border:1px solid var(--glass-border); padding:40px; border-radius:24px;
+            box-shadow: var(--shadow), var(--shadow-glow); margin-bottom:40px; position:relative; }
+        .content-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px;
             background: linear-gradient(90deg, var(--cue-blue), var(--gold), var(--crimson));
-            border-radius: 24px 24px 0 0;
-        }
-
-        .tab-content { display: none; animation: fadeIn 0.6s ease; }
-        .tab-content.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-
-        h2 { color: var(--chalk); font-size: 2.2rem; margin-bottom: 20px; position: relative; display: inline-block; }
-        h2::after {
-            content: ''; position: absolute; bottom: -5px; left: 0; width: 100%; height: 3px;
-            background: linear-gradient(90deg, var(--gold), var(--crimson));
-            border-radius: 2px;
-        }
-        h3 { color: var(--gold); margin: 30px 0 15px; font-size: 1.5rem; }
-        h4 { color: var(--cue-blue); margin-top: 15px; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; }
-        p { margin-bottom: 15px; font-size: 1.05rem; color: #c8d4cc; text-align: justify; }
-
-        .highlight {
-            background: linear-gradient(135deg, rgba(232, 184, 75, 0.25), rgba(58, 134, 255, 0.15));
-            color: var(--gold); padding: 2px 6px; border-radius: 4px; font-weight: 600;
-        }
-        .highlight-danger {
-            background: linear-gradient(135deg, rgba(193, 18, 31, 0.25), rgba(232, 184, 75, 0.15));
-            color: #ff6b6b; padding: 2px 6px; border-radius: 4px; font-weight: 600;
-        }
-
-        .section-title {
-            text-align: center; font-size: 2.4rem; margin: 60px 0 10px;
+            border-radius: 24px 24px 0 0; }
+        .tab-content { display:none; animation: fadeIn 0.6s ease; }
+        .tab-content.active { display:block; }
+        @keyframes fadeIn { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+        h2 { color: var(--chalk); font-size:2.2rem; margin-bottom:20px; position:relative; display:inline-block; }
+        h2::after { content:''; position:absolute; bottom:-5px; left:0; width:100%; height:3px;
+            background: linear-gradient(90deg, var(--gold), var(--crimson)); border-radius:2px; }
+        h3 { color: var(--gold); margin:30px 0 15px; font-size:1.5rem; }
+        h4 { color: var(--cue-blue); margin-top:15px; font-size:1.1rem; text-transform:uppercase; letter-spacing:1px; }
+        p { margin-bottom:15px; font-size:1.05rem; color:#c8d4cc; text-align:justify; }
+        body.light-mode p { color:#2d3748; }
+        .highlight { background: linear-gradient(135deg, rgba(232,184,75,0.25), rgba(58,134,255,0.15));
+            color: var(--gold); padding:2px 6px; border-radius:4px; font-weight:600; }
+        .section-title { text-align:center; font-size:2.4rem; margin:60px 0 10px;
             background: linear-gradient(135deg, var(--gold), var(--cue-blue), var(--crimson));
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .section-subtitle { text-align: center; color: var(--chalk-muted); margin-bottom: 30px; }
-
-        .level-filter { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
-        .level-btn {
-            background: var(--glass-bg); border: 1px solid var(--glass-border);
-            color: #ccc; padding: 8px 20px; border-radius: 20px; cursor: pointer; transition: 0.3s;
-            font-family: 'Montserrat', sans-serif;
-        }
-        .level-btn.active {
-            background: linear-gradient(135deg, var(--gold), var(--crimson));
-            color: var(--bg-dark); border-color: var(--gold); font-weight: 800;
-            box-shadow: 0 0 20px var(--gold-glow);
-        }
-
-        .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
-
-        .flashcard { background: transparent; perspective: 1000px; height: 220px; cursor: pointer; }
-        .flashcard-inner {
-            position: relative; width: 100%; height: 100%; text-align: center;
-            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            transform-style: preserve-3d;
-        }
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .section-subtitle { text-align:center; color:var(--chalk-muted); margin-bottom:30px; }
+        .level-filter { display:flex; justify-content:center; gap:10px; margin-bottom:30px; flex-wrap:wrap; }
+        .level-btn { background: var(--glass-bg); border:1px solid var(--glass-border);
+            color:#ccc; padding:8px 20px; border-radius:20px; cursor:pointer; transition:0.3s;
+            font-family:'Montserrat',sans-serif; }
+        .level-btn.active { background: linear-gradient(135deg, var(--gold), var(--crimson));
+            color: var(--bg-dark); border-color: var(--gold); font-weight:800; box-shadow: 0 0 20px var(--gold-glow); }
+        .vocab-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap:20px; }
+        .flashcard { background: transparent; perspective: 1000px; height:220px; cursor:pointer; }
+        .flashcard-inner { position:relative; width:100%; height:100%; text-align:center;
+            transition: transform 0.8s cubic-bezier(0.175,0.885,0.32,1.275); transform-style: preserve-3d; }
         .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
-        .flashcard-front, .flashcard-back {
-            position: absolute; width: 100%; height: 100%;
-            -webkit-backface-visibility: hidden; backface-visibility: hidden;
-            border-radius: 20px; display: flex; flex-direction: column;
-            justify-content: center; align-items: center; padding: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-        }
-        .flashcard-front {
-            background: linear-gradient(145deg, var(--felt-mid), var(--felt-dark));
-            border: 1px solid var(--glass-border);
-        }
-        .flashcard-front h4 { font-size: 1.4rem; margin-bottom: 5px; color: var(--chalk); text-transform: none; letter-spacing: 0; }
-        .flashcard-front .pron { font-size: 0.85rem; color: var(--gold); margin-bottom: 10px; font-family: monospace; }
-        .flashcard-front .level-tag {
-            font-size: 0.72rem; padding: 2px 10px; border-radius: 12px;
-            color: var(--bg-dark); font-weight: 700;
+        .flashcard-front, .flashcard-back { position:absolute; width:100%; height:100%;
+            -webkit-backface-visibility:hidden; backface-visibility:hidden; border-radius:20px;
+            display:flex; flex-direction:column; justify-content:center; align-items:center;
+            padding:20px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+        .flashcard-front { background: linear-gradient(145deg, var(--felt-mid), var(--felt-dark));
+            border:1px solid var(--glass-border); }
+        .flashcard-front h4 { font-size:1.4rem; margin-bottom:5px; color:var(--chalk); text-transform:none; letter-spacing:0; }
+        .flashcard-front .pron { font-size:0.85rem; color:var(--gold); margin-bottom:10px; font-family:monospace; }
+        .flashcard-front .level-tag { font-size:0.72rem; padding:2px 10px; border-radius:12px;
+            color: var(--bg-dark); font-weight:700; background: linear-gradient(135deg, var(--gold), var(--crimson)); }
+        .flashcard-front .hint { font-size:0.72rem; color:#8a9a92; margin-top:8px; }
+        .flashcard-back { background: linear-gradient(145deg, #1a1208, #2a1a0a);
+            border:2px solid var(--gold); transform: rotateY(180deg);
+            box-shadow: inset 0 0 30px rgba(232,184,75,0.1); }
+        .flashcard-back .translation { font-size:1.2rem; font-weight:700;
             background: linear-gradient(135deg, var(--gold), var(--crimson));
-        }
-        .flashcard-front .hint { font-size: 0.72rem; color: #8a9a92; margin-top: 8px; }
-        .flashcard-back {
-            background: linear-gradient(145deg, #1a1208, #2a1a0a);
-            border: 2px solid var(--gold);
-            transform: rotateY(180deg);
-            box-shadow: inset 0 0 30px rgba(232, 184, 75, 0.1);
-        }
-        .flashcard-back .translation {
-            font-size: 1.2rem; font-weight: 700;
-            background: linear-gradient(135deg, var(--gold), var(--crimson));
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            background-clip: text; margin-bottom: 8px;
-        }
-        .flashcard-back .example { font-size: 0.82rem; color: #a8b8b0; font-style: italic; line-height: 1.4; }
-
-        .audio-btn {
-            background: linear-gradient(135deg, var(--gold), var(--crimson));
-            color: var(--bg-dark); border: none; border-radius: 50%;
-            width: 34px; height: 34px; cursor: pointer; font-size: 1rem;
-            display: flex; align-items: center; justify-content: center;
-            position: absolute; bottom: 12px; right: 12px; transition: 0.3s; z-index: 10;
-            box-shadow: 0 0 10px var(--gold-glow);
-        }
-        .audio-btn:hover {
-            background: linear-gradient(135deg, var(--cue-blue), var(--felt-light));
-            transform: scale(1.1); box-shadow: 0 0 20px var(--cue-blue-glow);
-        }
-
-        .quiz-container {
-            background: var(--glass-bg); backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            padding: 40px; border-radius: 24px;
-            box-shadow: var(--shadow), var(--shadow-glow);
-            margin-top: 60px; position: relative;
-        }
-        .quiz-container::before {
-            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            margin-bottom:8px; }
+        .flashcard-back .example { font-size:0.82rem; color:#a8b8b0; font-style:italic; line-height:1.4; }
+        .audio-btn { background: linear-gradient(135deg, var(--gold), var(--crimson)); color: var(--bg-dark);
+            border:none; border-radius:50%; width:34px; height:34px; cursor:pointer; font-size:1rem;
+            display:flex; align-items:center; justify-content:center; position:absolute; bottom:12px; right:12px;
+            transition:0.3s; z-index:10; box-shadow: 0 0 10px var(--gold-glow); }
+        .audio-btn:hover { background: linear-gradient(135deg, var(--cue-blue), var(--felt-light));
+            transform: scale(1.1); box-shadow: 0 0 20px var(--cue-blue-glow); }
+        .reading-section { background: var(--glass-bg); backdrop-filter: blur(20px);
+            border:1px solid var(--glass-border); padding:30px; border-radius:24px; margin-bottom:25px;
+            box-shadow: var(--shadow), var(--shadow-glow); position:relative; }
+        .reading-section::before { content:''; position:absolute; top:0; left:0; right:0; height:3px;
+            background: linear-gradient(90deg, var(--gold), var(--crimson)); border-radius: 24px 24px 0 0; }
+        .reading-header { display:flex; justify-content:space-between; align-items:center;
+            flex-wrap:wrap; gap:10px; margin-bottom:15px; }
+        .reading-title { font-size:1.4rem; color:var(--gold); font-weight:700; }
+        .reading-level { background: linear-gradient(135deg, var(--cue-blue), var(--purple));
+            color:white; padding:4px 14px; border-radius:15px; font-size:0.75rem; font-weight:700; letter-spacing:1px; }
+        .reading-text { color:#c8d4cc; line-height:1.9; font-size:1.02rem; text-align:justify;
+            margin-bottom:20px; padding:15px; background: rgba(0,0,0,0.15); border-radius:12px;
+            border-left:4px solid var(--gold); }
+        body.light-mode .reading-text { color:#2d3748; background: rgba(0,0,0,0.05); }
+        .reading-toggle { background: linear-gradient(135deg, var(--felt-mid), var(--felt-dark));
+            color: var(--chalk); border:1px solid var(--glass-border); padding:8px 18px; border-radius:20px;
+            cursor:pointer; font-family:'Montserrat',sans-serif; font-weight:600; font-size:0.85rem;
+            transition:0.3s; margin-top:10px; }
+        .reading-toggle:hover { background: linear-gradient(135deg, var(--gold), var(--crimson)); color: var(--bg-dark); }
+        .reading-translation { display:none; margin-top:15px; padding:15px;
+            background: rgba(58,134,255,0.08); border-radius:12px; border-left:4px solid var(--cue-blue);
+            color: var(--chalk-muted); line-height:1.8; font-size:0.95rem; text-align:justify; }
+        .reading-translation.show { display:block; animation: fadeIn 0.5s; }
+        .reading-vocab { display:flex; flex-wrap:wrap; gap:8px; margin-top:15px; }
+        .reading-vocab-item { background: rgba(232,184,75,0.12); color: var(--gold);
+            padding:5px 12px; border-radius:15px; font-size:0.8rem; border:1px solid rgba(232,184,75,0.3); }
+        .reading-questions { margin-top:20px; padding-top:20px; border-top:1px dashed rgba(232,184,75,0.3); }
+        .reading-q { margin-bottom:15px; }
+        .reading-q h5 { color: var(--chalk); font-size:1rem; margin-bottom:8px; font-family:'Montserrat',sans-serif; }
+        .reading-q-options { display:flex; flex-direction:column; gap:6px; }
+        .reading-q-opt { background: rgba(255,255,255,0.03); padding:10px 15px; border-radius:8px;
+            cursor:pointer; transition:0.3s; border:1px solid rgba(255,255,255,0.08); color:#c8d4cc; font-size:0.9rem; }
+        .reading-q-opt:hover { background: rgba(232,184,75,0.1); border-color: var(--gold); transform: translateX(3px); }
+        .reading-q-opt.correct { background: linear-gradient(135deg, rgba(30,122,90,0.4), rgba(58,134,255,0.2));
+            border-color: var(--felt-light); color:#d1f2e0; }
+        .reading-q-opt.wrong { background: linear-gradient(135deg, rgba(193,18,31,0.35), rgba(232,184,75,0.15));
+            border-color: var(--crimson); color:#f8d7da; }
+        .grammar-card { background: var(--glass-bg); backdrop-filter: blur(20px);
+            border:1px solid var(--glass-border); padding:25px; border-radius:18px; margin-bottom:20px;
+            box-shadow: var(--shadow); transition:0.3s; }
+        .grammar-card:hover { border-color: var(--gold); box-shadow: var(--shadow), 0 0 30px var(--gold-glow); transform: translateY(-3px); }
+        .grammar-card h4 { color: var(--gold); font-size:1.2rem; margin-bottom:10px; text-transform:none; letter-spacing:0; }
+        .grammar-card .grammar-formula { background: rgba(58,134,255,0.15); padding:10px 15px;
+            border-radius:8px; margin:10px 0; font-family:monospace; color: var(--cue-blue-bright);
+            border-left:3px solid var(--cue-blue); }
+        .grammar-card .grammar-example { font-style:italic; color: var(--chalk-muted);
+            padding:8px 0; border-bottom:1px dashed rgba(255,255,255,0.1); }
+        .grammar-card .grammar-example:last-child { border-bottom:none; }
+        .quiz-container { background: var(--glass-bg); backdrop-filter: blur(20px);
+            border:1px solid var(--glass-border); padding:40px; border-radius:24px;
+            box-shadow: var(--shadow), var(--shadow-glow); margin-top:60px; position:relative; }
+        .quiz-container::before { content:''; position:absolute; top:0; left:0; right:0; height:3px;
             background: linear-gradient(90deg, var(--crimson), var(--gold), var(--cue-blue));
-            border-radius: 24px 24px 0 0;
-        }
-        .quiz-question { margin-bottom: 30px; }
-        .quiz-question h4 { font-size: 1.2rem; margin-bottom: 15px; color: var(--chalk); text-transform: none; letter-spacing: 0; }
-        .quiz-options { display: flex; flex-direction: column; gap: 10px; }
-        .quiz-option {
-            background: rgba(255,255,255,0.03); padding: 15px 20px; border-radius: 10px;
-            cursor: pointer; transition: all 0.3s;
-            border: 1px solid rgba(255,255,255,0.08); color: #c8d4cc;
-        }
-        .quiz-option:hover {
-            background: rgba(232, 184, 75, 0.1);
-            border-color: var(--gold); transform: translateX(5px);
-            box-shadow: 0 0 15px var(--gold-glow);
-        }
-        .quiz-option.correct {
-            background: linear-gradient(135deg, rgba(30, 122, 90, 0.4), rgba(58, 134, 255, 0.2));
-            border-color: var(--felt-light); color: #d1f2e0;
-            transform: translateX(5px); box-shadow: 0 0 20px rgba(30, 122, 90, 0.4);
-        }
-        .quiz-option.wrong {
-            background: linear-gradient(135deg, rgba(193, 18, 31, 0.35), rgba(232, 184, 75, 0.15));
-            border-color: var(--crimson); color: #f8d7da;
-        }
-
-        footer {
-            text-align: center; padding: 30px; background: rgba(7, 9, 12, 0.95);
-            color: var(--chalk-muted); margin-top: 60px;
-            border-top: 1px solid var(--glass-border);
-        }
-
-        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
-        .reveal.active { opacity: 1; transform: translateY(0); }
-
-        .back-to-top {
-            position: fixed; bottom: 30px; right: 30px;
-            width: 50px; height: 50px; border-radius: 50%;
-            background: linear-gradient(135deg, var(--gold), var(--crimson));
-            color: var(--bg-dark); border: none; cursor: pointer;
-            font-size: 1.5rem; font-weight: 800;
-            display: none; align-items: center; justify-content: center;
-            z-index: 999;
-            box-shadow: 0 0 25px var(--gold-glow), 0 0 50px var(--crimson-glow);
-            transition: transform 0.3s;
-        }
+            border-radius: 24px 24px 0 0; }
+        .quiz-question { margin-bottom:30px; }
+        .quiz-question h4 { font-size:1.2rem; margin-bottom:15px; color: var(--chalk); text-transform:none; letter-spacing:0; }
+        .quiz-options { display:flex; flex-direction:column; gap:10px; }
+        .quiz-option { background: rgba(255,255,255,0.03); padding:15px 20px; border-radius:10px;
+            cursor:pointer; transition: all 0.3s; border:1px solid rgba(255,255,255,0.08); color:#c8d4cc; }
+        .quiz-option:hover { background: rgba(232,184,75,0.1); border-color: var(--gold);
+            transform: translateX(5px); box-shadow: 0 0 15px var(--gold-glow); }
+        .quiz-option.correct { background: linear-gradient(135deg, rgba(30,122,90,0.4), rgba(58,134,255,0.2));
+            border-color: var(--felt-light); color:#d1f2e0; transform: translateX(5px);
+            box-shadow: 0 0 20px rgba(30,122,90,0.4); }
+        .quiz-option.wrong { background: linear-gradient(135deg, rgba(193,18,31,0.35), rgba(232,184,75,0.15));
+            border-color: var(--crimson); color:#f8d7da; }
+        .progress-tracker { background: var(--glass-bg); backdrop-filter: blur(20px);
+            border:1px solid var(--glass-border); padding:25px; border-radius:18px; margin-bottom:30px;
+            box-shadow: var(--shadow); }
+        .progress-bar-container { height:20px; background: rgba(0,0,0,0.3); border-radius:10px;
+            overflow:hidden; margin:15px 0; border:1px solid rgba(232,184,75,0.2); }
+        .progress-bar-fill { height:100%; width:0%;
+            background: linear-gradient(90deg, var(--felt-light), var(--gold), var(--crimson));
+            border-radius:10px; transition: width 1s ease; box-shadow: 0 0 15px var(--gold-glow); }
+        .progress-stats { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+        .progress-stat { font-size:0.9rem; color: var(--chalk-muted); }
+        .progress-stat strong { color: var(--gold); font-size:1.1rem; }
+        footer { text-align:center; padding:30px; background: rgba(7,9,12,0.95); color: var(--chalk-muted);
+            margin-top:60px; border-top:1px solid var(--glass-border); }
+        .reveal { opacity:0; transform: translateY(30px); transition: all 0.8s ease; }
+        .reveal.active { opacity:1; transform: translateY(0); }
+        .back-to-top { position: fixed; bottom:30px; right:30px; width:50px; height:50px; border-radius:50%;
+            background: linear-gradient(135deg, var(--gold), var(--crimson)); color: var(--bg-dark); border:none;
+            cursor:pointer; font-size:1.5rem; font-weight:800; display:none; align-items:center; justify-content:center;
+            z-index:999; box-shadow: 0 0 25px var(--gold-glow), 0 0 50px var(--crimson-glow); transition: transform 0.3s; }
         .back-to-top:hover { transform: scale(1.1) rotate(-10deg); }
-        .back-to-top.show { display: flex; }
-
+        .back-to-top.show { display:flex; }
         @media (max-width: 768px) {
-            header h1 { font-size: 2.2rem; }
-            .content-card, .quiz-container { padding: 20px; }
+            header h1 { font-size:2rem; }
+            .content-card, .quiz-container, .progress-tracker, .reading-section { padding:20px; }
             .vocab-grid { grid-template-columns: 1fr; }
-            .game-controls button { padding: 6px 12px; font-size: 0.75rem; }
-            .motivation-row { font-size: 1rem; gap: 10px; }
-            .motivation-highlight { font-size: 1.2rem; }
-            .motivation-paper { padding: 15px 20px; }
+            .game-controls button { padding:6px 12px; font-size:0.75rem; }
+            .motivation-row { font-size:1rem; gap:10px; }
+            .motivation-highlight { font-size:1.2rem; }
+            .motivation-paper { padding:15px 20px; }
+            .theme-toggle { width:42px; height:42px; font-size:1.1rem; }
+            .float-btn { width:48px; height:48px; bottom:20px; left:20px; }
+            .section-title { font-size:1.7rem; }
+            h2 { font-size:1.6rem; }
+            .reading-title { font-size:1.1rem; }
         }
-
         @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
         }
     </style>
 </head>
@@ -412,681 +294,461 @@
 <div id="canvas-container"></div>
 <div id="progress-bar"></div>
 
-<!-- MOTIVATIONAL BANNER -->
+<button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Kunduzgi/tungi rejim">🌙</button>
+<button class="float-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Yuqoriga">🎱</button>
+
 <div class="motivation-container">
     <div class="motivation-paper">
-        <div class="motivation-row">
-            <span class="motivation-text">No Results?</span>
-            <span class="motivation-highlight">Keep Working.</span>
-        </div>
-        <div class="motivation-row">
-            <span class="motivation-text">Bad Results?</span>
-            <span class="motivation-highlight">Keep Working.</span>
-        </div>
-        <div class="motivation-row">
-            <span class="motivation-text">Good Results?</span>
-            <span class="motivation-highlight">Keep Working.</span>
-        </div>
+        <div class="motivation-row"><span class="motivation-text">No Results?</span><span class="motivation-highlight">Keep Working.</span></div>
+        <div class="motivation-row"><span class="motivation-text">Bad Results?</span><span class="motivation-highlight">Keep Working.</span></div>
+        <div class="motivation-row"><span class="motivation-text">Good Results?</span><span class="motivation-highlight">Keep Working.</span></div>
+        <div class="motivation-row"><span class="motivation-text">Great Results?</span><span class="motivation-highlight">Keep Working.</span></div>
     </div>
 </div>
 
 <header>
-    <p>Physics of the Ball, Math of the Cue</p>
+    <p>Physics of the Ball, Math of the Cue — ULTIMATE Edition v6.0</p>
 </header>
 
 <div class="container">
-    <!-- INTERACTIVE BILLIARD GAME -->
+    <div class="progress-tracker reveal">
+        <h3 style="margin:0 0 10px; font-size:1.3rem;">📊 Sizning progressingiz</h3>
+        <div class="progress-bar-container"><div class="progress-bar-fill" id="progressFill"></div></div>
+        <div class="progress-stats">
+            <div class="progress-stat">O'rganilgan so'zlar: <strong id="learnedCount">0</strong> / <strong id="totalCount">0</strong></div>
+            <div class="progress-stat">Quiz natijasi: <strong id="quizScore">0%</strong></div>
+            <div class="progress-stat">Daraja: <strong id="levelBadge">Boshlang'ich</strong></div>
+        </div>
+    </div>
+
     <div class="game-section reveal">
         <div class="game-header">
             <div class="game-title">🎱 Professional Simulyator</div>
             <div class="game-controls">
                 <button onclick="resetGame()">🔄 Reset</button>
+                <button onclick="toggleSound()" id="soundBtn">🔇 Ovoz</button>
             </div>
         </div>
         <div class="game-instruction" id="game-instruction">
             Oq sharni ushlab, orqaga torting. <strong>Oq chiziq</strong> — oq sharning yo'li, <strong>oltin chiziq</strong> — urilgan sharning yo'li.
         </div>
-
-        <canvas id="billiard-game-canvas" width="900" height="450"></canvas>
-
+        <canvas id="billiard-game-canvas" width="1000" height="500"></canvas>
         <div class="game-stats">
-            <div class="stat-item">
-                <div class="stat-label">Teshikka tushgan</div>
-                <div class="stat-value" id="score-display">0</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-label">Urinishlar</div>
-                <div class="stat-value" id="shots-display">0</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-label">Aniqlik</div>
-                <div class="stat-value" id="accuracy-display">0%</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-label">Qolgan sharlar</div>
-                <div class="stat-value" id="remaining-display">15</div>
-            </div>
+            <div class="stat-item"><div class="stat-label">Teshikka tushgan</div><div class="stat-value" id="score-display">0</div></div>
+            <div class="stat-item"><div class="stat-label">Urinishlar</div><div class="stat-value" id="shots-display">0</div></div>
+            <div class="stat-item"><div class="stat-label">Aniqlik</div><div class="stat-value" id="accuracy-display">0%</div></div>
+            <div class="stat-item"><div class="stat-label">Qolgan sharlar</div><div class="stat-value" id="remaining-display">15</div></div>
         </div>
     </div>
 
-    <!-- Language Switch -->
     <div class="lang-switch">
         <button class="lang-btn active" onclick="switchLang('en', this)">🇬🇧 English</button>
         <button class="lang-btn" onclick="switchLang('uz', this)">🇺🇿 O'zbekcha</button>
     </div>
 
-    <!-- Article Content -->
     <div class="content-card reveal">
         <div id="content-en" class="tab-content active">
             <h2>Physics of the Ball, Math of the Cue</h2>
             <p>We're diving into games where luck and special skills aren't enough—you also need scientific knowledge. This month, we're exploring billiards, a game that involves calculating trajectories and angles. You might be surprised, but we don't even need a billiard table or balls to do this!</p>
-
             <h3>Billiards Unlimited</h3>
             <p>We could describe billiards in simple terms: you strike the balls with a cue and aim for the target. But the game is far more complex than it seems at first glance. In fact, there are over 60 types of billiards... If you've watched Hollywood movies, you've likely seen a popular type of billiards known as <span class="highlight">8-ball pool</span>.</p>
-
             <h3>Diving into Theory</h3>
             <p>Let's take a look at the parts and equipment used in billiards. What do professional billiard players use?</p>
-
             <h4>Table</h4>
             <p>First and foremost, you need a table—smooth and sturdy, and capable of withstanding the impact of heavy balls without damage. Italian slate is considered the best material for billiard tables.</p>
-
             <h4>Cue</h4>
             <p>The wooden tool that connects the billiard player to the balls is called a <span class="highlight">cue</span>. It consists of two parts: the lower section is heavier and often filled with lead for added weight, while the upper section is lighter and features a special leather tip at the end.</p>
-
             <h3>From Theory to Theory</h3>
             <p>The best part is that you don't even need to play billiards to enjoy solving billiard problems. With a real game, theory alone won't be enough—you need to learn how to make precise shots and develop a steady hand.</p>
             <p>If you strike the cue ball downward at a 30-degree angle, it will jump off the table, allowing you to clear an obstacle. This technique is often employed by players who specialize in billiard tricks.</p>
-
             <p><em>Who says games are just a frivolous activity? Master STEM and outsmart your opponents—with a cue in one hand and a physics textbook in the other.</em></p>
         </div>
-
         <div id="content-uz" class="tab-content">
             <h2>Sharning fizikasi, kiyning matematikasi</h2>
             <p>Biz omad va maxsus ko'nikmalar yetarli bo'lmagan o'yinlarga sho'ng'ib ketyapmiz — sizga ilmiy bilim ham kerak. Bu oy biz bilyardni o'rganamiz, bu o'yin traektoriyalar va burchaklarni hisoblashni o'z ichiga oladi. Sizni hayratda qoldirishi mumkin, lekin buni amalga oshirish uchun bizga hatto bilyard stoli yoki sharlar ham kerak emas!</p>
-
             <h3>Cheksiz Bilyard</h3>
             <p>Bilyardni oddiy so'zlar bilan tasvirlashimiz mumkin: siz sharlarni kiy (cue) bilan urasiz va nishonga mo'ljallaysiz. Ammo o'yin bir qarashda ko'rinadiganidan ancha murakkab. Aslida, bilyardning 60 dan ortiq turlari mavjud... Agar siz Gollivud filmlarini ko'rgan bo'lsangiz, <span class="highlight">8-ball pool</span> deb nomlanuvchi mashhur bilyard turini ko'rgansiz.</p>
-
             <h3>Nazariyaga sho'ng'ish</h3>
             <p>Keling, bilyardda ishlatiladigan qismlar va jihozlarni ko'rib chiqaylik. Professional bilyardchilar nimadan foydalanadilar?</p>
-
             <h4>Stol</h4>
             <p>Avvalo, sizga silliq va mustahkam, og'ir sharlarning zarbasiga zarar yetkazmasdan bardosh bera oladigan stol kerak. Italiya shiferi bilyard stollari uchun eng yaxshi material hisoblanadi.</p>
-
             <h4>Kiy (Cue)</h4>
             <p>Bilyardchini sharlar bilan bog'laydigan yog'och asbob <span class="highlight">kiy</span> deb ataladi. U ikki qismdan iborat: pastki qismi og'irroq va ko'pincha qo'shimcha og'irlik uchun qo'rg'oshin bilan to'ldirilgan, yuqori qismi esa engilroq va uchida maxsus charm uchi bor.</p>
-
             <h3>Nazariyadan nazariyaga</h3>
             <p>Eng yaxshi tomoni shundaki, bilyard masalalarini hal qilishdan zavqlanish uchun bilyard o'ynash shart emas. Haqiqiy o'yinda faqat nazariya yetarli emas — siz aniq zarbalar berishni va barqaror qo'lni rivojlantirishni o'rganishingiz kerak.</p>
             <p>Agar siz kiy sharni 30 daraja burchak ostida pastga urib yuborsangiz, u stoldan sakrab chiqadi, bu sizga to'siqni chetlab o'tishga imkon beradi. Bu usul ko'pincha bilyard fokuslariga ixtisoslashgan o'yinchilar tomonidan qo'llaniladi.</p>
-
             <p><em>Kim o'yinlarni shunchaki behuda mashg'ulot deb aytadi? STEMni o'zlashtiring va raqiblaringizdan ustun turing — bir qo'lingizda kiy, ikkinchi qo'lingizda fizika darsligi bilan.</em></p>
         </div>
     </div>
 
-    <!-- Vocabulary Section -->
-    <h2 class="section-title">📚 Vocabulary Master (100+ Advanced Words)</h2>
-    <p class="section-subtitle">B2, C1 va C2 darajadagi <strong>100 dan ortiq</strong> so'z. Darajalar bo'yicha filtrlang va yodlang.</p>
+    <h2 class="section-title">📖 Reading Master — 12 ta matn</h2>
+    <p class="section-subtitle">Bilyard, fizika, psixologiya va madaniyat haqida <strong>12 ta qiziqarli matn</strong>. Har bir matn tarjima va savollar bilan.</p>
+    <div id="reading-container"></div>
 
+    <h2 class="section-title">📚 Vocabulary Master (180+ Advanced Words)</h2>
+    <p class="section-subtitle">B2, C1 va C2 darajadagi <strong>180 dan ortiq</strong> so'z. Darajalar bo'yicha filtrlang va yodlang.</p>
     <div class="level-filter">
         <button class="level-btn active" onclick="filterVocab('all', this)">Barchasi</button>
         <button class="level-btn" onclick="filterVocab('B2', this)">B2</button>
         <button class="level-btn" onclick="filterVocab('C1', this)">C1</button>
         <button class="level-btn" onclick="filterVocab('C2', this)">C2</button>
     </div>
-
     <div class="vocab-grid" id="vocab-list"></div>
 
-    <!-- Interactive Quiz -->
+    <h2 class="section-title">📖 Grammar Master</h2>
+    <p class="section-subtitle">Bilyard mavzusi orqali ingliz tili grammatikasini o'rganing.</p>
+    <div id="grammar-container"></div>
+
+    <h2 class="section-title">💬 Idioms & Phrases</h2>
+    <p class="section-subtitle">Bilyard va o'yin bilan bog'liq ingliz tilidagi iboralar.</p>
+    <div id="idioms-container"></div>
+
     <div class="quiz-container reveal">
-        <h2 class="section-title" style="margin-top: 0; font-size: 2rem;">🎯 Bilimingizni sinang</h2>
-        <p style="text-align: center; margin-bottom: 30px; color: #aaa;">Quyidagi savollarga to'g'ri javobni tanlang.</p>
+        <h2 class="section-title" style="margin-top:0; font-size:2rem;">🎯 Bilimingizni sinang — 10 savol</h2>
+        <p style="text-align:center; margin-bottom:30px; color:#aaa;">Quyidagi 10 ta savolga to'g'ri javobni tanlang.</p>
         <div id="quiz-wrapper"></div>
     </div>
-
 </div>
 
 <footer>
-    <p>Billiard Master Pro &copy; 2024. Interaktiv ta'lim platformasi.</p>
+    <p>Billiard &copy; 2025 — ULTIMATE Edition v6.0. Interaktiv ta'lim platformasi.</p>
+    <p style="font-size:0.8rem; margin-top:10px; opacity:0.6;">Physics • Math • English • Vocabulary • Grammar • Idioms • 12 Reading Texts</p>
 </footer>
 
 <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
-
 <script>
     // ==========================================
-    // 1. 3D STARRY BACKGROUND
+    // 0. AUDIO UNLOCK
+    // ==========================================
+    let audioCtx = null;
+    let audioUnlocked = false;
+    let soundEnabled = false;
+
+    function unlockAudio() {
+        if (audioUnlocked) return;
+        try {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            audioUnlocked = true;
+        } catch(e) { audioCtx = null; }
+    }
+    ['click','touchstart','keydown','mousedown'].forEach(evt => {
+        document.addEventListener(evt, unlockAudio, { once: true, passive: true });
+    });
+
+    function playSound(type) {
+        if (!soundEnabled || !audioCtx || !audioUnlocked) return;
+        if (audioCtx.state === 'suspended') { audioCtx.resume().catch(()=>{}); return; }
+        try {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            const now = audioCtx.currentTime;
+            if (type === 'hit') {
+                osc.type='square'; osc.frequency.setValueAtTime(800,now);
+                osc.frequency.exponentialRampToValueAtTime(100,now+0.05);
+                gain.gain.setValueAtTime(0.15,now); gain.gain.exponentialRampToValueAtTime(0.01,now+0.1);
+                osc.start(now); osc.stop(now+0.1);
+            } else if (type === 'collision') {
+                osc.type='sine'; osc.frequency.setValueAtTime(600,now);
+                osc.frequency.exponentialRampToValueAtTime(200,now+0.03);
+                gain.gain.setValueAtTime(0.08,now); gain.gain.exponentialRampToValueAtTime(0.001,now+0.08);
+                osc.start(now); osc.stop(now+0.08);
+            } else if (type === 'pocket') {
+                osc.type='sine'; osc.frequency.setValueAtTime(400,now);
+                osc.frequency.exponentialRampToValueAtTime(50,now+0.4);
+                gain.gain.setValueAtTime(0.2,now); gain.gain.exponentialRampToValueAtTime(0.001,now+0.5);
+                osc.start(now); osc.stop(now+0.5);
+            } else if (type === 'rail') {
+                osc.type='triangle'; osc.frequency.setValueAtTime(300,now);
+                osc.frequency.exponentialRampToValueAtTime(100,now+0.05);
+                gain.gain.setValueAtTime(0.05,now); gain.gain.exponentialRampToValueAtTime(0.001,now+0.1);
+                osc.start(now); osc.stop(now+0.1);
+            }
+        } catch(e) {}
+    }
+
+    function toggleSound() {
+        soundEnabled = !soundEnabled;
+        document.getElementById('soundBtn').innerText = soundEnabled ? '🔊 Ovoz' : '🔇 Ovoz';
+        if (soundEnabled) unlockAudio();
+    }
+
+    // ==========================================
+    // 1. THEME & LOCALSTORAGE
+    // ==========================================
+    let learnedWords = JSON.parse(localStorage.getItem('learnedWords') || '[]');
+    let quizCorrect = parseInt(localStorage.getItem('quizCorrect') || '0');
+    let quizTotal = parseInt(localStorage.getItem('quizTotal') || '0');
+
+    function toggleTheme() {
+        document.body.classList.toggle('light-mode');
+        const isLight = document.body.classList.contains('light-mode');
+        document.getElementById('themeToggle').innerText = isLight ? '☀️' : '🌙';
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    }
+    if (localStorage.getItem('theme') === 'light') {
+        document.body.classList.add('light-mode');
+        document.getElementById('themeToggle').innerText = '☀️';
+    }
+
+    function updateProgressTracker() {
+        const total = vocabData.length;
+        const learned = learnedWords.length;
+        const percent = total > 0 ? Math.round((learned/total)*100) : 0;
+        document.getElementById('progressFill').style.width = percent + '%';
+        document.getElementById('learnedCount').innerText = learned;
+        document.getElementById('totalCount').innerText = total;
+        const quizPercent = quizTotal > 0 ? Math.round((quizCorrect/quizTotal)*100) : 0;
+        document.getElementById('quizScore').innerText = quizPercent + '%';
+        let level = 'Boshlang\'ich';
+        if (percent > 25) level = 'O\'rta';
+        if (percent > 50) level = 'Yaxshi';
+        if (percent > 75) level = 'Ilg\'or';
+        if (percent > 95) level = 'Ustoz';
+        document.getElementById('levelBadge').innerText = level;
+    }
+
+    // ==========================================
+    // 2. 3D STARRY BACKGROUND
     // ==========================================
     const canvasBg = document.createElement('canvas');
     const ctxBg = canvasBg.getContext('2d');
     document.getElementById('canvas-container').appendChild(canvasBg);
     let wBg, hBg, stars = [], mouseX = 0, mouseY = 0;
-
     function resizeBg() { wBg = canvasBg.width = window.innerWidth; hBg = canvasBg.height = window.innerHeight; }
     window.addEventListener('resize', resizeBg); resizeBg();
-
-    const starColors = [
-        'rgba(232, 184, 75, ',
-        'rgba(58, 134, 255, ',
-        'rgba(193, 18, 31, ',
-        'rgba(30, 122, 90, ',
-        'rgba(255, 255, 255, '
-    ];
-
-    for (let i = 0; i < 220; i++) {
-        stars.push({
-            x: Math.random() * wBg, y: Math.random() * hBg,
-            z: Math.random() * wBg, size: Math.random() * 2 + 0.5,
-            opacity: Math.random(), speed: Math.random() * 0.05 + 0.01,
-            color: starColors[Math.floor(Math.random() * starColors.length)]
-        });
+    const starColors = ['rgba(232,184,75,','rgba(58,134,255,','rgba(193,18,31,','rgba(30,122,90,','rgba(139,92,246,','rgba(255,255,255,'];
+    for (let i = 0; i < 280; i++) {
+        stars.push({ x: Math.random()*wBg, y: Math.random()*hBg, z: Math.random()*wBg,
+            size: Math.random()*2.2+0.5, opacity: Math.random(), speed: Math.random()*0.05+0.01,
+            color: starColors[Math.floor(Math.random()*starColors.length)] });
     }
-    window.addEventListener('mousemove', (e) => { mouseX = (e.clientX - wBg / 2) * 0.05; mouseY = (e.clientY - hBg / 2) * 0.05; });
-
+    window.addEventListener('mousemove', (e) => { mouseX = (e.clientX - wBg/2)*0.05; mouseY = (e.clientY - hBg/2)*0.05; });
     function drawStarsBg() {
-        ctxBg.clearRect(0, 0, wBg, hBg);
+        ctxBg.clearRect(0,0,wBg,hBg);
         stars.forEach(star => {
             star.opacity += star.speed;
             if (star.opacity > 1 || star.opacity < 0.1) star.speed = -star.speed;
-            const px = mouseX * (star.z / wBg), py = mouseY * (star.z / hBg);
-            ctxBg.beginPath();
-            ctxBg.arc(star.x + px, star.y + py, star.size, 0, Math.PI * 2);
-            ctxBg.fillStyle = star.color + star.opacity + ')';
-            ctxBg.fill();
+            const px = mouseX * (star.z/wBg), py = mouseY * (star.z/hBg);
+            ctxBg.beginPath(); ctxBg.arc(star.x+px, star.y+py, star.size, 0, Math.PI*2);
+            ctxBg.fillStyle = star.color + star.opacity + ')'; ctxBg.fill();
         });
         requestAnimationFrame(drawStarsBg);
     }
     drawStarsBg();
 
     // ==========================================
-    // 2. INTERACTIVE BILLIARD GAME
+    // 3. INTERACTIVE BILLIARD GAME
     // ==========================================
     const gameCanvas = document.getElementById('billiard-game-canvas');
     const ctx = gameCanvas.getContext('2d');
-
-    const TABLE_MARGIN = 35;
-    const BALL_RADIUS = 13;
-    const POCKET_RADIUS = 32;
-    const POCKET_CATCH_RADIUS = POCKET_RADIUS - 4;
-    const FRICTION = 0.985;
-    const MIN_SPEED = 0.1;
-    const MAX_POWER = 180;
-
-    let balls = [];
-    let pockets = [];
-    let score = 0;
-    let shots = 0;
-
-    let isDragging = false;
-    let dragStart = { x: 0, y: 0 };
-    let dragCurrent = { x: 0, y: 0 };
-
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-
-    function playSound(type) {
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        const now = audioCtx.currentTime;
-
-        if (type === 'hit') {
-            osc.type = 'square';
-            osc.frequency.setValueAtTime(800, now);
-            osc.frequency.exponentialRampToValueAtTime(100, now + 0.05);
-            gain.gain.setValueAtTime(0.15, now);
-            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
-            osc.start(now); osc.stop(now + 0.1);
-        } else if (type === 'collision') {
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(600, now);
-            osc.frequency.exponentialRampToValueAtTime(200, now + 0.03);
-            gain.gain.setValueAtTime(0.08, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-            osc.start(now); osc.stop(now + 0.08);
-        } else if (type === 'pocket') {
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(400, now);
-            osc.frequency.exponentialRampToValueAtTime(50, now + 0.4);
-            gain.gain.setValueAtTime(0.2, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
-            osc.start(now); osc.stop(now + 0.5);
-        } else if (type === 'rail') {
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(300, now);
-            osc.frequency.exponentialRampToValueAtTime(100, now + 0.05);
-            gain.gain.setValueAtTime(0.05, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-            osc.start(now); osc.stop(now + 0.1);
-        }
-    }
+    const TABLE_MARGIN = 38, BALL_RADIUS = 14, POCKET_RADIUS = 34, POCKET_CATCH_RADIUS = POCKET_RADIUS - 4;
+    const FRICTION = 0.985, MIN_SPEED = 0.1, MAX_POWER = 200;
+    let balls = [], pockets = [], score = 0, shots = 0, isDragging = false;
+    let dragStart = { x:0, y:0 }, dragCurrent = { x:0, y:0 };
 
     function initGame() {
         pockets = [
             { x: TABLE_MARGIN, y: TABLE_MARGIN },
-            { x: gameCanvas.width / 2, y: TABLE_MARGIN - 5 },
-            { x: gameCanvas.width - TABLE_MARGIN, y: TABLE_MARGIN },
-            { x: TABLE_MARGIN, y: gameCanvas.height - TABLE_MARGIN },
-            { x: gameCanvas.width / 2, y: gameCanvas.height - TABLE_MARGIN + 5 },
-            { x: gameCanvas.width - TABLE_MARGIN, y: gameCanvas.height - TABLE_MARGIN }
+            { x: gameCanvas.width/2, y: TABLE_MARGIN-5 },
+            { x: gameCanvas.width-TABLE_MARGIN, y: TABLE_MARGIN },
+            { x: TABLE_MARGIN, y: gameCanvas.height-TABLE_MARGIN },
+            { x: gameCanvas.width/2, y: gameCanvas.height-TABLE_MARGIN+5 },
+            { x: gameCanvas.width-TABLE_MARGIN, y: gameCanvas.height-TABLE_MARGIN }
         ];
-
-        balls = [
-            { x: gameCanvas.width * 0.25, y: gameCanvas.height / 2, vx: 0, vy: 0, color: '#f1faee', stripe: false, number: 0, active: true, isCue: true },
-            { x: gameCanvas.width * 0.6, y: gameCanvas.height * 0.5, vx: 0, vy: 0, color: '#e8b84b', stripe: false, number: 1, active: true },
-            { x: gameCanvas.width * 0.65, y: gameCanvas.height * 0.4, vx: 0, vy: 0, color: '#3a86ff', stripe: false, number: 2, active: true },
-            { x: gameCanvas.width * 0.65, y: gameCanvas.height * 0.6, vx: 0, vy: 0, color: '#c1121f', stripe: false, number: 3, active: true },
-            { x: gameCanvas.width * 0.7, y: gameCanvas.height * 0.35, vx: 0, vy: 0, color: '#8b5cf6', stripe: false, number: 4, active: true },
-            { x: gameCanvas.width * 0.7, y: gameCanvas.height * 0.5, vx: 0, vy: 0, color: '#f59e0b', stripe: false, number: 5, active: true },
-            { x: gameCanvas.width * 0.7, y: gameCanvas.height * 0.65, vx: 0, vy: 0, color: '#10b981', stripe: false, number: 6, active: true },
-            { x: gameCanvas.width * 0.75, y: gameCanvas.height * 0.45, vx: 0, vy: 0, color: '#ef4444', stripe: false, number: 7, active: true },
-            { x: gameCanvas.width * 0.75, y: gameCanvas.height * 0.55, vx: 0, vy: 0, color: '#e8b84b', stripe: true, number: 9, active: true },
-            { x: gameCanvas.width * 0.8, y: gameCanvas.height * 0.4, vx: 0, vy: 0, color: '#3a86ff', stripe: true, number: 10, active: true },
-            { x: gameCanvas.width * 0.8, y: gameCanvas.height * 0.6, vx: 0, vy: 0, color: '#c1121f', stripe: true, number: 11, active: true },
-            { x: gameCanvas.width * 0.85, y: gameCanvas.height * 0.35, vx: 0, vy: 0, color: '#8b5cf6', stripe: true, number: 12, active: true },
-            { x: gameCanvas.width * 0.85, y: gameCanvas.height * 0.5, vx: 0, vy: 0, color: '#f59e0b', stripe: true, number: 13, active: true },
-            { x: gameCanvas.width * 0.85, y: gameCanvas.height * 0.65, vx: 0, vy: 0, color: '#10b981', stripe: true, number: 14, active: true },
-            { x: gameCanvas.width * 0.9, y: gameCanvas.height * 0.45, vx: 0, vy: 0, color: '#ef4444', stripe: true, number: 15, active: true },
-            { x: gameCanvas.width * 0.9, y: gameCanvas.height * 0.55, vx: 0, vy: 0, color: '#1a1a1a', stripe: false, number: 8, active: true }
-        ];
-
-        score = 0; shots = 0;
-        isDragging = false;
-        updateStats();
-        draw();
+        const allColors = ['#e8b84b','#3a86ff','#c1121f','#8b5cf6','#f59e0b','#10b981','#ef4444'];
+        balls = [{ x: gameCanvas.width*0.25, y: gameCanvas.height/2, vx:0, vy:0, color:'#f1faee', stripe:false, number:0, active:true, isCue:true }];
+        let ballIndex = 1;
+        for (let row = 0; row < 5; row++) {
+            for (let col = 0; col <= row; col++) {
+                if (ballIndex > 15) break;
+                const startX = gameCanvas.width*0.65;
+                const startY = gameCanvas.height/2 - row*BALL_RADIUS*1.75;
+                balls.push({ x: startX+row*BALL_RADIUS*1.75, y: startY+col*BALL_RADIUS*2, vx:0, vy:0,
+                    color: allColors[(ballIndex-1)%allColors.length], stripe: ballIndex>7, number: ballIndex, active:true });
+                ballIndex++;
+            }
+        }
+        score = 0; shots = 0; isDragging = false;
+        updateStats(); draw();
     }
-
     function updateStats() {
         document.getElementById('score-display').innerText = score;
         document.getElementById('shots-display').innerText = shots;
         const remaining = balls.filter(b => b.active && b.number !== 0).length;
         document.getElementById('remaining-display').innerText = remaining;
-        const accuracy = shots > 0 ? Math.round((score / shots) * 100) : 0;
+        const accuracy = shots > 0 ? Math.round((score/shots)*100) : 0;
         document.getElementById('accuracy-display').innerText = accuracy + '%';
     }
-
     function drawTable() {
-        const grad = ctx.createLinearGradient(0, 0, 0, gameCanvas.height);
-        grad.addColorStop(0, '#6b3a1f');
-        grad.addColorStop(1, '#3d1f0f');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, gameCanvas.width, gameCanvas.height);
-
+        const grad = ctx.createLinearGradient(0,0,0,gameCanvas.height);
+        grad.addColorStop(0,'#6b3a1f'); grad.addColorStop(1,'#3d1f0f');
+        ctx.fillStyle = grad; ctx.fillRect(0,0,gameCanvas.width,gameCanvas.height);
         ctx.fillStyle = '#0d3b2e';
-        ctx.fillRect(TABLE_MARGIN - 5, TABLE_MARGIN - 5, gameCanvas.width - TABLE_MARGIN * 2 + 10, gameCanvas.height - TABLE_MARGIN * 2 + 10);
-
+        ctx.fillRect(TABLE_MARGIN-5, TABLE_MARGIN-5, gameCanvas.width-TABLE_MARGIN*2+10, gameCanvas.height-TABLE_MARGIN*2+10);
         ctx.fillStyle = 'rgba(0,0,0,0.04)';
-        for(let i = 0; i < 100; i++) {
-            ctx.fillRect(Math.random() * gameCanvas.width, Math.random() * gameCanvas.height, 2, 2);
-        }
-
+        for (let i=0;i<100;i++) ctx.fillRect(Math.random()*gameCanvas.width, Math.random()*gameCanvas.height, 2, 2);
         pockets.forEach(p => {
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, POCKET_RADIUS, 0, Math.PI * 2);
-            ctx.fillStyle = '#000';
-            ctx.fill();
-            ctx.strokeStyle = '#1a1a1a';
-            ctx.lineWidth = 5;
-            ctx.stroke();
-
-            const grd = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, POCKET_RADIUS);
-            grd.addColorStop(0, 'rgba(0,0,0,1)');
-            grd.addColorStop(0.7, 'rgba(0,0,0,0.8)');
-            grd.addColorStop(1, 'rgba(0,0,0,0.5)');
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, POCKET_RADIUS - 3, 0, Math.PI * 2);
-            ctx.fillStyle = grd;
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(p.x,p.y,POCKET_RADIUS,0,Math.PI*2);
+            ctx.fillStyle = '#000'; ctx.fill();
+            ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 5; ctx.stroke();
+            const grd = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,POCKET_RADIUS);
+            grd.addColorStop(0,'rgba(0,0,0,1)'); grd.addColorStop(0.7,'rgba(0,0,0,0.8)'); grd.addColorStop(1,'rgba(0,0,0,0.5)');
+            ctx.beginPath(); ctx.arc(p.x,p.y,POCKET_RADIUS-3,0,Math.PI*2); ctx.fillStyle = grd; ctx.fill();
         });
     }
-
     function drawBall(b) {
         if (!b.active) return;
-
-        ctx.beginPath();
-        ctx.arc(b.x + 2, b.y + 4, BALL_RADIUS, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(0,0,0,0.35)';
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.arc(b.x, b.y, BALL_RADIUS, 0, Math.PI * 2);
-
+        ctx.beginPath(); ctx.arc(b.x+2,b.y+4,BALL_RADIUS,0,Math.PI*2); ctx.fillStyle='rgba(0,0,0,0.35)'; ctx.fill();
+        ctx.beginPath(); ctx.arc(b.x,b.y,BALL_RADIUS,0,Math.PI*2);
         if (b.stripe) {
-            ctx.fillStyle = '#fff';
-            ctx.fill();
-            ctx.beginPath();
-            ctx.arc(b.x, b.y, BALL_RADIUS, 0, Math.PI * 2);
-            ctx.fillStyle = b.color;
-            ctx.fill();
-            ctx.fillStyle = '#fff';
-            ctx.fillRect(b.x - BALL_RADIUS, b.y - 4, BALL_RADIUS * 2, 8);
-            ctx.beginPath();
-            ctx.arc(b.x, b.y, BALL_RADIUS, 0, Math.PI * 2);
-            ctx.strokeStyle = 'rgba(0,0,0,0.2)';
-            ctx.lineWidth = 1;
-            ctx.stroke();
+            ctx.fillStyle='#fff'; ctx.fill();
+            ctx.beginPath(); ctx.arc(b.x,b.y,BALL_RADIUS,0,Math.PI*2); ctx.fillStyle=b.color; ctx.fill();
+            ctx.fillStyle='#fff'; ctx.fillRect(b.x-BALL_RADIUS,b.y-4,BALL_RADIUS*2,8);
+            ctx.beginPath(); ctx.arc(b.x,b.y,BALL_RADIUS,0,Math.PI*2); ctx.strokeStyle='rgba(0,0,0,0.2)'; ctx.lineWidth=1; ctx.stroke();
         } else {
-            ctx.fillStyle = b.color;
-            ctx.fill();
-            ctx.strokeStyle = 'rgba(0,0,0,0.2)';
-            ctx.lineWidth = 1;
-            ctx.stroke();
+            ctx.fillStyle=b.color; ctx.fill(); ctx.strokeStyle='rgba(0,0,0,0.2)'; ctx.lineWidth=1; ctx.stroke();
         }
-
         if (b.number > 0) {
-            ctx.beginPath();
-            ctx.arc(b.x, b.y, BALL_RADIUS * 0.55, 0, Math.PI * 2);
-            ctx.fillStyle = '#fff';
-            ctx.fill();
-            ctx.fillStyle = '#000';
-            ctx.font = 'bold 11px Arial';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(b.number, b.x, b.y);
+            ctx.beginPath(); ctx.arc(b.x,b.y,BALL_RADIUS*0.55,0,Math.PI*2); ctx.fillStyle='#fff'; ctx.fill();
+            ctx.fillStyle='#000'; ctx.font='bold 12px Arial'; ctx.textAlign='center'; ctx.textBaseline='middle';
+            ctx.fillText(b.number,b.x,b.y);
         }
-
-        ctx.beginPath();
-        ctx.arc(b.x - 4, b.y - 4, 4, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255,255,255,0.6)';
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(b.x-4,b.y-4,4,0,Math.PI*2); ctx.fillStyle='rgba(255,255,255,0.6)'; ctx.fill();
     }
-
     function drawAimGuide() {
         if (!isDragging || !balls[0] || !balls[0].active) return;
-
         const cueBall = balls[0];
-        const dx = cueBall.x - dragCurrent.x;
-        const dy = cueBall.y - dragCurrent.y;
-        const angle = Math.atan2(dy, dx);
-        const distance = Math.min(Math.sqrt(dx*dx + dy*dy), MAX_POWER);
-
-        const rayDirX = Math.cos(angle);
-        const rayDirY = Math.sin(angle);
-
-        let hitBall = null;
-        let hitDistance = Infinity;
-
+        const dx = cueBall.x - dragCurrent.x, dy = cueBall.y - dragCurrent.y;
+        const angle = Math.atan2(dy,dx);
+        const distance = Math.min(Math.sqrt(dx*dx+dy*dy), MAX_POWER);
+        const rayDirX = Math.cos(angle), rayDirY = Math.sin(angle);
+        let hitBall = null, hitDistance = Infinity;
         balls.forEach(b => {
             if (b === cueBall || !b.active) return;
-
-            const toBallX = b.x - cueBall.x;
-            const toBallY = b.y - cueBall.y;
-            const projection = toBallX * rayDirX + toBallY * rayDirY;
-
+            const toBallX = b.x-cueBall.x, toBallY = b.y-cueBall.y;
+            const projection = toBallX*rayDirX + toBallY*rayDirY;
             if (projection < 0) return;
-
-            const closestX = cueBall.x + rayDirX * projection;
-            const closestY = cueBall.y + rayDirY * projection;
-            const perpDist = Math.hypot(b.x - closestX, b.y - closestY);
-
-            if (perpDist < BALL_RADIUS * 2) {
-                const offset = Math.sqrt((BALL_RADIUS * 2) ** 2 - perpDist ** 2);
+            const closestX = cueBall.x+rayDirX*projection, closestY = cueBall.y+rayDirY*projection;
+            const perpDist = Math.hypot(b.x-closestX, b.y-closestY);
+            if (perpDist < BALL_RADIUS*2) {
+                const offset = Math.sqrt((BALL_RADIUS*2)**2 - perpDist**2);
                 const contactDistance = projection - offset;
-
-                if (contactDistance > 0 && contactDistance < hitDistance) {
-                    hitDistance = contactDistance;
-                    hitBall = b;
-                }
+                if (contactDistance > 0 && contactDistance < hitDistance) { hitDistance = contactDistance; hitBall = b; }
             }
         });
-
         let cueEndX, cueEndY;
-
+        if (hitBall) { cueEndX = cueBall.x+rayDirX*hitDistance; cueEndY = cueBall.y+rayDirY*hitDistance; }
+        else { cueEndX = cueBall.x+rayDirX*1500; cueEndY = cueBall.y+rayDirY*1500; }
+        ctx.beginPath(); ctx.moveTo(cueBall.x,cueBall.y); ctx.lineTo(cueEndX,cueEndY);
+        ctx.strokeStyle='rgba(241,250,238,0.9)'; ctx.lineWidth=3; ctx.setLineDash([10,8]); ctx.stroke(); ctx.setLineDash([]);
         if (hitBall) {
-            cueEndX = cueBall.x + rayDirX * hitDistance;
-            cueEndY = cueBall.y + rayDirY * hitDistance;
-        } else {
-            cueEndX = cueBall.x + rayDirX * 1500;
-            cueEndY = cueBall.y + rayDirY * 1500;
+            ctx.beginPath(); ctx.arc(hitBall.x,hitBall.y,BALL_RADIUS+5,0,Math.PI*2);
+            ctx.strokeStyle='rgba(232,184,75,1)'; ctx.lineWidth=3; ctx.stroke();
+            const hitAngle = Math.atan2(hitBall.y-cueEndY, hitBall.x-cueEndX);
+            ctx.beginPath(); ctx.moveTo(hitBall.x,hitBall.y);
+            ctx.lineTo(hitBall.x+Math.cos(hitAngle)*350, hitBall.y+Math.sin(hitAngle)*350);
+            ctx.strokeStyle='rgba(232,184,75,1)'; ctx.lineWidth=3; ctx.setLineDash([8,6]); ctx.stroke(); ctx.setLineDash([]);
+            drawArrowhead(hitBall.x+Math.cos(hitAngle)*350, hitBall.y+Math.sin(hitAngle)*350, hitAngle, 'rgba(232,184,75,1)');
         }
-
-        ctx.beginPath();
-        ctx.moveTo(cueBall.x, cueBall.y);
-        ctx.lineTo(cueEndX, cueEndY);
-        ctx.strokeStyle = 'rgba(241, 250, 238, 0.9)';
-        ctx.lineWidth = 3;
-        ctx.setLineDash([10, 8]);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        if (hitBall) {
-            const ghostX = cueEndX;
-            const ghostY = cueEndY;
-
-            ctx.beginPath();
-            ctx.arc(ghostX, ghostY, BALL_RADIUS, 0, Math.PI * 2);
-            ctx.strokeStyle = 'rgba(241, 250, 238, 0.7)';
-            ctx.lineWidth = 2;
-            ctx.setLineDash([4, 4]);
-            ctx.stroke();
-            ctx.setLineDash([]);
-
-            ctx.beginPath();
-            ctx.arc(hitBall.x, hitBall.y, BALL_RADIUS + 5, 0, Math.PI * 2);
-            ctx.strokeStyle = 'rgba(232, 184, 75, 1)';
-            ctx.lineWidth = 3;
-            ctx.stroke();
-
-            const hitAngle = Math.atan2(hitBall.y - ghostY, hitBall.x - ghostX);
-
-            ctx.beginPath();
-            ctx.moveTo(hitBall.x, hitBall.y);
-            ctx.lineTo(hitBall.x + Math.cos(hitAngle) * 350, hitBall.y + Math.sin(hitAngle) * 350);
-            ctx.strokeStyle = 'rgba(232, 184, 75, 1)';
-            ctx.lineWidth = 3;
-            ctx.setLineDash([8, 6]);
-            ctx.stroke();
-            ctx.setLineDash([]);
-
-            const arrowX = hitBall.x + Math.cos(hitAngle) * 350;
-            const arrowY = hitBall.y + Math.sin(hitAngle) * 350;
-            drawArrowhead(arrowX, arrowY, hitAngle, 'rgba(232, 184, 75, 1)');
-        }
-
         const cueLength = 220;
-        const cueX = cueBall.x - Math.cos(angle) * (BALL_RADIUS + distance);
-        const cueY = cueBall.y - Math.sin(angle) * (BALL_RADIUS + distance);
-
-        ctx.save();
-        ctx.translate(cueX, cueY);
-        ctx.rotate(angle);
-
-        const grad = ctx.createLinearGradient(0, 0, -cueLength, 0);
-        grad.addColorStop(0, '#a86b3c');
-        grad.addColorStop(0.7, '#6b3a1f');
-        grad.addColorStop(1, '#3d1f0f');
-        ctx.fillStyle = grad;
-        ctx.fillRect(-cueLength, -4, cueLength, 8);
-
-        ctx.fillStyle = '#3a86ff';
-        ctx.fillRect(0, -4, 12, 8);
-
+        const cueX = cueBall.x-Math.cos(angle)*(BALL_RADIUS+distance);
+        const cueY = cueBall.y-Math.sin(angle)*(BALL_RADIUS+distance);
+        ctx.save(); ctx.translate(cueX,cueY); ctx.rotate(angle);
+        const grad = ctx.createLinearGradient(0,0,-cueLength,0);
+        grad.addColorStop(0,'#a86b3c'); grad.addColorStop(0.7,'#6b3a1f'); grad.addColorStop(1,'#3d1f0f');
+        ctx.fillStyle=grad; ctx.fillRect(-cueLength,-4,cueLength,8);
+        ctx.fillStyle='#3a86ff'; ctx.fillRect(0,-4,12,8);
         ctx.restore();
-
-        const powerPercent = Math.round((distance / MAX_POWER) * 100);
+        const powerPercent = Math.round((distance/MAX_POWER)*100);
         let color = '#1e7a5a';
         if (powerPercent > 80) color = '#c1121f';
         else if (powerPercent > 50) color = '#e8b84b';
-
-        ctx.fillStyle = color;
-        ctx.font = 'bold 16px Arial';
-        ctx.textAlign = 'left';
+        ctx.fillStyle=color; ctx.font='bold 16px Arial'; ctx.textAlign='left';
         ctx.fillText(`Kuch: ${powerPercent}%`, 20, 30);
-
-        ctx.fillStyle = 'rgba(0,0,0,0.5)';
-        ctx.fillRect(20, 40, 200, 15);
-        ctx.fillStyle = color;
-        ctx.fillRect(20, 40, (powerPercent/100)*200, 15);
+        ctx.fillStyle='rgba(0,0,0,0.5)'; ctx.fillRect(20,40,200,15);
+        ctx.fillStyle=color; ctx.fillRect(20,40,(powerPercent/100)*200,15);
     }
-
-    function drawArrowhead(x, y, angle, color) {
-        const size = 12;
-        ctx.beginPath();
-        ctx.moveTo(x, y);
-        ctx.lineTo(x - size * Math.cos(angle - Math.PI / 6), y - size * Math.sin(angle - Math.PI / 6));
-        ctx.lineTo(x - size * Math.cos(angle + Math.PI / 6), y - size * Math.sin(angle + Math.PI / 6));
-        ctx.closePath();
-        ctx.fillStyle = color;
-        ctx.fill();
+    function drawArrowhead(x,y,angle,color) {
+        const size=12; ctx.beginPath(); ctx.moveTo(x,y);
+        ctx.lineTo(x-size*Math.cos(angle-Math.PI/6), y-size*Math.sin(angle-Math.PI/6));
+        ctx.lineTo(x-size*Math.cos(angle+Math.PI/6), y-size*Math.sin(angle+Math.PI/6));
+        ctx.closePath(); ctx.fillStyle=color; ctx.fill();
     }
-
     function draw() {
-        ctx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
-        drawTable();
-        balls.forEach(b => drawBall(b));
-        drawAimGuide();
+        ctx.clearRect(0,0,gameCanvas.width,gameCanvas.height);
+        drawTable(); balls.forEach(b => drawBall(b)); drawAimGuide();
     }
-
     function updatePhysics() {
         if (balls.length === 0) return;
-
-        balls.forEach((b, i) => {
+        balls.forEach((b,i) => {
             if (!b.active) return;
-
-            b.x += b.vx;
-            b.y += b.vy;
-            b.vx *= FRICTION;
-            b.vy *= FRICTION;
-
+            b.x += b.vx; b.y += b.vy; b.vx *= FRICTION; b.vy *= FRICTION;
             if (Math.abs(b.vx) < MIN_SPEED) b.vx = 0;
             if (Math.abs(b.vy) < MIN_SPEED) b.vy = 0;
-
-            if (b.x - BALL_RADIUS < TABLE_MARGIN) { b.x = TABLE_MARGIN + BALL_RADIUS; b.vx *= -0.92; playSound('rail'); }
-            if (b.x + BALL_RADIUS > gameCanvas.width - TABLE_MARGIN) { b.x = gameCanvas.width - TABLE_MARGIN - BALL_RADIUS; b.vx *= -0.92; playSound('rail'); }
-            if (b.y - BALL_RADIUS < TABLE_MARGIN) { b.y = TABLE_MARGIN + BALL_RADIUS; b.vy *= -0.92; playSound('rail'); }
-            if (b.y + BALL_RADIUS > gameCanvas.height - TABLE_MARGIN) { b.y = gameCanvas.height - TABLE_MARGIN - BALL_RADIUS; b.vy *= -0.92; playSound('rail'); }
-
+            if (b.x-BALL_RADIUS < TABLE_MARGIN) { b.x = TABLE_MARGIN+BALL_RADIUS; b.vx *= -0.92; playSound('rail'); }
+            if (b.x+BALL_RADIUS > gameCanvas.width-TABLE_MARGIN) { b.x = gameCanvas.width-TABLE_MARGIN-BALL_RADIUS; b.vx *= -0.92; playSound('rail'); }
+            if (b.y-BALL_RADIUS < TABLE_MARGIN) { b.y = TABLE_MARGIN+BALL_RADIUS; b.vy *= -0.92; playSound('rail'); }
+            if (b.y+BALL_RADIUS > gameCanvas.height-TABLE_MARGIN) { b.y = gameCanvas.height-TABLE_MARGIN-BALL_RADIUS; b.vy *= -0.92; playSound('rail'); }
             pockets.forEach(p => {
-                const dx = b.x - p.x;
-                const dy = b.y - p.y;
-                const dist = Math.sqrt(dx*dx + dy*dy);
-
+                const dx = b.x-p.x, dy = b.y-p.y, dist = Math.sqrt(dx*dx+dy*dy);
                 if (dist < POCKET_CATCH_RADIUS) {
-                    b.active = false;
-                    b.vx = 0;
-                    b.vy = 0;
-                    playSound('pocket');
-
-                    if (b.number !== 0) {
-                        score++;
-                        updateStats();
-                    }
-
+                    b.active = false; b.vx = 0; b.vy = 0; playSound('pocket');
+                    if (b.number !== 0) { score++; updateStats(); }
                     if (b.number === 0) {
-                        setTimeout(() => {
-                            b.active = true;
-                            b.x = gameCanvas.width * 0.25;
-                            b.y = gameCanvas.height / 2;
-                            b.vx = 0; b.vy = 0;
-                        }, 1000);
+                        setTimeout(() => { b.active = true; b.x = gameCanvas.width*0.25; b.y = gameCanvas.height/2; b.vx = 0; b.vy = 0; }, 1000);
                     }
                 }
             });
-
-            for (let j = i + 1; j < balls.length; j++) {
-                const b2 = balls[j];
-                if (!b2.active) continue;
-
-                const dx = b2.x - b.x;
-                const dy = b2.y - b.y;
-                const dist = Math.sqrt(dx*dx + dy*dy);
-
-                if (dist < BALL_RADIUS * 2 && dist > 0) {
-                    const angle = Math.atan2(dy, dx);
-                    const overlap = BALL_RADIUS * 2 - dist;
-                    const cos = Math.cos(angle);
-                    const sin = Math.sin(angle);
-
-                    b.x -= cos * overlap / 2;
-                    b.y -= sin * overlap / 2;
-                    b2.x += cos * overlap / 2;
-                    b2.y += sin * overlap / 2;
-
-                    const nx = dx / dist;
-                    const ny = dy / dist;
-                    const p = 2 * (b.vx * nx + b.vy * ny - b2.vx * nx - b2.vy * ny) / 2;
-
-                    b.vx -= p * nx;
-                    b.vy -= p * ny;
-                    b2.vx += p * nx;
-                    b2.vy += p * ny;
-
-                    b.vx *= 0.96; b.vy *= 0.96;
-                    b2.vx *= 0.96; b2.vy *= 0.96;
-
+            for (let j = i+1; j < balls.length; j++) {
+                const b2 = balls[j]; if (!b2.active) continue;
+                const dx = b2.x-b.x, dy = b2.y-b.y, dist = Math.sqrt(dx*dx+dy*dy);
+                if (dist < BALL_RADIUS*2 && dist > 0) {
+                    const angle = Math.atan2(dy,dx), overlap = BALL_RADIUS*2-dist;
+                    const cos = Math.cos(angle), sin = Math.sin(angle);
+                    b.x -= cos*overlap/2; b.y -= sin*overlap/2;
+                    b2.x += cos*overlap/2; b2.y += sin*overlap/2;
+                    const nx = dx/dist, ny = dy/dist;
+                    const p = 2*(b.vx*nx+b.vy*ny-b2.vx*nx-b2.vy*ny)/2;
+                    b.vx -= p*nx; b.vy -= p*ny; b2.vx += p*nx; b2.vy += p*ny;
+                    b.vx *= 0.96; b.vy *= 0.96; b2.vx *= 0.96; b2.vy *= 0.96;
                     playSound('collision');
                 }
             }
         });
-
-        draw();
-        requestAnimationFrame(updatePhysics);
+        draw(); requestAnimationFrame(updatePhysics);
     }
-
     function getMousePos(evt) {
         const rect = gameCanvas.getBoundingClientRect();
-        const scaleX = gameCanvas.width / rect.width;
-        const scaleY = gameCanvas.height / rect.height;
-
+        const scaleX = gameCanvas.width/rect.width, scaleY = gameCanvas.height/rect.height;
         let clientX, clientY;
-        if (evt.touches && evt.touches.length > 0) {
-            clientX = evt.touches[0].clientX;
-            clientY = evt.touches[0].clientY;
-        } else if (evt.changedTouches && evt.changedTouches.length > 0) {
-            clientX = evt.changedTouches[0].clientX;
-            clientY = evt.changedTouches[0].clientY;
-        } else {
-            clientX = evt.clientX;
-            clientY = evt.clientY;
-        }
-
-        return {
-            x: (clientX - rect.left) * scaleX,
-            y: (clientY - rect.top) * scaleY
-        };
+        if (evt.touches && evt.touches.length > 0) { clientX = evt.touches[0].clientX; clientY = evt.touches[0].clientY; }
+        else if (evt.changedTouches && evt.changedTouches.length > 0) { clientX = evt.changedTouches[0].clientX; clientY = evt.changedTouches[0].clientY; }
+        else { clientX = evt.clientX; clientY = evt.clientY; }
+        return { x: (clientX-rect.left)*scaleX, y: (clientY-rect.top)*scaleY };
     }
-
     function startDrag(e) {
         if (balls.length === 0 || !balls[0].active) return;
         if (balls.some(b => b.vx !== 0 || b.vy !== 0)) return;
-
-        const pos = getMousePos(e);
-        const cueBall = balls[0];
-        const dist = Math.hypot(pos.x - cueBall.x, pos.y - cueBall.y);
-
-        if (dist < BALL_RADIUS * 5) {
-            isDragging = true;
-            dragStart = { x: cueBall.x, y: cueBall.y };
-            dragCurrent = pos;
-            e.preventDefault();
-        }
+        const pos = getMousePos(e), cueBall = balls[0];
+        const dist = Math.hypot(pos.x-cueBall.x, pos.y-cueBall.y);
+        if (dist < BALL_RADIUS*5) { isDragging = true; dragStart = { x:cueBall.x, y:cueBall.y }; dragCurrent = pos; e.preventDefault(); }
     }
-
-    function moveDrag(e) {
-        if (!isDragging) return;
-        dragCurrent = getMousePos(e);
-        e.preventDefault();
-    }
-
+    function moveDrag(e) { if (!isDragging) return; dragCurrent = getMousePos(e); e.preventDefault(); }
     function endDrag(e) {
         if (!isDragging) return;
-
         const cueBall = balls[0];
-        const dx = cueBall.x - dragCurrent.x;
-        const dy = cueBall.y - dragCurrent.y;
-        const power = Math.min(Math.sqrt(dx*dx + dy*dy), MAX_POWER);
-        const angle = Math.atan2(dy, dx);
-
+        const dx = cueBall.x-dragCurrent.x, dy = cueBall.y-dragCurrent.y;
+        const power = Math.min(Math.sqrt(dx*dx+dy*dy), MAX_POWER);
+        const angle = Math.atan2(dy,dx);
         if (power > 5) {
-            cueBall.vx = Math.cos(angle) * (power * 0.18);
-            cueBall.vy = Math.sin(angle) * (power * 0.18);
-            shots++;
-            playSound('hit');
-            updateStats();
+            cueBall.vx = Math.cos(angle)*(power*0.18);
+            cueBall.vy = Math.sin(angle)*(power*0.18);
+            shots++; playSound('hit'); updateStats();
         }
-        isDragging = false;
-        e.preventDefault();
+        isDragging = false; e.preventDefault();
     }
-
     gameCanvas.addEventListener('mousedown', startDrag);
     gameCanvas.addEventListener('touchstart', startDrag, { passive: false });
     window.addEventListener('mousemove', moveDrag);
@@ -1095,241 +757,572 @@
     window.addEventListener('touchend', endDrag, { passive: false });
     window.addEventListener('blur', () => { isDragging = false; });
     document.addEventListener('mouseleave', () => { isDragging = false; });
-
     function resetGame() { initGame(); }
-
     initGame();
     updatePhysics();
 
     // ==========================================
-    // 3. VOCABULARY DATA (100+ ADVANCED WORDS — B2/C1/C2)
+    // 4. READING DATA — 12 TA MATN
     // ==========================================
-    const vocabData = [
-        // ===== B2 LEVEL (55 words) =====
-        { en: "Trajectory", uz: "Traektoriya", pron: "/trəˈdʒektəri/", ex: "The trajectory of the ball was perfect.", lvl: "B2" },
-        { en: "Friction", uz: "Ishqalanish", pron: "/ˈfrɪkʃn/", ex: "Friction helps the ball stop eventually.", lvl: "B2" },
-        { en: "Impact", uz: "Zarba, ta'sir", pron: "/ˈɪmpækt/", ex: "The impact of the cue sends the ball flying.", lvl: "B2" },
-        { en: "Precision", uz: "Aniqlik", pron: "/prɪˈsɪʒn/", ex: "He plays with great precision.", lvl: "B2" },
-        { en: "Resilient", uz: "Chidamli, bardoshli", pron: "/rɪˈzɪliənt/", ex: "The billiard table must be resilient.", lvl: "B2" },
-        { en: "Anticipate", uz: "Oldindan sezmoq", pron: "/ænˈtɪsɪpeɪt/", ex: "You must anticipate the ball's movement.", lvl: "B2" },
-        { en: "Momentum", uz: "Harakat miqdori, impuls", pron: "/məˈmentəm/", ex: "The forward momentum caused a bounce back.", lvl: "B2" },
-        { en: "Deflection", uz: "Og'ish, burilish", pron: "/dɪˈflekʃn/", ex: "The spin caused a deflection in its path.", lvl: "B2" },
-        { en: "Equilibrium", uz: "Muvozanat", pron: "/ˌiːkwɪˈlɪbriəm/", ex: "The ball came to equilibrium after rolling.", lvl: "B2" },
-        { en: "Strategic", uz: "Strategik", pron: "/strəˈtiːdʒɪk/", ex: "Playing pool requires strategic thinking.", lvl: "B2" },
-        { en: "Complex", uz: "Murakkab", pron: "/kəmˈpleks/", ex: "The game is far more complex than it seems.", lvl: "B2" },
-        { en: "Spin", uz: "Aylanish", pron: "/spɪn/", ex: "Adding spin to the ball changes its direction.", lvl: "B2" },
-        { en: "Obstacle", uz: "To'siq", pron: "/ˈɒbstəkl/", ex: "The ball jumped over the obstacle.", lvl: "B2" },
-        { en: "Material", uz: "Material", pron: "/məˈtɪəriəl/", ex: "Italian slate is the best material for tables.", lvl: "B2" },
-        { en: "Equipment", uz: "Jihoz, asbob-uskuna", pron: "/ɪˈkwɪpmənt/", ex: "What equipment do professional players use?", lvl: "B2" },
-        { en: "Accurate", uz: "Aniq, to'g'ri", pron: "/ˈækjərət/", ex: "Accurate shots require a steady hand.", lvl: "B2" },
-        { en: "Adjust", uz: "Moslashtirmoq", pron: "/əˈdʒʌst/", ex: "Adjust your aim based on the angle.", lvl: "B2" },
-        { en: "Calculate", uz: "Hisoblamoq", pron: "/ˈkælkjuleɪt/", ex: "You must calculate the angle carefully.", lvl: "B2" },
-        { en: "Collision", uz: "To'qnashuv", pron: "/kəˈlɪʒn/", ex: "The collision transferred energy between balls.", lvl: "B2" },
-        { en: "Component", uz: "Qism, tarkibiy qism", pron: "/kəmˈpəʊnənt/", ex: "The cue has several key components.", lvl: "B2" },
-        { en: "Consecutive", uz: "Ketma-ket", pron: "/kənˈsekjətɪv/", ex: "He scored three consecutive points.", lvl: "B2" },
-        { en: "Consistent", uz: "Barqaror, izchil", pron: "/kənˈsɪstənt/", ex: "Consistent practice improves your game.", lvl: "B2" },
-        { en: "Demonstrate", uz: "Ko'rsatmoq, namoyish etmoq", pron: "/ˈdemənstreɪt/", ex: "The player demonstrated perfect technique.", lvl: "B2" },
-        { en: "Determine", uz: "Aniqlamoq, belgilamoq", pron: "/dɪˈtɜːmɪn/", ex: "The angle determines the ball's path.", lvl: "B2" },
-        { en: "Dimension", uz: "O'lcham", pron: "/daɪˈmenʃn/", ex: "The table dimensions are strictly regulated.", lvl: "B2" },
-        { en: "Distribute", uz: "Taqsimlamoq", pron: "/dɪˈstrɪbjuːt/", ex: "Energy is distributed during collision.", lvl: "B2" },
-        { en: "Effective", uz: "Samarali", pron: "/ɪˈfektɪv/", ex: "This technique is very effective.", lvl: "B2" },
-        { en: "Eliminate", uz: "Yo'q qilmoq, olib tashlamoq", pron: "/ɪˈlɪmɪneɪt/", ex: "He eliminated all his opponent's balls.", lvl: "B2" },
-        { en: "Emphasize", uz: "Ta'kidlamoq", pron: "/ˈemfəsaɪz/", ex: "The coach emphasized the importance of practice.", lvl: "B2" },
-        { en: "Estimate", uz: "Taxmin qilmoq", pron: "/ˈestɪmeɪt/", ex: "Estimate the distance before shooting.", lvl: "B2" },
-        { en: "Exceed", uz: "Oshib ketmoq", pron: "/ɪkˈsiːd/", ex: "Do not exceed the maximum power.", lvl: "B2" },
-        { en: "Fundamental", uz: "Asosiy, fundamental", pron: "/ˌfʌndəˈmentl/", ex: "Physics is fundamental to billiards.", lvl: "B2" },
-        { en: "Generate", uz: "Hosil qilmoq, ishlab chiqarmoq", pron: "/ˈdʒenəreɪt/", ex: "The cue generates forward momentum.", lvl: "B2" },
-        { en: "Horizontal", uz: "Gorizontal", pron: "/ˌhɒrɪˈzɒntl/", ex: "Keep the cue horizontal for a straight shot.", lvl: "B2" },
-        { en: "Illustrate", uz: "Tasvirlamoq, ko'rsatmoq", pron: "/ˈɪləstreɪt/", ex: "The diagram illustrates the ball's path.", lvl: "B2" },
-        { en: "Implement", uz: "Amalga oshirmoq", pron: "/ˈɪmplɪment/", ex: "Implement this strategy in your game.", lvl: "B2" },
-        { en: "Initiate", uz: "Boshlab bermoq", pron: "/ɪˈnɪʃieɪt/", ex: "The player initiates the shot with care.", lvl: "B2" },
-        { en: "Maintain", uz: "Saqlab qolmoq", pron: "/meɪnˈteɪn/", ex: "Maintain a steady hand while aiming.", lvl: "B2" },
-        { en: "Modify", uz: "O'zgartirmoq", pron: "/ˈmɒdɪfaɪ/", ex: "Modify your angle to avoid obstacles.", lvl: "B2" },
-        { en: "Objective", uz: "Maqsad", pron: "/əbˈdʒektɪv/", ex: "The objective is to pocket all your balls.", lvl: "B2" },
-        { en: "Obtain", uz: "Olmoq, erishmoq", pron: "/əbˈteɪn/", ex: "Obtain a better position for the next shot.", lvl: "B2" },
-        { en: "Occur", uz: "Sodir bo'lmoq", pron: "/əˈkɜːr/", ex: "Collisions occur when balls meet.", lvl: "B2" },
-        { en: "Perceive", uz: "Idrok qilmoq, sezmoq", pron: "/pəˈsiːv/", ex: "Players perceive angles intuitively.", lvl: "B2" },
-        { en: "Potential", uz: "Salohiyat, imkoniyat", pron: "/pəˈtenʃl/", ex: "There is great potential for improvement.", lvl: "B2" },
-        { en: "Precise", uz: "Aniq, mukammal", pron: "/prɪˈsaɪs/", ex: "You need to learn how to make precise shots.", lvl: "B2" },
-        { en: "Predict", uz: "Oldindan aytmoq", pron: "/prɪˈdɪkt/", ex: "Predict the ball's final position.", lvl: "B2" },
-        { en: "Proportion", uz: "Nisbat, mutanosiblik", pron: "/prəˈpɔːʃn/", ex: "The proportion of power affects speed.", lvl: "B2" },
-        { en: "React", uz: "Munosabat bildirmoq", pron: "/riˈækt/", ex: "Balls react according to physics laws.", lvl: "B2" },
-        { en: "Reduce", uz: "Kamaytirmoq", pron: "/rɪˈdjuːs/", ex: "Reduce the power for a softer shot.", lvl: "B2" },
-        { en: "Reflect", uz: "Aks ettirmoq", pron: "/rɪˈflekt/", ex: "The ball reflects off the rail.", lvl: "B2" },
-        { en: "Regulate", uz: "Tartibga solmoq", pron: "/ˈreɡjuleɪt/", ex: "Rules regulate the game's conduct.", lvl: "B2" },
-        { en: "Reinforce", uz: "Mustahkamlamoq", pron: "/ˌriːɪnˈfɔːs/", ex: "Practice reinforces muscle memory.", lvl: "B2" },
-        { en: "Reluctant", uz: "Ixtiyorsiz, xohlamay", pron: "/rɪˈlʌktənt/", ex: "He was reluctant to take the risky shot.", lvl: "B2" },
-        { en: "Resolve", uz: "Hal qilmoq", pron: "/rɪˈzɒlv/", ex: "Resolve the problem with careful analysis.", lvl: "B2" },
-        { en: "Retain", uz: "Saqlab qolmoq", pron: "/rɪˈteɪn/", ex: "Retain your focus throughout the game.", lvl: "B2" },
-        { en: "Specify", uz: "Aniq ko'rsatmoq", pron: "/ˈspesɪfaɪ/", ex: "The rules specify each shot's conditions.", lvl: "B2" },
-        { en: "Stable", uz: "Barqaror", pron: "/ˈsteɪbl/", ex: "A stable stance improves accuracy.", lvl: "B2" },
-        { en: "Sufficient", uz: "Yetarli", pron: "/səˈfɪʃnt/", ex: "Sufficient practice leads to mastery.", lvl: "B2" },
-
-        // ===== C1 LEVEL (35 words) =====
-        { en: "Meticulous", uz: "Puxta, sinchkov", pron: "/məˈtɪkjələs/", ex: "He is meticulous about his cue maintenance.", lvl: "C1" },
-        { en: "Resilience", uz: "Bardoshlilik, chidamlilik", pron: "/rɪˈzɪliəns/", ex: "The resilience of slate makes it ideal.", lvl: "C1" },
-        { en: "Intricate", uz: "Murakkab, nozik", pron: "/ˈɪntrɪkət/", ex: "The game involves intricate calculations.", lvl: "C1" },
-        { en: "Impede", uz: "To'sqinlik qilmoq", pron: "/ɪmˈpiːd/", ex: "The rough surface impeded the ball's progress.", lvl: "C1" },
-        { en: "Subsequent", uz: "Keyingi, ketma-ket", pron: "/ˈsʌbsɪkwənt/", ex: "Subsequent shots must be planned carefully.", lvl: "C1" },
-        { en: "Inadvertently", uz: "Bilmasdan, tasodifan", pron: "/ˌɪnədˈvɜːtəntli/", ex: "He inadvertently sank the 8-ball.", lvl: "C1" },
-        { en: "Conducive", uz: "Qulay, yordam beruvchi", pron: "/kənˈdjuːsɪv/", ex: "The environment is conducive to learning.", lvl: "C1" },
-        { en: "Discrepancy", uz: "Farq, nomuvofiqlik", pron: "/dɪsˈkrepənsi/", ex: "There was a discrepancy in his calculations.", lvl: "C1" },
-        { en: "Oscillation", uz: "Tebranish, tebranma harakat", pron: "/ˌɒsɪˈleɪʃn/", ex: "The oscillation of the ball was observed.", lvl: "C1" },
-        { en: "Articulate", uz: "Aniq ifoda etmoq", pron: "/ɑːˈtɪkjuleɪt/", ex: "He articulated his strategy clearly.", lvl: "C1" },
-        { en: "Frivolous", uz: "Befoyda, yengil-yelpi", pron: "/ˈfrɪvələs/", ex: "Some people think games are frivolous.", lvl: "C1" },
-        { en: "Withstand", uz: "Bardosh bermoq, chidamoq", pron: "/wɪðˈstænd/", ex: "The table can withstand the impact of heavy balls.", lvl: "C1" },
-        { en: "Inevitably", uz: "Muqarrar ravishda", pron: "/ɪnˈevɪtəbli/", ex: "The balls will inevitably collide with each other.", lvl: "C1" },
-        { en: "Acumen", uz: "Zakovat, o'tkir zehn", pron: "/ˈækjəmən/", ex: "His business acumen helped him win.", lvl: "C1" },
-        { en: "Adhere", uz: "Riyoya qilmoq", pron: "/ədˈhɪər/", ex: "Players must adhere to the rules.", lvl: "C1" },
-        { en: "Alleviate", uz: "Yengillashtirmoq", pron: "/əˈliːvieɪt/", ex: "Good technique alleviates tension.", lvl: "C1" },
-        { en: "Ambiguous", uz: "Noaniq, ikki xil ma'no", pron: "/æmˈbɪɡjuəs/", ex: "The rule was ambiguous and confusing.", lvl: "C1" },
-        { en: "Coherent", uz: "Izchil, mantiqiy", pron: "/kəʊˈhɪərənt/", ex: "He presented a coherent strategy.", lvl: "C1" },
-        { en: "Comprehensive", uz: "Har tomonlama, to'liq", pron: "/ˌkɒmprɪˈhensɪv/", ex: "He has comprehensive knowledge of the game.", lvl: "C1" },
-        { en: "Constitute", uz: "Tashkil etmoq", pron: "/ˈkɒnstɪtjuːt/", ex: "These factors constitute the game's core.", lvl: "C1" },
-        { en: "Cumulative", uz: "Jamlanuvchi, to'planuvchi", pron: "/ˈkjuːmjələtɪv/", ex: "Cumulative practice produces results.", lvl: "C1" },
-        { en: "Deteriorate", uz: "Yomonlashmoq", pron: "/dɪˈtɪəriəreɪt/", ex: "His accuracy deteriorated under pressure.", lvl: "C1" },
-        { en: "Devise", uz: "O'ylab topmoq", pron: "/dɪˈvaɪz/", ex: "He devised a clever strategy.", lvl: "C1" },
-        { en: "Dilemma", uz: "Dilemma, qiyin tanlov", pron: "/dɪˈlemə/", ex: "He faced a dilemma about which ball to target.", lvl: "C1" },
-        { en: "Elaborate", uz: "Batafsil bayon qilmoq", pron: "/ɪˈlæbəreɪt/", ex: "Could you elaborate on that technique?", lvl: "C1" },
-        { en: "Feasible", uz: "Amalga oshirsa bo'ladigan", pron: "/ˈfiːzəbl/", ex: "That shot is not feasible from here.", lvl: "C1" },
-        { en: "Fluctuate", uz: "Tebranmoq, o'zgarib turmoq", pron: "/ˈflʌktʃueɪt/", ex: "His performance fluctuates under stress.", lvl: "C1" },
-        { en: "Hierarchy", uz: "Ierarxiya, pog'onali tartib", pron: "/ˈhaɪərɑːki/", ex: "There is a clear hierarchy in the tournament.", lvl: "C1" },
-        { en: "Hypothesis", uz: "Gipoteza, faraz", pron: "/haɪˈpɒθəsɪs/", ex: "He tested his hypothesis about spin.", lvl: "C1" },
-        { en: "Integral", uz: "Ajralmas, muhim", pron: "/ˈɪntɪɡrəl/", ex: "Geometry is integral to billiards.", lvl: "C1" },
-        { en: "Manipulate", uz: "Boshqarmoq, manipulyatsiya qilmoq", pron: "/məˈnɪpjuleɪt/", ex: "He manipulates the cue with finesse.", lvl: "C1" },
-        { en: "Notion", uz: "Tushuncha, fikr", pron: "/ˈnəʊʃn/", ex: "The notion of luck is overrated in billiards.", lvl: "C1" },
-        { en: "Perceive", uz: "Idrok qilmoq", pron: "/pəˈsiːv/", ex: "Skilled players perceive angles instantly.", lvl: "C1" },
-        { en: "Predominantly", uz: "Asosan, ko'pincha", pron: "/prɪˈdɒmɪnəntli/", ex: "The game is predominantly about physics.", lvl: "C1" },
-        { en: "Proficient", uz: "Mohir, usta", pron: "/prəˈfɪʃnt/", ex: "He is proficient at trick shots.", lvl: "C1" },
-
-        // ===== C2 LEVEL (15 words) =====
-        { en: "Acrimonious", uz: "Achchiq, qattiq (bahs)", pron: "/ˌækrɪˈməʊniəs/", ex: "The debate became acrimonious.", lvl: "C2" },
-        { en: "Anomaly", uz: "Anomaliya, g'ayritabiiylik", pron: "/əˈnɒməli/", ex: "The ball's bounce was an anomaly.", lvl: "C2" },
-        { en: "Conundrum", uz: "Jumboq, qiyin masala", pron: "/kəˈnʌndrəm/", ex: "The shot presented a real conundrum.", lvl: "C2" },
-        { en: "Corroborate", uz: "Tasdiqlamoq", pron: "/kəˈrɒbəreɪt/", ex: "The video corroborated his claim.", lvl: "C2" },
-        { en: "Disparate", uz: "Bir-biridan farqli", pron: "/ˈdɪspərət/", ex: "He combined disparate skills in the game.", lvl: "C2" },
-        { en: "Equivocate", uz: "Ikkilanib gapirmoq", pron: "/ɪˈkwɪvəkeɪt/", ex: "The referee did not equivocate on the call.", lvl: "C2" },
-        { en: "Exemplify", uz: "Namuna bo'lmoq", pron: "/ɪɡˈzemplɪfaɪ/", ex: "His play exemplifies mastery.", lvl: "C2" },
-        { en: "Fastidious", uz: "Juda sinchkov, titiz", pron: "/fæˈstɪdiəs/", ex: "He is fastidious about table maintenance.", lvl: "C2" },
-        { en: "Innocuous", uz: "Zararsiz, beg'ubor", pron: "/ɪˈnɒkjuəs/", ex: "The shot seemed innocuous but was brilliant.", lvl: "C2" },
-        { en: "Juxtapose", uz: "Yonma-yon qo'ymoq", pron: "/ˌdʒʌkstəˈpəʊz/", ex: "The film juxtaposes skill and luck.", lvl: "C2" },
-        { en: "Obfuscate", uz: "Chalkashtirmoq, noaniq qilmoq", pron: "/ˈɒbfʌskeɪt/", ex: "He tried to obfuscate his strategy.", lvl: "C2" },
-        { en: "Paramount", uz: "Eng muhim, asosiy", pron: "/ˈpærəmaʊnt/", ex: "Focus is paramount in billiards.", lvl: "C2" },
-        { en: "Quintessential", uz: "Eng tipik, mukammal namuna", pron: "/ˌkwɪntɪˈsenʃl/", ex: "He is the quintessential billiard player.", lvl: "C2" },
-        { en: "Serendipity", uz: "Tasodifiy omad", pron: "/ˌserənˈdɪpəti/", ex: "Winning by serendipity is rare.", lvl: "C2" },
-        { en: "Ubiquitous", uz: "Hamma joyda uchraydigan", pron: "/juːˈbɪkwɪtəs/", ex: "Billiard tables are ubiquitous in bars.", lvl: "C2" }
+    const readingData = [
+        {
+            title: "The History of Billiards",
+            level: "B1",
+            text: "Billiards is one of the oldest games in the world. It began in Europe in the 14th century. At first, people played it on the ground, not on a table. Later, they moved the game indoors and used wooden tables. The game became very popular in France, England, and other countries. Kings and queens played billiards, and it was a sign of high social status. Over time, the game changed. New rules were added, and different types of billiards appeared. Today, billiards is played all over the world, from small cafes to professional tournaments.",
+            translation: "Bilyard dunyodagi eng qadimiy o'yinlardan biridir. U XIV asrda Yevropada boshlangan. Avvaliga odamlar uni yerda o'ynashgan, stolda emas. Keyinchalik o'yinni bino ichiga ko'chirishgan va yog'och stollardan foydalanishgan. O'yin Fransiya, Angliya va boshqa mamlakatlarda juda mashhur bo'ldi. Qirollar va qirolichalar bilyard o'ynashgan va bu yuqori ijtimoiy mavqe belgisi edi. Vaqt o'tishi bilan o'yin o'zgardi. Yangi qoidalar qo'shildi va turli xil bilyard turlari paydo bo'ldi. Bugungi kunda bilyard butun dunyoda, kichik kafelardan professional turnirlargacha o'ynaladi.",
+            vocab: ["century","popular","status","tournament","professional"],
+            questions: [
+                { q: "Bilyard qachon boshlangan?", options: ["XIV asrda","XIX asrda","XX asrda"], correct: 0 },
+                { q: "Dastlab bilyard qayerda o'ynalgan?", options: ["Stolda","Yerda","Suvda"], correct: 1 },
+                { q: "Bilyard qaysi mamlakatlarda mashhur bo'lgan?", options: ["Faqat Frantsiyada","Fransiya va Angliyada","Faqat Angliyada"], correct: 1 }
+            ]
+        },
+        {
+            title: "The Physics of a Perfect Shot",
+            level: "B2",
+            text: "When you strike a billiard ball, several physical forces come into play. First, the cue transfers energy to the ball. This energy depends on the mass of the cue and the speed at which it moves. Second, friction between the ball and the table slows the ball down. Third, when two balls collide, they exchange momentum according to Newton's laws of motion. The angle of the collision determines the direction each ball will travel. Professional players understand these principles intuitively, but they also study them scientifically. By mastering physics, a player can predict exactly where each ball will go and plan multiple shots ahead.",
+            translation: "Bilyard sharini urganingizda, bir nechta fizik kuchlar ishga tushadi. Birinchidan, kiy sharga energiya uzatadi. Bu energiya kiyning massasiga va uning harakat tezligiga bog'liq. Ikkinchidan, shar va stol o'rtasidagi ishqalanish sharni sekinlashtiradi. Uchinchidan, ikkita shar to'qnashganda, ular Nyutonning harakat qonunlariga muvofiq impuls almashadilar. To'qnashuv burchagi har bir sharning qaysi yo'nalishda harakatlanishini belgilaydi. Professional o'yinchilar bu tamoyillarni intuitiv ravishda tushunadilar, lekin ularni ilmiy jihatdan ham o'rganadilar. Fizikani o'zlashtirish orqali o'yinchi har bir sharning aniq qayerga borishini oldindan aytib, bir nechta zarbalarni oldindan rejalashtirishi mumkin.",
+            vocab: ["force","energy","mass","friction","momentum","collision"],
+            questions: [
+                { q: "Kiy sharga nima uzatadi?", options: ["Ovoz","Energiya","Rang"], correct: 1 },
+                { q: "Sharni nima sekinlashtiradi?", options: ["Ishqalanish","Yorug'lik","Havo"], correct: 0 },
+                { q: "To'qnashuv qaysi qonunlarga bo'ysunadi?", options: ["Einstein qonunlari","Nyuton qonunlari","Galiley qonunlari"], correct: 1 }
+            ]
+        },
+        {
+            title: "The Cue: A Player's Best Friend",
+            level: "B2",
+            text: "The cue is the most important piece of equipment in billiards. It is a long, wooden stick that players use to strike the balls. A good cue is made from high-quality wood, such as maple or ash. It has two main parts: the butt and the shaft. The butt is the thicker end that the player holds. It is often decorated with beautiful designs and may be wrapped in leather for a better grip. The shaft is the thinner end that strikes the ball. At the very tip of the shaft, there is a small piece of leather called the tip. This tip is chalked before each shot to increase friction and prevent slipping. Professional players take great care of their cues, cleaning them regularly and storing them in special cases.",
+            translation: "Kiy bilyarddagi eng muhim jihozdan biridir. Bu o'yinchilar sharlarni urish uchun ishlatadigan uzun yog'och tayoq. Yaxshi kiy yuqori sifatli yog'ochdan, masalan, zarang yoki shumtoldan yasaladi. Uning ikkita asosiy qismi bor: dumba va o'q. Dumba — bu o'yinchi ushlab turadigan qalinroq uchi. U ko'pincha chiroyli naqshlar bilan bezatilgan va yaxshiroq ushlash uchun teri bilan o'ralgan bo'lishi mumkin. O'q — sharga uriladigan ingichka uchi. O'qning eng uchida charm deb ataladigan kichik charm bo'lagi bor. Bu uchi har bir zarbadan oldin ishqalanishni oshirish va sirg'alib ketishning oldini olish uchun bo'rlanadi. Professional o'yinchilar kiyalariga katta e'tibor berishadi, ularni muntazam tozalaydilar va maxsus qutilarda saqlaydilar.",
+            vocab: ["equipment","quality","decorated","friction","regularly"],
+            questions: [
+                { q: "Kiy qanday yog'ochdan yasaladi?", options: ["Faqat qarag'aydan","Zarang yoki shumtoldan","Faqat emandan"], correct: 1 },
+                { q: "Kiyning qaysi qismi sharga uriladi?", options: ["Dumba","O'q","Uchi"], correct: 1 },
+                { q: "Nima uchun uchi bo'rlanadi?", options: ["Chiroyli ko'rinishi uchun","Ishqalanishni oshirish uchun","Hid chiqarishi uchun"], correct: 1 }
+            ]
+        },
+        {
+            title: "Famous Billiard Players",
+            level: "B2",
+            text: "Billiards has produced many legendary players over the years. One of the most famous is Willie Mosconi, an American player who won the World Straight Pool Championship 15 times. Another legend is Efren Reyes from the Philippines, often called 'The Magician' because of his incredible trick shots. In snooker, Ronnie O'Sullivan from England is considered one of the greatest players of all time, known for his fast and brilliant play. These players have dedicated their lives to the game, practicing for hours every day. They have shown that billiards is not just a game of luck but a sport that requires skill, strategy, and years of dedication. Their achievements have inspired millions of people around the world to pick up a cue and try the game themselves.",
+            translation: "Bilyard yillar davomida ko'plab afsonaviy o'yinchilarni yetishtirgan. Eng mashhurlaridan biri Uilli Moskoni, Amerika o'yinchisi, u 15 marta Jahon to'g'ri bilyard chempionatida g'olib chiqqan. Yana bir afsona — Filippindan Efren Reyes, ko'pincha 'Sehrgar' deb ataladi, chunki u ajoyib fokus zarbalarini bajaradi. Snookerda Angliyadan Ronni O'Sallivan barcha davrlarning eng buyuk o'yinchilaridan biri hisoblanadi, tez va yorqin o'yini bilan tanilgan. Bu o'yinchilar o'z hayotlarini o'yinga bag'ishlagan, har kuni soatlab mashq qilishgan. Ular bilyard shunchaki omad o'yini emas, balki mahorat, strategiya va yillar davomida fidoyilikni talab qiladigan sport ekanligini ko'rsatgan. Ularning yutuqlari butun dunyoda millionlab odamlarni kiy olib, o'yinni sinab ko'rishga ilhomlantirgan.",
+            vocab: ["legendary","championship","incredible","dedication","strategy","achievement"],
+            questions: [
+                { q: "Uilli Moskoni nechta chempionatda g'olib chiqqan?", options: ["5 marta","10 marta","15 marta"], correct: 2 },
+                { q: "Efren Reyes qayerdan?", options: ["Amerikadan","Filippindan","Angliyadan"], correct: 1 },
+                { q: "Ronni O'Sallivan qaysi o'yinda mashhur?", options: ["Bilyard","Snooker","Bouling"], correct: 1 }
+            ]
+        },
+        {
+            title: "The Science of Spin",
+            level: "C1",
+            text: "Spin is one of the most fascinating aspects of billiards physics. When a player strikes the cue ball off-center, they impart spin to it. This spin can dramatically alter the ball's behavior after it hits another ball or a cushion. There are several types of spin: topspin, backspin, and sidespin. Topspin causes the ball to roll forward faster after contact, while backspin makes it reverse direction. Sidespin curves the ball's path and affects how it bounces off cushions. Professional players use spin to control the cue ball's position precisely, setting up their next shot. Mastering spin requires a deep understanding of angular momentum and friction. The chalk on the cue tip plays a crucial role by increasing friction between the tip and the ball, allowing the player to impart more spin without slipping.",
+            translation: "Spin bilyard fizikasining eng qiziqarli jihatlaridan biridir. O'yinchi oq sharni markazdan chetga urganida, unga spin beradi. Bu spin boshqa sharga yoki yon tomonga urilgandan keyin sharning xatti-harakatini keskin o'zgartirishi mumkin. Spin bir nechta turlarga bo'linadi: topspin, backspin va sidespin. Topspin sharning aloqadan keyin tezroq oldinga dumalashiga olib keladi, backspin esa uni teskari yo'nalishga aylantiradi. Sidespin sharning yo'lini egri qiladi va uning yon tomonlardan qanday sakrashiga ta'sir qiladi. Professional o'yinchilar oq sharning o'rnini aniq nazorat qilish va keyingi zarbasini tayyorlash uchun spindan foydalanadilar. Spinni o'zlashtirish burchak momentumi va ishqalanishni chuqur tushunishni talab qiladi. Kiy uchidagi bo'r muhim rol o'ynaydi, chunki u uch va shar o'rtasidagi ishqalanishni oshiradi, bu esa o'yinchiga sirg'almasdan ko'proq spin berish imkonini beradi.",
+            vocab: ["fascinating","impart","dramatically","reverse","angular momentum","crucial"],
+            questions: [
+                { q: "Spin qanday paydo bo'ladi?", options: ["Markaziy zarbadan","Markazdan chetga zarbadan","Sekin zarbadan"], correct: 1 },
+                { q: "Qaysi spin sharni teskari aylantiradi?", options: ["Topspin","Backspin","Sidespin"], correct: 1 },
+                { q: "Bo'r nima uchun ishlatiladi?", options: ["Rang berish uchun","Ishqalanishni oshirish uchun","Hid berish uchun"], correct: 1 }
+            ]
+        },
+        {
+            title: "Billiards in Modern Culture",
+            level: "C1",
+            text: "Billiards has a unique place in modern culture. It appears frequently in films, television shows, and literature. Classic movies like 'The Hustler' and 'The Color of Money' portrayed billiards as a game of both skill and deception. In many detective stories, a billiard table in a smoky bar sets the scene for mystery and intrigue. The game is also popular in video games and mobile apps, allowing people to play without leaving their homes. In some countries, billiards halls are social hubs where friends gather to chat, drink, and compete. The game's blend of concentration, strategy, and social interaction makes it appealing to a wide range of people. Whether played in a luxurious club or a humble basement, billiards continues to captivate players and spectators alike.",
+            translation: "Bilyard zamonaviy madaniyatda o'ziga xos o'ringa ega. U filmlar, teleko'rsatuvlar va adabiyotda tez-tez uchraydi. 'The Hustler' va 'The Color of Money' kabi klassik filmlar bilyardni ham mahorat, ham aldash o'yini sifatida tasvirlagan. Ko'plab detektiv hikoyalarda tutunli bardagi bilyard stoli sir va fitna uchun sahna yaratadi. O'yin video o'yinlar va mobil ilovalarda ham mashhur bo'lib, odamlarga uydan chiqmasdan o'ynash imkonini beradi. Ba'zi mamlakatlarda bilyard zallari do'stlar suhbatlashish, ichish va raqobatlashish uchun yig'iladigan ijtimoiy markazlardir. O'yinning diqqat, strategiya va ijtimoiy o'zaro ta'sir uyg'unligi uni keng doiradagi odamlar uchun jozibali qiladi. Hashamatli klubda yoki kamtar podvalda o'ynaladimi, bilyard o'yinchilar va tomoshabinlarni o'ziga jalb qilishda davom etmoqda.",
+            vocab: ["unique","frequently","deception","intrigue","concentration","captivate"],
+            questions: [
+                { q: "Qaysi film bilyard haqida?", options: ["Titanic","The Hustler","Avatar"], correct: 1 },
+                { q: "Bilyard qayerlarda mashhur?", options: ["Faqat filmlarda","Filmlar, teleko'rsatuvlar va o'yinlarda","Faqat kitoblarda"], correct: 1 },
+                { q: "Bilyard nima uchun jozibali?", options: ["Faqat omad tufayli","Diqqat, strategiya va ijtimoiy o'zaro ta'sir tufayli","Faqat pul tufayli"], correct: 1 }
+            ]
+        },
+        {
+            title: "The Psychology of a Champion",
+            level: "B2",
+            text: "What separates a good billiard player from a champion? The answer lies not only in physical skill but also in psychology. Champions possess incredible mental focus. They can block out distractions, ignore crowd noise, and concentrate entirely on the shot in front of them. They also manage their emotions effectively. After a missed shot, they do not dwell on the mistake; instead, they reset their mind and prepare for the next opportunity. Visualization is another powerful tool. Many professional players mentally rehearse each shot before executing it, imagining the ball's path and the perfect contact. This mental practice builds confidence and improves accuracy. Furthermore, champions embrace pressure rather than fear it. They see high-stakes moments as opportunities to shine, not as threats. This mindset, cultivated over years of competition, is what truly sets them apart.",
+            translation: "Yaxshi bilyardchini chempiondan nima ajratib turadi? Javob nafaqat jismoniy mahoratda, balki psixologiyada ham yotadi. Chempionlar aql bovar qilmas ruhiy diqqatga ega. Ular chalg'ituvchi narsalarni chetlab o'tishadi, olomon shovqinini e'tiborsiz qoldirishadi va butunlay oldidagi zarbaga diqqat qilishadi. Ular his-tuyg'ularini ham samarali boshqaradilar. O'tkazib yuborilgan zarbadan keyin ular xatoga berilib qolmaydilar; o'rniga, ongini tiklaydilar va keyingi imkoniyatga tayyorlanadilar. Vizualizatsiya yana bir kuchli vositadir. Ko'plab professional o'yinchilar har bir zarbani bajarishdan oldin uni aqlan mashq qiladilar, sharning yo'lini va mukammal aloqani tasavvur qiladilar. Bu aqliy mashq ishonchni mustahkamlaydi va aniqlikni oshiradi. Bundan tashqari, chempionlar bosimni qo'rqish o'rniga quchoq ochib qabul qiladilar. Ular yuqori stavkali daqiqalarni tahdid sifatida emas, balki porlash imkoniyati sifatida ko'radilar. Yillar davomida raqobat natijasida shakllangan bu fikrlash tarzi ularni haqiqatan ham ajratib turadi.",
+            vocab: ["psychology","distraction","visualization","confidence","pressure","cultivate"],
+            questions: [
+                { q: "Chempionlarni nima ajratib turadi?", options: ["Faqat jismoniy kuch","Psixologiya va aqliy tayyorgarlik","Faqat omad"], correct: 1 },
+                { q: "Vizualizatsiya nima?", options: ["Zarbani aqlan mashq qilish","Ko'z bilan kuzatish","Ovoz chiqarish"], correct: 0 },
+                { q: "Chempionlar bosimni qanday qabul qiladilar?", options: ["Qo'rqishadi","Imkoniyat deb bilishadi","E'tiborsiz qoldirishadi"], correct: 1 }
+            ]
+        },
+        {
+            title: "Billiards Around the World",
+            level: "B2",
+            text: "Billiards is played in many different forms across the globe, and each culture has developed its own unique version of the game. In the United States, pool is the most popular form, especially eight-ball and nine-ball. In the United Kingdom, snooker dominates, with its larger table and smaller pockets making the game more challenging. In France, a traditional game called carom billiards is played on a table without pockets; players must hit the opponent's ball with their own. In the Philippines, rotation games are extremely popular, and the country has produced many world-class players. In Russia, a variant called Russian pyramid uses much larger balls. In China, the game of eight-ball has exploded in popularity in recent years, with millions of new players taking up the sport. Despite these differences, all versions share common elements: precision, strategy, and a deep respect for the game.",
+            translation: "Bilyard dunyo bo'ylab turli shakllarda o'ynaladi va har bir madaniyat o'zining noyob versiyasini ishlab chiqqan. AQShda pool eng mashhur shakl, ayniqsa sakkiz va to'qqiz sharli. Buyuk Britaniyada snooker hukmronlik qiladi, uning kattaroq stoli va kichikroq teshiklari o'yinni qiyinlashtiradi. Frantsiyada karom bilyard deb ataladigan an'anaviy o'yin teshiksiz stolda o'ynaladi; o'yinchilar raqibning sharini o'z sharlari bilan urishlari kerak. Filippinda rotatsiya o'yinlari juda mashhur va mamlakat ko'plab jahon darajasidagi o'yinchilarni yetishtirgan. Rossiyada rus piramidasi deb ataladigan variant kattaroq sharlardan foydalanadi. Xitoyda sakkiz sharli o'yin so'nggi yillarda portlab mashhur bo'ldi, millionlab yangi o'yinchilar bu sportni egalladi. Bu farqlarga qaramay, barcha versiyalar umumiy elementlarni baham ko'radi: aniqlik, strategiya va o'yinga chuqur hurmat.",
+            vocab: ["variant","dominate","challenging","opponent","precision","version"],
+            questions: [
+                { q: "AQShda qaysi bilyard turi mashhur?", options: ["Snooker","Pool","Karom"], correct: 1 },
+                { q: "Snooker qaysi mamlakatda mashhur?", options: ["Frantsiya","Buyuk Britaniya","Xitoy"], correct: 1 },
+                { q: "Karom bilyard qanday xususiyatga ega?", options: ["Teshiksiz stol","Kattaroq sharlar","Kichikroq stol"], correct: 0 }
+            ]
+        },
+        {
+            title: "Trick Shots: Art and Science",
+            level: "C1",
+            text: "Trick shots are the most spectacular aspect of billiards. They combine artistry, physics, and showmanship. A skilled player can make the cue ball jump over another ball, curve around obstacles, or hit multiple balls in a single shot. These feats may seem like magic, but they rely on precise physics. Jump shots require striking the ball at a steep downward angle, causing it to launch into the air. Massé shots involve hitting the ball with extreme spin, making it curve dramatically. Multi-ball trick shots use the principles of momentum transfer and angular collision. Famous trick shot artists like Florian Kohler have turned this skill into a global phenomenon, performing in stadiums and on television. Mastering trick shots takes years of practice and a deep understanding of how physics governs every motion. It is a beautiful blend of science and creativity.",
+            translation: "Fokus zarbalar bilyardning eng ajoyib jihatidir. Ular san'at, fizika va shoumenlikni birlashtiradi. Mohir o'yinchi oq sharni boshqa shar ustidan sakratishi, to'siqlar atrofida egishi yoki bitta zarbada bir nechta sharlarni urishi mumkin. Bu mo''jizalar sehr kabi ko'rinadi, lekin ular aniq fizikaga tayanadi. Sakrash zarbalari sharni keskin pastga burchak ostida urishni talab qiladi, bu uni havoga ko'taradi. Massé zarbalari sharni haddan tashqari spin bilan urishni o'z ichiga oladi, bu uni keskin egadi. Ko'p sharli fokus zarbalari impuls uzatish va burchak to'qnashuvi tamoyillaridan foydalanadi. Florian Kohler kabi mashhur fokus zarba ustalari bu mahoratni global hodisaga aylantirgan, stadionlarda va televideniyeda chiqish qilgan. Fokus zarbalarni o'zlashtirish yillar davomida mashq qilishni va fizika har bir harakatni qanday boshqarishini chuqur tushunishni talab qiladi. Bu ilm-fan va ijodkorlikning go'zal uyg'unligi.",
+            vocab: ["spectacular","artistry","showmanship","obstacle","phenomenon","creativity"],
+            questions: [
+                { q: "Fokus zarbalar nimaga asoslanadi?", options: ["Sehrga","Aniq fizikaga","Omadga"], correct: 1 },
+                { q: "Massé zarbasi nima qiladi?", options: ["Sharni sakratadi","Sharni egadi","Sharni to'xtatadi"], correct: 1 },
+                { q: "Florian Kohler kim?", options: ["Fizik olim","Mashhur fokus zarba ustasi","Kitob muallifi"], correct: 1 }
+            ]
+        },
+        {
+            title: "The Mathematics of Angles",
+            level: "C1",
+            text: "Billiards is often called 'geometry in motion' because every shot involves precise mathematical calculations. When a ball hits a cushion, the angle of incidence equals the angle of reflection—a fundamental principle of physics. Players must calculate these angles to plan bank shots. In more complex situations, they use the 'diamond system', a mathematical method that divides the table into equal segments to predict where the ball will travel after bouncing off multiple cushions. The position of the cue ball, the target ball, and the pocket all form a geometric shape that the player must analyze. Professionals often see the table as a grid of imaginary lines and angles rather than just a flat surface. This mathematical approach allows them to make seemingly impossible shots with remarkable accuracy. It proves that billiards is not just a physical game but a mental one as well.",
+            translation: "Bilyard ko'pincha 'harakatdagi geometriya' deb ataladi, chunki har bir zarba aniq matematik hisob-kitoblarni o'z ichiga oladi. Shar yon tomonga urilganda, tushish burchagi aks etish burchagiga teng bo'ladi — bu fizikaning asosiy tamoyili. O'yinchilar bank zarbalarini rejalashtirish uchun bu burchaklarni hisoblashlari kerak. Murakkabroq vaziyatlarda ular 'olmos tizimi' deb ataladigan matematik usuldan foydalanadilar, bu stolni teng segmentlarga bo'lib, shar bir nechta yon tomonlardan sakrab qayerga borishini oldindan aytadi. Oq sharning, nishon sharning va teshikning holati o'yinchi tahlil qilishi kerak bo'lgan geometrik shaklni tashkil qiladi. Professionallar ko'pincha stolni oddiy tekis yuza emas, balki xayoliy chiziqlar va burchaklar panjarasi sifatida ko'radilar. Bu matematik yondashuv ularga ko'rinmaydigan zarbalarni ajoyib aniqlik bilan bajarish imkonini beradi. Bu bilyard nafaqat jismoniy, balki aqliy o'yin ekanligini isbotlaydi.",
+            vocab: ["geometry","incidence","reflection","segment","analyze","accuracy"],
+            questions: [
+                { q: "Bilyard nima deb ataladi?", options: ["Harakatdagi geometriya","Sokin o'yin","Omad o'yini"], correct: 0 },
+                { q: "Tushish burchagi nimaga teng?", options: ["Aks etish burchagiga","90 darajaga","45 darajaga"], correct: 0 },
+                { q: "Olmos tizimi nima?", options: ["Qimmatbaho tosh","Matematik usul","O'yin turi"], correct: 1 }
+            ]
+        },
+        {
+            title: "Famous Billiard Halls of the World",
+            level: "B2",
+            text: "Some billiard halls are legendary in their own right. In New York City, 'Amsterdam Billiard Club' has been a gathering place for pool enthusiasts since 1990. In London, 'Rileys' sports bars offer snooker and pool tables in a lively atmosphere. In Tokyo, 'Pool Chiba' is famous for its incredibly precise tables and quiet, focused environment. In Moscow, 'Billiard Hall 12' features antique tables and a classic atmosphere that transports visitors back in time. Perhaps the most famous is 'The Billiard Room' in the Palace of Versailles, where French kings once played. These halls are not just places to play; they are cultural landmarks that preserve the history and tradition of the game. Many of them feature vintage cues, historical photographs, and memorabilia from famous tournaments. Visiting these halls is like stepping into the rich history of billiards itself.",
+            translation: "Ba'zi bilyard zallari o'zlaricha afsonaviy. Nyu-York shahrida 'Amsterdam Billiard Club' 1990 yildan beri pool ishqibozlari uchun yig'ilish joyi bo'lib kelgan. Londonda 'Rileys' sport barlari jonli muhitda snooker va pool stollarini taklif qiladi. Tokioda 'Pool Chiba' aql bovar qilmas darajada aniq stollari va sokin, diqqatli muhiti bilan mashhur. Moskvada 'Billiard Hall 12' antiqa stollar va tashrif buyuruvchilarni vaqtga qaytaradigan klassik muhitga ega. Ehtimol eng mashhuri — Versal saroyidagi 'The Billiard Room', u yerda frantsuz qirollari o'ynashgan. Bu zallar shunchaki o'ynash joylari emas; ular o'yin tarixi va an'analarini saqlaydigan madaniy yodgorliklardir. Ularning ko'pchiligida vintage kiyalar, tarixiy fotosuratlar va mashhur turnirlardan esdalik buyumlari mavjud. Bu zallarga tashrif buyurish bilyardning boy tarixiga qadam qo'yish kabidir.",
+            vocab: ["legendary","enthusiast","atmosphere","antique","memorabilia","preserve"],
+            questions: [
+                { q: "Amsterdam Billiard Club qayerda?", options: ["London","Nyu-York","Tokio"], correct: 1 },
+                { q: "Versal saroyida nima bor?", options: ["Mashhur bilyard xonasi","Snooker turniri","Yangi klub"], correct: 0 },
+                { q: "Bu zallarda nima saqlanadi?", options: ["Faqat stollar","Tarix va an'analar","Faqat kiyalar"], correct: 1 }
+            ]
+        },
+        {
+            title: "Billiards and the Brain",
+            level: "C1",
+            text: "Playing billiards is not only fun—it is also good for your brain. Scientific studies have shown that the game improves cognitive functions such as concentration, spatial reasoning, and strategic thinking. When you aim at a ball, your brain rapidly calculates angles, distances, and trajectories. This mental workout strengthens neural connections and can even help prevent cognitive decline in older adults. Billiards also improves hand-eye coordination, which is essential for many daily activities. Additionally, the social aspect of playing billiards—whether in a competitive tournament or a casual game with friends—contributes to mental well-being by reducing stress and boosting mood. Many psychologists recommend billiards as a therapeutic activity for people recovering from strokes or dealing with anxiety. It is a rare activity that combines physical movement, mental challenge, and social interaction in one package, making it an excellent choice for anyone looking to keep their brain sharp.",
+            translation: "Bilyard o'ynash nafaqat qiziqarli — bu miya uchun ham foydali. Ilmiy tadqiqotlar shuni ko'rsatdiki, o'yin diqqat, fazoviy fikrlash va strategik fikrlash kabi kognitiv funktsiyalarni yaxshilaydi. Sharga mo'ljallaganingizda, miyangiz burchaklar, masofalar va traektoriyalarni tez hisoblaydi. Bu aqliy mashq neyron aloqalarni mustahkamlaydi va hatto keksa odamlarda kognitiv pasayishning oldini olishga yordam beradi. Bilyard qo'l-ko'z koordinatsiyasini ham yaxshilaydi, bu ko'plab kundalik faoliyatlar uchun muhimdir. Bundan tashqari, bilyard o'ynashning ijtimoiy jihati — raqobat turnirida yoki do'stlar bilan tasodifiy o'yinda — stressni kamaytirish va kayfiyatni ko'tarish orqali ruhiy farovonlikka hissa qo'shadi. Ko'plab psixologlar bilyardni insultdan tuzalayotgan yoki tashvish bilan kurashayotgan odamlar uchun terapevtik faoliyat sifatida tavsiya qiladilar. Bu jismoniy harakat, aqliy qiyinchilik va ijtimoiy o'zaro ta'sirni bir paketda birlashtirgan noyob faoliyat bo'lib, miyasini o'tkir tutishni istagan har bir kishi uchun ajoyib tanlovdir.",
+            vocab: ["cognitive","spatial","neural","coordination","therapeutic","well-being"],
+            questions: [
+                { q: "Bilyard miyaga qanday ta'sir qiladi?", options: ["Yaxshilaydi","Yomonlashtiradi","Ta'sir qilmaydi"], correct: 0 },
+                { q: "Bilyard qanday koordinatsiyani yaxshilaydi?", options: ["Quloq-ovoz","Qo'l-ko'z","Oyoq-qo'l"], correct: 1 },
+                { q: "Psixologlar bilyardni nima deb tavsiya qiladilar?", options: ["Terapevtik faoliyat","Majburiy mashq","Zararli odat"], correct: 0 }
+            ]
+        }
     ];
 
-    const vocabContainer = document.getElementById('vocab-list');
+    const readingContainer = document.getElementById('reading-container');
+    readingData.forEach((r, idx) => {
+        const section = document.createElement('div');
+        section.className = 'reading-section reveal';
+        section.innerHTML = `
+            <div class="reading-header">
+                <div class="reading-title">📖 ${idx + 1}. ${r.title}</div>
+                <div class="reading-level">${r.level} Level</div>
+            </div>
+            <div class="reading-text">${r.text}</div>
+            <button class="reading-toggle" onclick="toggleTranslation(${idx})">🇺🇿 Tarjimani ko'rish</button>
+            <div class="reading-translation" id="translation-${idx}">${r.translation}</div>
+            <div class="reading-vocab">${r.vocab.map(v => `<span class="reading-vocab-item">${v}</span>`).join('')}</div>
+            <div class="reading-questions">
+                <h5 style="color:var(--gold); font-size:1.1rem; margin-bottom:15px;">🎯 Savollar:</h5>
+                ${r.questions.map((q, qi) => `
+                    <div class="reading-q">
+                        <h5>${qi + 1}. ${q.q}</h5>
+                        <div class="reading-q-options" id="rq-${idx}-${qi}">
+                            ${q.options.map((opt, oi) => `<div class="reading-q-opt" onclick="checkReadingAnswer(${idx},${qi},${oi},${q.correct})">${opt}</div>`).join('')}
+                        </div>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+        readingContainer.appendChild(section);
+    });
 
-    function renderVocab(filter = 'all') {
-        vocabContainer.innerHTML = '';
+    function toggleTranslation(idx) {
+        document.getElementById('translation-' + idx).classList.toggle('show');
+    }
+    function checkReadingAnswer(rIdx, qIdx, selected, correct) {
+        const container = document.getElementById('rq-' + rIdx + '-' + qIdx);
+        if (container.classList.contains('answered')) return;
+        container.classList.add('answered');
+        const opts = container.querySelectorAll('.reading-q-opt');
+        opts[selected].classList.add(selected === correct ? 'correct' : 'wrong');
+        if (selected !== correct) opts[correct].classList.add('correct');
+    }
+
+    // ==========================================
+    // 5. VOCABULARY DATA — 180+ SO'Z
+    // ==========================================
+    const vocabData = [
+        // B2 (80)
+        { en:"Trajectory", uz:"Traektoriya", pron:"/trəˈdʒektəri/", ex:"The trajectory of the ball was perfect.", lvl:"B2" },
+        { en:"Friction", uz:"Ishqalanish", pron:"/ˈfrɪkʃn/", ex:"Friction helps the ball stop eventually.", lvl:"B2" },
+        { en:"Impact", uz:"Zarba, ta'sir", pron:"/ˈɪmpækt/", ex:"The impact of the cue sends the ball flying.", lvl:"B2" },
+        { en:"Precision", uz:"Aniqlik", pron:"/prɪˈsɪʒn/", ex:"He plays with great precision.", lvl:"B2" },
+        { en:"Resilient", uz:"Chidamli", pron:"/rɪˈzɪliənt/", ex:"The billiard table must be resilient.", lvl:"B2" },
+        { en:"Anticipate", uz:"Oldindan sezmoq", pron:"/ænˈtɪsɪpeɪt/", ex:"You must anticipate the ball's movement.", lvl:"B2" },
+        { en:"Momentum", uz:"Impuls", pron:"/məˈmentəm/", ex:"The forward momentum caused a bounce back.", lvl:"B2" },
+        { en:"Deflection", uz:"Og'ish", pron:"/dɪˈflekʃn/", ex:"The spin caused a deflection in its path.", lvl:"B2" },
+        { en:"Equilibrium", uz:"Muvozanat", pron:"/ˌiːkwɪˈlɪbriəm/", ex:"The ball came to equilibrium after rolling.", lvl:"B2" },
+        { en:"Strategic", uz:"Strategik", pron:"/strəˈtiːdʒɪk/", ex:"Playing pool requires strategic thinking.", lvl:"B2" },
+        { en:"Complex", uz:"Murakkab", pron:"/kəmˈpleks/", ex:"The game is far more complex than it seems.", lvl:"B2" },
+        { en:"Spin", uz:"Aylanish", pron:"/spɪn/", ex:"Adding spin to the ball changes its direction.", lvl:"B2" },
+        { en:"Obstacle", uz:"To'siq", pron:"/ˈɒbstəkl/", ex:"The ball jumped over the obstacle.", lvl:"B2" },
+        { en:"Material", uz:"Material", pron:"/məˈtɪəriəl/", ex:"Italian slate is the best material for tables.", lvl:"B2" },
+        { en:"Equipment", uz:"Jihoz", pron:"/ɪˈkwɪpmənt/", ex:"What equipment do professional players use?", lvl:"B2" },
+        { en:"Accurate", uz:"Aniq", pron:"/ˈækjərət/", ex:"Accurate shots require a steady hand.", lvl:"B2" },
+        { en:"Adjust", uz:"Moslashtirmoq", pron:"/əˈdʒʌst/", ex:"Adjust your aim based on the angle.", lvl:"B2" },
+        { en:"Calculate", uz:"Hisoblamoq", pron:"/ˈkælkjuleɪt/", ex:"You must calculate the angle carefully.", lvl:"B2" },
+        { en:"Collision", uz:"To'qnashuv", pron:"/kəˈlɪʒn/", ex:"The collision transferred energy between balls.", lvl:"B2" },
+        { en:"Component", uz:"Qism", pron:"/kəmˈpəʊnənt/", ex:"The cue has several key components.", lvl:"B2" },
+        { en:"Consecutive", uz:"Ketma-ket", pron:"/kənˈsekjətɪv/", ex:"He scored three consecutive points.", lvl:"B2" },
+        { en:"Consistent", uz:"Barqaror", pron:"/kənˈsɪstənt/", ex:"Consistent practice improves your game.", lvl:"B2" },
+        { en:"Demonstrate", uz:"Ko'rsatmoq", pron:"/ˈdemənstreɪt/", ex:"The player demonstrated perfect technique.", lvl:"B2" },
+        { en:"Determine", uz:"Aniqlamoq", pron:"/dɪˈtɜːmɪn/", ex:"The angle determines the ball's path.", lvl:"B2" },
+        { en:"Dimension", uz:"O'lcham", pron:"/daɪˈmenʃn/", ex:"The table dimensions are strictly regulated.", lvl:"B2" },
+        { en:"Distribute", uz:"Taqsimlamoq", pron:"/dɪˈstrɪbjuːt/", ex:"Energy is distributed during collision.", lvl:"B2" },
+        { en:"Effective", uz:"Samarali", pron:"/ɪˈfektɪv/", ex:"This technique is very effective.", lvl:"B2" },
+        { en:"Eliminate", uz:"Yo'q qilmoq", pron:"/ɪˈlɪmɪneɪt/", ex:"He eliminated all his opponent's balls.", lvl:"B2" },
+        { en:"Emphasize", uz:"Ta'kidlamoq", pron:"/ˈemfəsaɪz/", ex:"The coach emphasized the importance of practice.", lvl:"B2" },
+        { en:"Estimate", uz:"Taxmin qilmoq", pron:"/ˈestɪmeɪt/", ex:"Estimate the distance before shooting.", lvl:"B2" },
+        { en:"Exceed", uz:"Oshib ketmoq", pron:"/ɪkˈsiːd/", ex:"Do not exceed the maximum power.", lvl:"B2" },
+        { en:"Fundamental", uz:"Asosiy", pron:"/ˌfʌndəˈmentl/", ex:"Physics is fundamental to billiards.", lvl:"B2" },
+        { en:"Generate", uz:"Hosil qilmoq", pron:"/ˈdʒenəreɪt/", ex:"The cue generates forward momentum.", lvl:"B2" },
+        { en:"Horizontal", uz:"Gorizontal", pron:"/ˌhɒrɪˈzɒntl/", ex:"Keep the cue horizontal for a straight shot.", lvl:"B2" },
+        { en:"Illustrate", uz:"Tasvirlamoq", pron:"/ˈɪləstreɪt/", ex:"The diagram illustrates the ball's path.", lvl:"B2" },
+        { en:"Implement", uz:"Amalga oshirmoq", pron:"/ˈɪmplɪment/", ex:"Implement this strategy in your game.", lvl:"B2" },
+        { en:"Initiate", uz:"Boshlab bermoq", pron:"/ɪˈnɪʃieɪt/", ex:"The player initiates the shot with care.", lvl:"B2" },
+        { en:"Maintain", uz:"Saqlab qolmoq", pron:"/meɪnˈteɪn/", ex:"Maintain a steady hand while aiming.", lvl:"B2" },
+        { en:"Modify", uz:"O'zgartirmoq", pron:"/ˈmɒdɪfaɪ/", ex:"Modify your angle to avoid obstacles.", lvl:"B2" },
+        { en:"Objective", uz:"Maqsad", pron:"/əbˈdʒektɪv/", ex:"The objective is to pocket all your balls.", lvl:"B2" },
+        { en:"Obtain", uz:"Olmoq", pron:"/əbˈteɪn/", ex:"Obtain a better position for the next shot.", lvl:"B2" },
+        { en:"Occur", uz:"Sodir bo'lmoq", pron:"/əˈkɜːr/", ex:"Collisions occur when balls meet.", lvl:"B2" },
+        { en:"Perceive", uz:"Idrok qilmoq", pron:"/pəˈsiːv/", ex:"Players perceive angles intuitively.", lvl:"B2" },
+        { en:"Potential", uz:"Salohiyat", pron:"/pəˈtenʃl/", ex:"There is great potential for improvement.", lvl:"B2" },
+        { en:"Precise", uz:"Aniq", pron:"/prɪˈsaɪs/", ex:"You need to learn how to make precise shots.", lvl:"B2" },
+        { en:"Predict", uz:"Oldindan aytmoq", pron:"/prɪˈdɪkt/", ex:"Predict the ball's final position.", lvl:"B2" },
+        { en:"Proportion", uz:"Nisbat", pron:"/prəˈpɔːʃn/", ex:"The proportion of power affects speed.", lvl:"B2" },
+        { en:"React", uz:"Munosabat bildirmoq", pron:"/riˈækt/", ex:"Balls react according to physics laws.", lvl:"B2" },
+        { en:"Reduce", uz:"Kamaytirmoq", pron:"/rɪˈdjuːs/", ex:"Reduce the power for a softer shot.", lvl:"B2" },
+        { en:"Reflect", uz:"Aks ettirmoq", pron:"/rɪˈflekt/", ex:"The ball reflects off the rail.", lvl:"B2" },
+        { en:"Regulate", uz:"Tartibga solmoq", pron:"/ˈreɡjuleɪt/", ex:"Rules regulate the game's conduct.", lvl:"B2" },
+        { en:"Reinforce", uz:"Mustahkamlamoq", pron:"/ˌriːɪnˈfɔːs/", ex:"Practice reinforces muscle memory.", lvl:"B2" },
+        { en:"Reluctant", uz:"Ixtiyorsiz", pron:"/rɪˈlʌktənt/", ex:"He was reluctant to take the risky shot.", lvl:"B2" },
+        { en:"Resolve", uz:"Hal qilmoq", pron:"/rɪˈzɒlv/", ex:"Resolve the problem with careful analysis.", lvl:"B2" },
+        { en:"Retain", uz:"Saqlab qolmoq", pron:"/rɪˈteɪn/", ex:"Retain your focus throughout the game.", lvl:"B2" },
+        { en:"Specify", uz:"Aniq ko'rsatmoq", pron:"/ˈspesɪfaɪ/", ex:"The rules specify each shot's conditions.", lvl:"B2" },
+        { en:"Stable", uz:"Barqaror", pron:"/ˈsteɪbl/", ex:"A stable stance improves accuracy.", lvl:"B2" },
+        { en:"Sufficient", uz:"Yetarli", pron:"/səˈfɪʃnt/", ex:"Sufficient practice leads to mastery.", lvl:"B2" },
+        { en:"Analyze", uz:"Tahlil qilmoq", pron:"/ˈænəlaɪz/", ex:"Analyze the table before your shot.", lvl:"B2" },
+        { en:"Approach", uz:"Yondashuv", pron:"/əˈprəʊtʃ/", ex:"A scientific approach improves results.", lvl:"B2" },
+        { en:"Assess", uz:"Baholamoq", pron:"/əˈses/", ex:"Assess the risk before shooting.", lvl:"B2" },
+        { en:"Assume", uz:"Farz qilmoq", pron:"/əˈsjuːm/", ex:"Don't assume the shot will be easy.", lvl:"B2" },
+        { en:"Available", uz:"Mavjud", pron:"/əˈveɪləbl/", ex:"Different techniques are available.", lvl:"B2" },
+        { en:"Benefit", uz:"Foyda", pron:"/ˈbenɪfɪt/", ex:"You benefit from regular practice.", lvl:"B2" },
+        { en:"Capacity", uz:"Qobiliyat", pron:"/kəˈpæsəti/", ex:"The table has a large capacity for balls.", lvl:"B2" },
+        { en:"Challenge", uz:"Qiyinchilik", pron:"/ˈtʃælɪndʒ/", ex:"Trick shots are a real challenge.", lvl:"B2" },
+        { en:"Circumstance", uz:"Vaziyat", pron:"/ˈsɜːkəmstəns/", ex:"Under these circumstances, play safe.", lvl:"B2" },
+        { en:"Consequence", uz:"Natija", pron:"/ˈkɒnsɪkwəns/", ex:"Every shot has a consequence.", lvl:"B2" },
+        { en:"Consider", uz:"Ko'rib chiqmoq", pron:"/kənˈsɪdər/", ex:"Consider all options before shooting.", lvl:"B2" },
+        { en:"Constant", uz:"Doimiy", pron:"/ˈkɒnstənt/", ex:"Constant practice is key to success.", lvl:"B2" },
+        { en:"Contribute", uz:"Hissa qo'shmoq", pron:"/kənˈtrɪbjuːt/", ex:"Focus contributes to better accuracy.", lvl:"B2" },
+        { en:"Create", uz:"Yaratmoq", pron:"/kriˈeɪt/", ex:"Create an angle for the next shot.", lvl:"B2" },
+        { en:"Define", uz:"Aniqlamoq", pron:"/dɪˈfaɪn/", ex:"Define your strategy clearly.", lvl:"B2" },
+        { en:"Design", uz:"Loyihalamoq", pron:"/dɪˈzaɪn/", ex:"Design your shot before striking.", lvl:"B2" },
+        { en:"Develop", uz:"Rivojlantirmoq", pron:"/dɪˈveləp/", ex:"Develop a steady hand over time.", lvl:"B2" },
+        { en:"Establish", uz:"O'rnatmoq", pron:"/ɪˈstæblɪʃ/", ex:"Establish a consistent routine.", lvl:"B2" },
+        { en:"Feature", uz:"Xususiyat", pron:"/ˈfiːtʃər/", ex:"The table features Italian slate.", lvl:"B2" },
+        { en:"Focus", uz:"Diqqat", pron:"/ˈfəʊkəs/", ex:"Focus on the target before shooting.", lvl:"B2" },
+        { en:"Function", uz:"Funksiya", pron:"/ˈfʌŋkʃn/", ex:"The cue's function is to strike the ball.", lvl:"B2" },
+        { en:"Identify", uz:"Aniqlamoq", pron:"/aɪˈdentɪfaɪ/", ex:"Identify the best angle for the shot.", lvl:"B2" },
+        { en:"Improve", uz:"Yaxshilamoq", pron:"/ɪmˈpruːv/", ex:"Practice improves your game.", lvl:"B2" },
+        { en:"Include", uz:"O'z ichiga olmoq", pron:"/ɪnˈkluːd/", ex:"The equipment includes a cue and chalk.", lvl:"B2" },
+        // C1 (60)
+        { en:"Meticulous", uz:"Puxta", pron:"/məˈtɪkjələs/", ex:"He is meticulous about his cue maintenance.", lvl:"C1" },
+        { en:"Resilience", uz:"Bardoshlilik", pron:"/rɪˈzɪliəns/", ex:"The resilience of slate makes it ideal.", lvl:"C1" },
+        { en:"Intricate", uz:"Murakkab", pron:"/ˈɪntrɪkət/", ex:"The game involves intricate calculations.", lvl:"C1" },
+        { en:"Impede", uz:"To'sqinlik qilmoq", pron:"/ɪmˈpiːd/", ex:"The rough surface impeded the ball's progress.", lvl:"C1" },
+        { en:"Subsequent", uz:"Keyingi", pron:"/ˈsʌbsɪkwənt/", ex:"Subsequent shots must be planned carefully.", lvl:"C1" },
+        { en:"Inadvertently", uz:"Bilmasdan", pron:"/ˌɪnədˈvɜːtəntli/", ex:"He inadvertently sank the 8-ball.", lvl:"C1" },
+        { en:"Conducive", uz:"Qulay", pron:"/kənˈdjuːsɪv/", ex:"The environment is conducive to learning.", lvl:"C1" },
+        { en:"Discrepancy", uz:"Farq", pron:"/dɪsˈkrepənsi/", ex:"There was a discrepancy in his calculations.", lvl:"C1" },
+        { en:"Oscillation", uz:"Tebranish", pron:"/ˌɒsɪˈleɪʃn/", ex:"The oscillation of the ball was observed.", lvl:"C1" },
+        { en:"Articulate", uz:"Aniq ifoda etmoq", pron:"/ɑːˈtɪkjuleɪt/", ex:"He articulated his strategy clearly.", lvl:"C1" },
+        { en:"Frivolous", uz:"Befoyda", pron:"/ˈfrɪvələs/", ex:"Some people think games are frivolous.", lvl:"C1" },
+        { en:"Withstand", uz:"Bardosh bermoq", pron:"/wɪðˈstænd/", ex:"The table can withstand the impact of heavy balls.", lvl:"C1" },
+        { en:"Inevitably", uz:"Muqarrar ravishda", pron:"/ɪnˈevɪtəbli/", ex:"The balls will inevitably collide with each other.", lvl:"C1" },
+        { en:"Acumen", uz:"Zakovat", pron:"/ˈækjəmən/", ex:"His business acumen helped him win.", lvl:"C1" },
+        { en:"Adhere", uz:"Riyoya qilmoq", pron:"/ədˈhɪər/", ex:"Players must adhere to the rules.", lvl:"C1" },
+        { en:"Alleviate", uz:"Yengillashtirmoq", pron:"/əˈliːvieɪt/", ex:"Good technique alleviates tension.", lvl:"C1" },
+        { en:"Ambiguous", uz:"Noaniq", pron:"/æmˈbɪɡjuəs/", ex:"The rule was ambiguous and confusing.", lvl:"C1" },
+        { en:"Coherent", uz:"Izchil", pron:"/kəʊˈhɪərənt/", ex:"He presented a coherent strategy.", lvl:"C1" },
+        { en:"Comprehensive", uz:"Har tomonlama", pron:"/ˌkɒmprɪˈhensɪv/", ex:"He has comprehensive knowledge of the game.", lvl:"C1" },
+        { en:"Constitute", uz:"Tashkil etmoq", pron:"/ˈkɒnstɪtjuːt/", ex:"These factors constitute the game's core.", lvl:"C1" },
+        { en:"Cumulative", uz:"Jamlanuvchi", pron:"/ˈkjuːmjələtɪv/", ex:"Cumulative practice produces results.", lvl:"C1" },
+        { en:"Deteriorate", uz:"Yomonlashmoq", pron:"/dɪˈtɪəriəreɪt/", ex:"His accuracy deteriorated under pressure.", lvl:"C1" },
+        { en:"Devise", uz:"O'ylab topmoq", pron:"/dɪˈvaɪz/", ex:"He devised a clever strategy.", lvl:"C1" },
+        { en:"Dilemma", uz:"Dilemma", pron:"/dɪˈlemə/", ex:"He faced a dilemma about which ball to target.", lvl:"C1" },
+        { en:"Elaborate", uz:"Batafsil bayon qilmoq", pron:"/ɪˈlæbəreɪt/", ex:"Could you elaborate on that technique?", lvl:"C1" },
+        { en:"Feasible", uz:"Amalga oshirsa bo'ladigan", pron:"/ˈfiːzəbl/", ex:"That shot is not feasible from here.", lvl:"C1" },
+        { en:"Fluctuate", uz:"Tebranmoq", pron:"/ˈflʌktʃueɪt/", ex:"His performance fluctuates under stress.", lvl:"C1" },
+        { en:"Hierarchy", uz:"Ierarxiya", pron:"/ˈhaɪərɑːki/", ex:"There is a clear hierarchy in the tournament.", lvl:"C1" },
+        { en:"Hypothesis", uz:"Gipoteza", pron:"/haɪˈpɒθəsɪs/", ex:"He tested his hypothesis about spin.", lvl:"C1" },
+        { en:"Integral", uz:"Ajralmas", pron:"/ˈɪntɪɡrəl/", ex:"Geometry is integral to billiards.", lvl:"C1" },
+        { en:"Manipulate", uz:"Boshqarmoq", pron:"/məˈnɪpjuleɪt/", ex:"He manipulates the cue with finesse.", lvl:"C1" },
+        { en:"Notion", uz:"Tushuncha", pron:"/ˈnəʊʃn/", ex:"The notion of luck is overrated in billiards.", lvl:"C1" },
+        { en:"Predominantly", uz:"Asosan", pron:"/prɪˈdɒmɪnəntli/", ex:"The game is predominantly about physics.", lvl:"C1" },
+        { en:"Proficient", uz:"Mohir", pron:"/prəˈfɪʃnt/", ex:"He is proficient at trick shots.", lvl:"C1" },
+        { en:"Accentuate", uz:"Ta'kidlamoq", pron:"/əkˈsentʃueɪt/", ex:"The lighting accentuates the table's green felt.", lvl:"C1" },
+        { en:"Acknowledge", uz:"Tan olmoq", pron:"/əkˈnɒlɪdʒ/", ex:"He acknowledged his mistake after the miss.", lvl:"C1" },
+        { en:"Adapt", uz:"Moslashmoq", pron:"/əˈdæpt/", ex:"Good players adapt to any table.", lvl:"C1" },
+        { en:"Advocate", uz:"Targ'ib qilmoq", pron:"/ˈædvəkeɪt/", ex:"Many coaches advocate for daily practice.", lvl:"C1" },
+        { en:"Allocate", uz:"Ajratmoq", pron:"/ˈæləkeɪt/", ex:"Allocate enough time for each shot.", lvl:"C1" },
+        { en:"Apparent", uz:"Ravshan", pron:"/əˈpærənt/", ex:"It became apparent that he was nervous.", lvl:"C1" },
+        { en:"Arbitrary", uz:"O'zboshimcha", pron:"/ˈɑːbɪtrəri/", ex:"The decision seemed arbitrary and unfair.", lvl:"C1" },
+        { en:"Assemble", uz:"Yig'moq", pron:"/əˈsembl/", ex:"Assemble the cue before playing.", lvl:"C1" },
+        { en:"Attribute", uz:"Bog'lamoq", pron:"/əˈtrɪbjuːt/", ex:"He attributes his success to practice.", lvl:"C1" },
+        { en:"Cease", uz:"To'xtamoq", pron:"/siːs/", ex:"The ball ceased moving after a few seconds.", lvl:"C1" },
+        { en:"Coincide", uz:"Mos kelmoq", pron:"/ˌkəʊɪnˈsaɪd/", ex:"His victory coincided with his birthday.", lvl:"C1" },
+        { en:"Compensate", uz:"Qoplamoq", pron:"/ˈkɒmpenseɪt/", ex:"He compensated for his lack of power with precision.", lvl:"C1" },
+        { en:"Compile", uz:"To'plamoq", pron:"/kəmˈpaɪl/", ex:"She compiled a list of billiard techniques.", lvl:"C1" },
+        { en:"Comply", uz:"Bo'ysunmoq", pron:"/kəmˈplaɪ/", ex:"Players must comply with the rules.", lvl:"C1" },
+        { en:"Conceive", uz:"O'ylab topmoq", pron:"/kənˈsiːv/", ex:"He conceived a brilliant strategy.", lvl:"C1" },
+        { en:"Condense", uz:"Qisqartirmoq", pron:"/kənˈdens/", ex:"The article condenses complex physics into simple terms.", lvl:"C1" },
+        { en:"Conform", uz:"Mos kelmoq", pron:"/kənˈfɔːm/", ex:"The table must conform to official standards.", lvl:"C1" },
+        { en:"Consolidate", uz:"Mustahkamlamoq", pron:"/kənˈsɒlɪdeɪt/", ex:"Practice consolidates your skills.", lvl:"C1" },
+        { en:"Contradict", uz:"Qarshi chiqmoq", pron:"/ˌkɒntrəˈdɪkt/", ex:"The results contradict his theory.", lvl:"C1" },
+        { en:"Controversy", uz:"Bahs-munozara", pron:"/ˈkɒntrəvɜːsi/", ex:"The rule change caused controversy.", lvl:"C1" },
+        { en:"Convey", uz:"Yetkazmoq", pron:"/kənˈveɪ/", ex:"The article conveys the beauty of physics.", lvl:"C1" },
+        { en:"Cooperate", uz:"Hamkorlik qilmoq", pron:"/kəʊˈɒpəreɪt/", ex:"Players must cooperate with the referee.", lvl:"C1" },
+        { en:"Correlate", uz:"O'zaro bog'liq bo'lmoq", pron:"/ˈkɒrəleɪt/", ex:"Practice correlates with performance.", lvl:"C1" },
+        { en:"Crucial", uz:"Hal qiluvchi", pron:"/ˈkruːʃl/", ex:"Chalk plays a crucial role in spin.", lvl:"C1" },
+        { en:"Cultivate", uz:"Rivojlantirmoq", pron:"/ˈkʌltɪveɪt/", ex:"Cultivate a habit of daily practice.", lvl:"C1" },
+        { en:"Deduce", uz:"Xulosa chiqarmoq", pron:"/dɪˈdjuːs/", ex:"You can deduce the angle from geometry.", lvl:"C1" },
+        // C2 (40)
+        { en:"Acrimonious", uz:"Achchiq", pron:"/ˌækrɪˈməʊniəs/", ex:"The debate became acrimonious.", lvl:"C2" },
+        { en:"Anomaly", uz:"Anomaliya", pron:"/əˈnɒməli/", ex:"The anomaly in the trajectory puzzled experts.", lvl:"C2" },
+        { en:"Astute", uz:"Ziyrak", pron:"/əˈstjuːt/", ex:"He is an astute observer of the game.", lvl:"C2" },
+        { en:"Benevolent", uz:"Xayrixoh", pron:"/bəˈnevələnt/", ex:"The coach was benevolent to beginners.", lvl:"C2" },
+        { en:"Capricious", uz:"Injiq", pron:"/kəˈprɪʃəs/", ex:"The ball's movement seemed capricious.", lvl:"C2" },
+        { en:"Clandestine", uz:"Yashirin", pron:"/klænˈdestɪn/", ex:"They held a clandestine tournament.", lvl:"C2" },
+        { en:"Cogent", uz:"Ishonchli", pron:"/ˈkəʊdʒənt/", ex:"He gave a cogent explanation of spin.", lvl:"C2" },
+        { en:"Conundrum", uz:"Boshqotirma", pron:"/kəˈnʌndrəm/", ex:"The shot was a real conundrum.", lvl:"C2" },
+        { en:"Dearth", uz:"Kamchilik", pron:"/dɜːθ/", ex:"There is a dearth of female players.", lvl:"C2" },
+        { en:"Deference", uz:"Hurmat", pron:"/ˈdefərəns/", ex:"He showed deference to the champion.", lvl:"C2" },
+        { en:"Delineate", uz:"Tasvirlamoq", pron:"/dɪˈlɪnieɪt/", ex:"Delineate the boundaries of the table.", lvl:"C2" },
+        { en:"Elicit", uz:"Keltirib chiqarmoq", pron:"/iˈlɪsɪt/", ex:"The tricky shot elicited applause.", lvl:"C2" },
+        { en:"Emulate", uz:"Taqlid qilmoq", pron:"/ˈemjuleɪt/", ex:"He tries to emulate his hero.", lvl:"C2" },
+        { en:"Enigma", uz:"Sirli narsa", pron:"/ɪˈnɪɡmə/", ex:"The player's strategy is an enigma.", lvl:"C2" },
+        { en:"Ephemeral", uz:"O'tkinchi", pron:"/ɪˈfemərəl/", ex:"A champion's reign can be ephemeral.", lvl:"C2" },
+        { en:"Equivocal", uz:"Ikki xil ma'noli", pron:"/ɪˈkwɪvəkl/", ex:"His answer was equivocal and unclear.", lvl:"C2" },
+        { en:"Erudite", uz:"Bilimdon", pron:"/ˈerudaɪt/", ex:"The professor was erudite in physics.", lvl:"C2" },
+        { en:"Esoteric", uz:"Tushunishi qiyin", pron:"/ˌesəˈterɪk/", ex:"The technique was esoteric and rare.", lvl:"C2" },
+        { en:"Fastidious", uz:"Nozik didli", pron:"/fæˈstɪdiəs/", ex:"He was fastidious about his cue.", lvl:"C2" },
+        { en:"Gratuitous", uz:"Asossiz", pron:"/ɡrəˈtjuːɪtəs/", ex:"The comment was gratuitous and rude.", lvl:"C2" },
+        { en:"Iconoclast", uz:"An'analarni buzuvchi", pron:"/aɪˈkɒnəklæst/", ex:"He was an iconoclast who changed the game.", lvl:"C2" },
+        { en:"Impetuous", uz:"Shoshqaloq", pron:"/ɪmˈpetʃuəs/", ex:"His impetuous shot cost him the game.", lvl:"C2" },
+        { en:"Innocuous", uz:"Zararsiz", pron:"/ɪˈnɒkjuəs/", ex:"The shot appeared innocuous but won the game.", lvl:"C2" },
+        { en:"Insidious", uz:"Ayyor", pron:"/ɪnˈsɪdiəs/", ex:"The spin had an insidious effect.", lvl:"C2" },
+        { en:"Juxtapose", uz:"Qiyoslamoq", pron:"/ˈdʒʌkstəpəʊz/", ex:"Juxtapose the two strategies carefully.", lvl:"C2" },
+        { en:"Lucid", uz:"Ravshan", pron:"/ˈluːsɪd/", ex:"He gave a lucid explanation of the shot.", lvl:"C2" },
+        { en:"Magnanimous", uz:"Keng fe'l", pron:"/mæɡˈnænɪməs/", ex:"The champion was magnanimous in victory.", lvl:"C2" },
+        { en:"Munificent", uz:"Saxiy", pron:"/mjuːˈnɪfɪsnt/", ex:"The sponsor was munificent with prizes.", lvl:"C2" },
+        { en:"Obstinate", uz:"Qaysar", pron:"/ˈɒbstɪnət/", ex:"He was obstinate about his strategy.", lvl:"C2" },
+        { en:"Ostentatious", uz:"Dabdabali", pron:"/ˌɒstenˈteɪʃəs/", ex:"His new cue was ostentatious.", lvl:"C2" },
+        { en:"Paramount", uz:"Eng muhim", pron:"/ˈpærəmaʊnt/", ex:"Focus is paramount during competition.", lvl:"C2" },
+        { en:"Perfunctory", uz:"Yuzaki", pron:"/pəˈfʌŋktəri/", ex:"His shot was perfunctory and careless.", lvl:"C2" },
+        { en:"Pragmatic", uz:"Amaliy", pron:"/præɡˈmætɪk/", ex:"She took a pragmatic approach to the game.", lvl:"C2" },
+        { en:"Prodigious", uz:"Ajoyib", pron:"/prəˈdɪdʒəs/", ex:"He has a prodigious talent for billiards.", lvl:"C2" },
+        { en:"Quandary", uz:"Qiyin ahvol", pron:"/ˈkwɒndəri/", ex:"He was in a quandary about which ball to target.", lvl:"C2" },
+        { en:"Reticent", uz:"Kamgap", pron:"/ˈretɪsnt/", ex:"The champion was reticent about his technique.", lvl:"C2" },
+        { en:"Sagacious", uz:"Dono", pron:"/səˈɡeɪʃəs/", ex:"The sagacious player saw the trap.", lvl:"C2" },
+        { en:"Scrutinize", uz:"Sinchiklab tekshirmoq", pron:"/ˈskruːtənaɪz/", ex:"Scrutinize the table before shooting.", lvl:"C2" },
+        { en:"Tenacious", uz:"Qat'iyatli", pron:"/təˈneɪʃəs/", ex:"His tenacious defense won the match.", lvl:"C2" },
+        { en:"Ubiquitous", uz:"Hamma joyda", pron:"/juːˈbɪkwɪtəs/", ex:"Billiard tables are ubiquitous in bars.", lvl:"C2" }
+    ];
+
+    const vocabList = document.getElementById('vocab-list');
+    function renderVocab(filter) {
+        vocabList.innerHTML = '';
         const filtered = filter === 'all' ? vocabData : vocabData.filter(v => v.lvl === filter);
-
-        filtered.forEach((word, index) => {
+        filtered.forEach((v, i) => {
             const card = document.createElement('div');
-            card.className = 'flashcard reveal active';
-            card.style.transitionDelay = `${index * 0.01}s`;
+            card.className = 'flashcard';
             card.innerHTML = `
                 <div class="flashcard-inner">
                     <div class="flashcard-front">
-                        <h4>${word.en}</h4>
-                        <div class="pron">${word.pron}</div>
-                        <div class="level-tag">${word.lvl} Level</div>
+                        <h4>${v.en}</h4>
+                        <div class="pron">${v.pron}</div>
+                        <div class="level-tag">${v.lvl}</div>
                         <div class="hint">Bosing va tarjimani ko'ring</div>
-                        <button class="audio-btn" onclick="event.stopPropagation(); speak('${word.en}', 'en-US')">🔊</button>
+                        <button class="audio-btn" onclick="event.stopPropagation(); speakWord('${v.en}')">🔊</button>
                     </div>
                     <div class="flashcard-back">
-                        <div class="translation">${word.uz}</div>
-                        <div class="example">"${word.ex}"</div>
-                        <button class="audio-btn" style="bottom: auto; top: 12px; background: linear-gradient(135deg, var(--cue-blue), var(--felt-light)); color: white;" onclick="event.stopPropagation(); speak('${word.uz}', 'uz-UZ')">🔊</button>
+                        <div class="translation">${v.uz}</div>
+                        <div class="example">"${v.ex}"</div>
                     </div>
                 </div>
             `;
-            card.addEventListener('click', () => card.classList.toggle('flipped'));
-            vocabContainer.appendChild(card);
+            card.onclick = () => {
+                card.classList.toggle('flipped');
+                if (card.classList.contains('flipped')) {
+                    if (!learnedWords.includes(v.en)) {
+                        learnedWords.push(v.en);
+                        localStorage.setItem('learnedWords', JSON.stringify(learnedWords));
+                        updateProgressTracker();
+                    }
+                }
+            };
+            vocabList.appendChild(card);
         });
     }
-
     function filterVocab(level, btn) {
         document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         renderVocab(level);
     }
-
-    renderVocab('all');
-
-    function speak(text, lang) {
+    function speakWord(word) {
         if ('speechSynthesis' in window) {
-            window.speechSynthesis.cancel();
-            const utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = lang;
-            utterance.rate = 0.9;
-            window.speechSynthesis.speak(utterance);
+            const utter = new SpeechSynthesisUtterance(word);
+            utter.lang = 'en-US'; utter.rate = 0.9;
+            speechSynthesis.speak(utter);
         }
     }
+    renderVocab('all');
+    updateProgressTracker();
 
     // ==========================================
-    // QUIZ
+    // 6. GRAMMAR DATA
+    // ==========================================
+    const grammarData = [
+        { title: "Passive Voice", formula: "Subject + be + V3 (+ by agent)",
+          examples: ["The ball was struck by the player.", "The game is played all over the world.", "The shot had been prepared carefully."],
+          note: "Passive — kim tomonidan bajarilgani muhim bo'lmaganda ishlatiladi." },
+        { title: "Conditionals (Type 2)", formula: "If + Past Simple, would + V1",
+          examples: ["If I practiced more, I would win.", "If the angle were better, the ball would go in.", "If he had a good cue, he would play better."],
+          note: "Real bo'lmagan hozirgi/kelasi holatlar uchun." },
+        { title: "Conditionals (Type 3)", formula: "If + had + V3, would have + V3",
+          examples: ["If he had aimed better, he would have won.", "If they had practiced, they would have succeeded.", "If I had known, I would have helped."],
+          note: "O'tmishdagi real bo'lmagan holatlar uchun." },
+        { title: "Present Perfect", formula: "Subject + have/has + V3",
+          examples: ["He has won three championships.", "They have played for years.", "I have never seen such a shot."],
+          note: "Tajriba yoki natija hozirgi paytga bog'liq bo'lsa." },
+        { title: "Past Perfect", formula: "Subject + had + V3",
+          examples: ["He had practiced before the tournament.", "The ball had stopped before he shot.", "She had never played before that day."],
+          note: "O'tmishdagi ikkita harakatdan oldinrog'i uchun." },
+        { title: "Relative Clauses", formula: "N + who/which/that + V",
+          examples: ["The player who won is my friend.", "The ball which hit the pocket was red.", "The table that they use is Italian."],
+          note: "Kim yoki nima haqida qo'shimcha ma'lumot berish uchun." }
+    ];
+    const grammarContainer = document.getElementById('grammar-container');
+    grammarData.forEach(g => {
+        const card = document.createElement('div');
+        card.className = 'grammar-card';
+        card.innerHTML = `
+            <h4>📖 ${g.title}</h4>
+            <div class="grammar-formula">${g.formula}</div>
+            ${g.examples.map(ex => `<div class="grammar-example">• ${ex}</div>`).join('')}
+            <p style="margin-top:10px; font-size:0.9rem; color:var(--chalk-muted);"><em>💡 ${g.note}</em></p>
+        `;
+        grammarContainer.appendChild(card);
+    });
+
+    // ==========================================
+    // 7. IDIOMS DATA
+    // ==========================================
+    const idiomsData = [
+        { idiom: "Behind the eight ball", meaning: "Qiyin ahvolda qolmoq", example: "After missing that shot, he's behind the eight ball." },
+        { idiom: "Call the shots", meaning: "Qaror qabul qilmoq", example: "In this game, the champion calls the shots." },
+        { idiom: "On the ball", meaning: "Hushyor, tezgoh", example: "You need to be on the ball to win." },
+        { idiom: "Play your cards right", meaning: "To'g'ri strategiya tanlash", example: "If you play your cards right, you'll win the match." },
+        { idiom: "Hit below the belt", meaning: "Adolatsiz harakat qilmoq", example: "That trick shot was hit below the belt." },
+        { idiom: "In the pocket", meaning: "Nazorat ostida", example: "He kept the game in the pocket the whole time." },
+        { idiom: "Bite the bullet", meaning: "Chidamoq, jasorat ko'rsatmoq", example: "He bit the bullet and took the difficult shot." },
+        { idiom: "Break the ice", meaning: "Muzni yormoq, boshlash", example: "The first shot helped break the ice." },
+        { idiom: "Long shot", meaning: "Qiyin urinish", example: "It was a long shot, but it went in." },
+        { idiom: "Ball is in your court", meaning: "Endi sizning navbatingiz", example: "Now the ball is in your court—make your move." }
+    ];
+    const idiomsContainer = document.getElementById('idioms-container');
+    idiomsData.forEach(i => {
+        const card = document.createElement('div');
+        card.className = 'grammar-card';
+        card.innerHTML = `
+            <h4>💬 "${i.idiom}"</h4>
+            <div class="grammar-formula">${i.meaning}</div>
+            <div class="grammar-example">📝 ${i.example}</div>
+        `;
+        idiomsContainer.appendChild(card);
+    });
+
+    // ==========================================
+    // 8. QUIZ — 10 SAVOL
     // ==========================================
     const quizData = [
-        { q: "Bilyardda sharlarni urish uchun ishlatiladigan asbob nima deb ataladi?", options: ["Rack", "Cue", "Chalk", "Slate"], correct: 1 },
-        { q: "Sharni yon tomondan urilsa, u qanday harakatlanadi?", options: ["To'g'ri oldinga ketadi", "Aylanadi (Spin)", "To'xtab qoladi", "Sakraydi"], correct: 1 },
-        { q: "Maqolaga ko'ra, o'yinlarni qanday o'zlashtirish mumkin?", options: ["Faqat omad bilan", "STEM va fizika bilimlari bilan", "Ko'p pul sarflash bilan", "Faqat mashq qilish bilan"], correct: 1 },
-        { q: "Bilyard stollari uchun eng yaxshi material nima?", options: ["Yog'och", "Italiya shiferi", "Plastik", "Metall"], correct: 1 },
-        { q: "Agar oq shar teshikka tushib qolsa nima bo'ladi?", options: ["O'yin tugaydi", "Raqibga ochko beriladi", "Shar qayta qo'yiladi", "Hech narsa bo'lmaydi"], correct: 2 }
+        { q: "What do you call the wooden tool used to strike the balls?", options: ["Racket", "Cue", "Bat", "Stick"], correct: 1 },
+        { q: "Which material is considered best for billiard tables?", options: ["Wood", "Italian slate", "Plastic", "Glass"], correct: 1 },
+        { q: "What is the technique of making the cue ball jump called?", options: ["Jump shot", "Spin shot", "Massé shot", "Bank shot"], correct: 0 },
+        { q: "How many types of billiards are mentioned in the article?", options: ["Over 30", "Over 60", "Over 100", "Over 20"], correct: 1 },
+        { q: "Which force slows the ball down on the table?", options: ["Gravity", "Friction", "Momentum", "Energy"], correct: 1 },
+        { q: "What does the chalk on the cue tip do?", options: ["Makes it colorful", "Increases friction", "Reduces weight", "Adds smell"], correct: 1 },
+        { q: "Which film is about billiards?", options: ["Titanic", "The Hustler", "Avatar", "Inception"], correct: 1 },
+        { q: "What is a 'trick shot'?", options: ["A simple shot", "A spectacular, difficult shot", "A defensive shot", "A penalty"], correct: 1 },
+        { q: "Who is Efren Reyes?", options: ["A famous billiard player", "A physicist", "A film director", "A coach"], correct: 0 },
+        { q: "What principle explains the angle of reflection?", options: ["Angle of incidence equals angle of reflection", "Newton's first law", "Einstein's relativity", "Heisenberg's uncertainty"], correct: 0 },
+        { q: "What does 'spin' do to a billiard ball?", options: ["Makes it stop", "Changes its direction", "Makes it heavier", "Makes it lighter"], correct: 1 }
     ];
-
     const quizWrapper = document.getElementById('quiz-wrapper');
-
-    quizData.forEach((item, qIndex) => {
+    quizData.forEach((q, qi) => {
         const qDiv = document.createElement('div');
         qDiv.className = 'quiz-question';
-        qDiv.innerHTML = `<h4>${qIndex + 1}. ${item.q}</h4>`;
-
-        const optionsDiv = document.createElement('div');
-        optionsDiv.className = 'quiz-options';
-
-        item.options.forEach((opt, oIndex) => {
-            const optDiv = document.createElement('div');
-            optDiv.className = 'quiz-option';
-            optDiv.innerText = opt;
-            optDiv.onclick = () => {
-                if (optionsDiv.classList.contains('answered')) return;
-                if (oIndex === item.correct) optDiv.classList.add('correct');
-                else optDiv.classList.add('wrong');
-                optionsDiv.classList.add('answered');
-                if (oIndex !== item.correct) optionsDiv.children[item.correct].classList.add('correct');
-            };
-            optionsDiv.appendChild(optDiv);
-        });
-        qDiv.appendChild(optionsDiv);
+        qDiv.innerHTML = `
+            <h4>${qi + 1}. ${q.q}</h4>
+            <div class="quiz-options" id="quiz-q-${qi}">
+                ${q.options.map((opt, oi) => `<div class="quiz-option" onclick="checkQuizAnswer(${qi},${oi},${q.correct})">${opt}</div>`).join('')}
+            </div>
+        `;
         quizWrapper.appendChild(qDiv);
     });
-
-    function switchLang(lang, btn) {
-        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-        document.querySelectorAll('.lang-btn').forEach(el => el.classList.remove('active'));
-        document.getElementById('content-' + lang).classList.add('active');
-        btn.classList.add('active');
+    function checkQuizAnswer(qIdx, selected, correct) {
+        const container = document.getElementById('quiz-q-' + qIdx);
+        if (container.classList.contains('answered')) return;
+        container.classList.add('answered');
+        const opts = container.querySelectorAll('.quiz-option');
+        opts[selected].classList.add(selected === correct ? 'correct' : 'wrong');
+        if (selected !== correct) opts[correct].classList.add('correct');
+        quizTotal++;
+        if (selected === correct) quizCorrect++;
+        localStorage.setItem('quizCorrect', quizCorrect);
+        localStorage.setItem('quizTotal', quizTotal);
+        updateProgressTracker();
     }
 
+    // ==========================================
+    // 9. LANGUAGE SWITCH & REVEAL
+    // ==========================================
+    function switchLang(lang, btn) {
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        document.getElementById('content-' + lang).classList.add('active');
+    }
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ==========================================
+    // 10. SCROLL PROGRESS & BACK TO TOP
+    // ==========================================
     window.addEventListener('scroll', () => {
-        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        const scrolled = (winScroll / height) * 100;
-        document.getElementById('progress-bar').style.width = scrolled + '%';
-
-        document.querySelectorAll('.reveal').forEach(el => {
-            if (el.getBoundingClientRect().top < window.innerHeight - 100) el.classList.add('active');
-        });
-
+        const scrollTop = document.documentElement.scrollTop;
+        const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const progress = (scrollTop / scrollHeight) * 100;
+        document.getElementById('progress-bar').style.width = progress + '%';
         const backToTop = document.getElementById('backToTop');
-        if (winScroll > 500) backToTop.classList.add('show');
+        if (scrollTop > 400) backToTop.classList.add('show');
         else backToTop.classList.remove('show');
     });
-
-    window.dispatchEvent(new Event('scroll'));
 </script>
 
 </body>

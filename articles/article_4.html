@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>How to Learn a Language as an Adult — Full Reader</title>
+<meta name="description" content="How to Learn a Language as an Adult — Full Reader with 12 texts, 110 vocabulary flashcards, and interactive quiz.">
+<title>How to Learn a Language as an Adult — Ultimate Edition</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -171,7 +172,7 @@ body.reading .article{grid-column:1/-1;max-width:var(--measure);margin:0 auto}
 .translation-note{font-family:var(--font-sans);font-size:12px;color:var(--ink-muted);
   text-align:center;margin-bottom:22px;letter-spacing:.4px}
 
-/* Vocabulary table */
+/* Vocabulary */
 .vocab{max-width:1180px;margin:0 auto 80px;padding:0 24px}
 .vocab-card{background:var(--paper);border:1px solid var(--rule);
   border-radius:var(--radius);padding:44px;box-shadow:var(--shadow)}
@@ -335,11 +336,44 @@ body.reading .article{grid-column:1/-1;max-width:var(--measure);margin:0 auto}
 #toast.show{transform:translate(-50%,0)}
 #toast svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5}
 
+/* Reading Master */
+.reading-master{max-width:1180px;margin:60px auto;padding:0 24px}
+.reading-master-head{text-align:center;margin-bottom:40px}
+.reading-master-title{font-family:var(--font-serif);font-size:2.2rem;font-weight:700;letter-spacing:-.6px;margin-bottom:10px}
+.reading-master-sub{font-family:var(--font-sans);font-size:14px;color:var(--ink-muted);max-width:640px;margin:0 auto;line-height:1.6}
+.reading-card{background:var(--paper);border:1px solid var(--rule);border-radius:14px;
+  padding:36px;margin-bottom:22px;box-shadow:var(--shadow);transition:all .25s}
+.reading-card:hover{box-shadow:0 8px 50px rgba(40,30,20,.12);border-color:var(--accent)}
+.reading-card-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.reading-card-title{font-family:var(--font-serif);font-size:1.35rem;font-weight:700;letter-spacing:-.3px;color:var(--ink)}
+.reading-lv-badge{font-family:var(--font-sans);font-size:11px;font-weight:700;letter-spacing:1px;
+  padding:4px 12px;border-radius:50px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff}
+.reading-body{font-family:var(--font-serif);font-size:1.02rem;line-height:1.85;color:var(--ink-soft);text-align:justify;margin-bottom:18px}
+.reading-toggle-btn{font-family:var(--font-sans);font-size:12.5px;font-weight:600;letter-spacing:.3px;
+  padding:9px 20px;border-radius:50px;border:1px solid var(--rule);background:var(--bg);color:var(--ink-soft);cursor:pointer;transition:all .2s}
+.reading-toggle-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.reading-trans{display:none;margin-top:16px;padding:18px;border-radius:10px;background:var(--accent-soft);font-family:var(--font-serif);font-size:.96rem;line-height:1.8;color:var(--ink-soft);text-align:justify;border-left:3px solid var(--accent)}
+.reading-trans.show{display:block;animation:pop .4s ease}
+.reading-vocab-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.reading-vocab-tag{font-family:var(--font-sans);font-size:11px;font-weight:600;padding:4px 10px;border-radius:50px;background:var(--paper);color:var(--accent);border:1px solid var(--accent)}
+.reading-q-area{margin-top:22px;padding-top:20px;border-top:1px dashed var(--rule)}
+.reading-q-title{font-family:var(--font-sans);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.reading-q-item{margin-bottom:14px}
+.reading-q-q{font-family:var(--font-sans);font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px;line-height:1.4}
+.reading-q-opts{display:flex;flex-direction:column;gap:6px}
+.reading-q-opt{padding:9px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);
+  font-family:var(--font-sans);font-size:13px;color:var(--ink-soft);cursor:pointer;transition:all .2s}
+.reading-q-opt:hover{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.reading-q-opt.correct{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:600}
+.reading-q-opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.reading-q-opt.answered{pointer-events:none}
+
 @media(max-width:1024px){
   .layout{grid-template-columns:minmax(0,var(--measure));gap:0;padding-top:72px}
   #toc,#share{display:none}
   .article{padding:44px 40px 60px}
   .vocab-card,.quiz-card{padding:32px 26px}
+  .reading-card{padding:28px}
 }
 @media(max-width:640px){
   :root{--fs-body:17px}
@@ -350,13 +384,15 @@ body.reading .article{grid-column:1/-1;max-width:var(--measure);margin:0 auto}
   .tb-btn{width:34px;height:34px}
   .flashcard{height:320px}
   .fc-face{padding:24px}
-  .vocab,.quiz{padding:0 14px}
+  .vocab,.quiz,.reading-master{padding:0 14px}
   .vocab-card,.quiz-card{padding:26px 20px}
   .wl-grid{grid-template-columns:1fr;max-height:420px}
   .quiz-result .score{font-size:2.3rem}
+  .reading-card{padding:22px}
+  .reading-card-title{font-size:1.15rem}
 }
 @media print{
-  #toolbar,#progress,#toc,#share,#toast,.motivation,.vocab,.quiz,.lang-banner{display:none!important}
+  #toolbar,#progress,#toc,#share,#toast,.motivation,.vocab,.quiz,.lang-banner,.reading-master{display:none!important}
   body{background:#fff;color:#000;font-size:12pt}
   .layout{display:block;padding:0;max-width:none}
   .article{box-shadow:none;padding:0;border-radius:0}
@@ -407,8 +443,9 @@ body.reading .article{grid-column:1/-1;max-width:var(--measure);margin:0 auto}
   <aside id="toc">
     <h4>Contents</h4>
     <a href="#top" class="active">Article (EN)</a>
+    <a href="#reading-master">12 Reading Texts</a>
     <a href="#translation">O'zbekcha tarjima</a>
-    <a href="#vocab">Vocabulary</a>
+    <a href="#vocab">Vocabulary (110)</a>
     <a href="#wordlist">All words</a>
     <a href="#quiz">Test (10 Q)</a>
   </aside>
@@ -416,43 +453,43 @@ body.reading .article{grid-column:1/-1;max-width:var(--measure);margin:0 auto}
   <article class="article" id="top">
     <div class="kicker">Language &amp; Learning</div>
     <h1 class="headline">How to Learn a Language as an Adult</h1>
-    <p class="standfirst">Contrary to conventional thinking, it isn’t too late.</p>
+    <p class="standfirst">Contrary to conventional thinking, it isn't too late.</p>
     <div class="byline">
       <div class="avatar">EG</div>
       <div class="meta">
         <span>By <span class="name">Emily Goodman</span></span>
-        <span>Reader’s Digest &nbsp;·&nbsp; <span id="readtime">6 min read</span></span>
+        <span>Reader's Digest &nbsp;·&nbsp; <span id="readtime">6 min read</span></span>
       </div>
     </div>
 
-    <p class="dropcap">For more than two years, Dulcie Shoener of Milwaukee, Wisconsin, has done daily German lessons on her smartphone. To some, that might sound like self-imposed homework, but Shoener, a language lover and the copy chief for <em>Reader’s Digest</em> and other publications, doesn’t see it that way.</p>
-    <p>“I enjoy it so much,” she says. “It’s a delight to be able to read a short story in German.”</p>
-    <p>Of her college German, Shoener says, “I remembered very little.”</p>
-    <p>Yet the rewards for those who do learn a second (or third, or fourth…) language are profound: increased travel opportunities, of course, but also improved memory, focus, and ability to multitask. Bilingual brains are better shielded against cognitive disorders such as Alzheimer’s disease. And, according to a poll conducted by the language app Babbel, knowing multiple languages can make you seem more attractive.</p>
+    <p class="dropcap">For more than two years, Dulcie Shoener of Milwaukee, Wisconsin, has done daily German lessons on her smartphone. To some, that might sound like self-imposed homework, but Shoener, a language lover and the copy chief for <em>Reader's Digest</em> and other publications, doesn't see it that way.</p>
+    <p>"I enjoy it so much," she says. "It's a delight to be able to read a short story in German."</p>
+    <p>Of her college German, Shoener says, "I remembered very little."</p>
+    <p>Yet the rewards for those who do learn a second (or third, or fourth…) language are profound: increased travel opportunities, of course, but also improved memory, focus, and ability to multitask. Bilingual brains are better shielded against cognitive disorders such as Alzheimer's disease. And, according to a poll conducted by the language app Babbel, knowing multiple languages can make you seem more attractive.</p>
     <p>To be able to read, write, or carry on a conversation in another language is a feat few Americans attempt, let alone achieve. Just 7 percent of our university students study a language other than English, and less than 1 percent of American adults are proficient in a foreign language they studied in school.</p>
 
     <blockquote class="pullquote"><p>There is no magical point at which it becomes impossible to learn a new language.</p></blockquote>
 
     <h2 class="section" id="myth">The myth of age</h2>
-    <p>So, why aren’t more of us multilingual—or trying to be? There are dozens of decent answers to that question, but one common retort doesn’t have much merit at all: the idea that adults, especially older ones, just can’t learn languages as easily as children can.</p>
-    <p>Linguists have long debated how old is too old to acquire a language, but newer research is refuting the idea wholesale. “There is no magical point at which it becomes impossible to learn a new language,” says Alison Gabriele, PhD, of the University of Kansas, who led a study published last year showing that adult learners—even as beginners—could process sentence structures in new languages much like native speakers. Separate research at Cambridge University recently found that language instruction affects adults and children the same way.</p>
+    <p>So, why aren't more of us multilingual—or trying to be? There are dozens of decent answers to that question, but one common retort doesn't have much merit at all: the idea that adults, especially older ones, just can't learn languages as easily as children can.</p>
+    <p>Linguists have long debated how old is too old to acquire a language, but newer research is refuting the idea wholesale. "There is no magical point at which it becomes impossible to learn a new language," says Alison Gabriele, PhD, of the University of Kansas, who led a study published last year showing that adult learners—even as beginners—could process sentence structures in new languages much like native speakers. Separate research at Cambridge University recently found that language instruction affects adults and children the same way.</p>
 
     <h2 class="section" id="howkids">How children learn</h2>
-    <p>While it’s true that children tend to pick up new languages quickly and easily, this has more to do with <em>how</em> they learn than how old they are when they do. Kids absorb and infer lots of information about language simply by listening: to family, friends, teachers, and the media around them. It happens without much thought or effort on their part and, when they do put in effort, it’s because they want to understand the story, joke, or game that’s going on.</p>
-    <p>By contrast, adults tend to learn in rigid academic settings where they have little say in what they study and where the stakes are also higher. What Shoener can recall from her German classes is the pressure to maintain her grade point average. “I was horrified of making mistakes,” she says. “Now I’m not afraid, and I know I’m doing better than I did in college.”</p>
+    <p>While it's true that children tend to pick up new languages quickly and easily, this has more to do with <em>how</em> they learn than how old they are when they do. Kids absorb and infer lots of information about language simply by listening: to family, friends, teachers, and the media around them. It happens without much thought or effort on their part and, when they do put in effort, it's because they want to understand the story, joke, or game that's going on.</p>
+    <p>By contrast, adults tend to learn in rigid academic settings where they have little say in what they study and where the stakes are also higher. What Shoener can recall from her German classes is the pressure to maintain her grade point average. "I was horrified of making mistakes," she says. "Now I'm not afraid, and I know I'm doing better than I did in college."</p>
     <p>If you dream of being bilingual, your age does not disqualify you. Make the process more fun—and, by extension, more successful—with these tips:</p>
 
     <h2 class="section" id="tips">Six practical tips</h2>
     <ol class="tips">
-      <li><strong>Find your motivation.</strong><span>Wish you had paid more attention in high school Spanish? Consider why you didn’t. Perhaps all you wanted out of the class was a good grade, or to fulfill a graduation requirement. Linguists call these incentives “extrinsic motivators,” but the most successful language students are “intrinsically” motivated, sincerely invested in their own learning. So pick a language you are excited to use, whether on a grand vacation in Spain or on your couch watching Spanish soap operas.</span></li>
-      <li><strong>Pick your tools.</strong><span>It might take some trial and error, but you’ll figure out which resources work best for you. Mobile apps such as Duolingo and Babbel gamify your learning, so if you could easily spend hours playing on your phone, you’ll likely find these similarly addictive. Others such as Rosetta Stone and Pimsleur are less gimmicky but more rigorously researched. Consider a conversation-based class on Italki or Idlewild. And don’t neglect books. McGraw Hill and Barron’s offer excellent textbooks, grammar guides, and workbooks with answer keys. But you may enjoy children’s stories more, with their simple vocabulary and easy-to-understand narratives.</span></li>
-      <li><strong>Dive in.</strong><span>Immerse yourself in your chosen language as much as you can. Watch movies or listen to songs, even if they are just on in the background. Periodically look around you and see how many things you can name in the language you’re studying. Or, better yet, label items around your home with those words. You’ll have no choice but to see them and, in very little time, learn them.</span></li>
-      <li><strong>Get social.</strong><span>Practicing with other people helps solidify what you’ve already learned and makes you more aware of which ideas you’re able to express. These don’t need to be native speakers you chat with, though various websites and apps such as languageexchange.com, HelloTalk, and TalkAbroad can connect you with some, either free or for a small fee.</span></li>
-      <li><strong>Don’t sweat your mistakes.</strong><span>Kids get it wrong all the time. They’ll say, for instance, that they “goed” to school and played with other “childs.” But inherent in these errors is an understanding of the general rules: We use “-ed” as a suffix to put an action in the past, we add “-s” to make things plural, and so on. Although kids often misapply these rules, they pick up on the patterns and use them in novel situations. This is what successful language learners do. Sometimes you’ll miss the mark as you unknowingly stumble on an irregular verb or an exception to the rule. But more often you’ll be right. And even when you do falter, those who are fluent should still be able to understand what you mean.</span></li>
-      <li><strong>Try less.</strong><span>It seems counterintuitive, but you’re more receptive to pick up on language patterns when you aren’t hyper-focused on learning them. So rather than stare intently at a vocabulary list, glance over the words while you listen to instrumental music. Instead, make conversation practice low-pressure: prepare a few useful phrases, listen carefully, and focus on communicating your meaning. You can also turn on subtitles in the language you’re learning while watching familiar content. Choose a short clip and notice useful expressions without trying to understand every word. But don’t devote your full attention to them—just enjoy the show and absorb what you can. The less you stress, the more you’ll be able to learn.</span></li>
+      <li><strong>Find your motivation.</strong><span>Wish you had paid more attention in high school Spanish? Consider why you didn't. Perhaps all you wanted out of the class was a good grade, or to fulfill a graduation requirement. Linguists call these incentives "extrinsic motivators," but the most successful language students are "intrinsically" motivated, sincerely invested in their own learning. So pick a language you are excited to use, whether on a grand vacation in Spain or on your couch watching Spanish soap operas.</span></li>
+      <li><strong>Pick your tools.</strong><span>It might take some trial and error, but you'll figure out which resources work best for you. Mobile apps such as Duolingo and Babbel gamify your learning, so if you could easily spend hours playing on your phone, you'll likely find these similarly addictive. Others such as Rosetta Stone and Pimsleur are less gimmicky but more rigorously researched. Consider a conversation-based class on Italki or Idlewild. And don't neglect books. McGraw Hill and Barron's offer excellent textbooks, grammar guides, and workbooks with answer keys. But you may enjoy children's stories more, with their simple vocabulary and easy-to-understand narratives.</span></li>
+      <li><strong>Dive in.</strong><span>Immerse yourself in your chosen language as much as you can. Watch movies or listen to songs, even if they are just on in the background. Periodically look around you and see how many things you can name in the language you're studying. Or, better yet, label items around your home with those words. You'll have no choice but to see them and, in very little time, learn them.</span></li>
+      <li><strong>Get social.</strong><span>Practicing with other people helps solidify what you've already learned and makes you more aware of which ideas you're able to express. These don't need to be native speakers you chat with, though various websites and apps such as languageexchange.com, HelloTalk, and TalkAbroad can connect you with some, either free or for a small fee.</span></li>
+      <li><strong>Don't sweat your mistakes.</strong><span>Kids get it wrong all the time. They'll say, for instance, that they "goed" to school and played with other "childs." But inherent in these errors is an understanding of the general rules: We use "-ed" as a suffix to put an action in the past, we add "-s" to make things plural, and so on. Although kids often misapply these rules, they pick up on the patterns and use them in novel situations. This is what successful language learners do. Sometimes you'll miss the mark as you unknowingly stumble on an irregular verb or an exception to the rule. But more often you'll be right. And even when you do falter, those who are fluent should still be able to understand what you mean.</span></li>
+      <li><strong>Try less.</strong><span>It seems counterintuitive, but you're more receptive to pick up on language patterns when you aren't hyper-focused on learning them. So rather than stare intently at a vocabulary list, glance over the words while you listen to instrumental music. Instead, make conversation practice low-pressure: prepare a few useful phrases, listen carefully, and focus on communicating your meaning. You can also turn on subtitles in the language you're learning while watching familiar content. Choose a short clip and notice useful expressions without trying to understand every word. But don't devote your full attention to them—just enjoy the show and absorb what you can. The less you stress, the more you'll be able to learn.</span></li>
     </ol>
 
-    <div class="source">Source: Reader’s Digest &nbsp;•&nbsp; Adapted for reading practice</div>
+    <div class="source">Source: Reader's Digest &nbsp;•&nbsp; Adapted for reading practice</div>
   </article>
 
   <aside id="share">
@@ -461,6 +498,16 @@ body.reading .article{grid-column:1/-1;max-width:var(--measure);margin:0 auto}
     <button class="share-btn" id="saveBtn" title="Save"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
   </aside>
 </div>
+
+<!-- ===== 12 READING TEXTS ===== -->
+<section class="reading-master" id="reading-master">
+  <div class="reading-master-head">
+    <div class="kicker" style="justify-content:center;margin-bottom:10px">Reading Master</div>
+    <h2 class="reading-master-title">12 Texts on Language Learning</h2>
+    <p class="reading-master-sub">Explore language acquisition, psychology, technology, and culture through 12 carefully written articles. Each text includes translation and comprehension questions.</p>
+  </div>
+  <div id="reading-container"></div>
+</section>
 
 <!-- ===== TRANSLATION ===== -->
 <div class="layout" style="display:block;max-width:820px;padding-top:0" id="translation">
@@ -472,14 +519,12 @@ body.reading .article{grid-column:1/-1;max-width:var(--measure);margin:0 auto}
     <div class="kicker">Tarjima / Translation</div>
     <h2 class="section" style="margin-top:0">Kattalar qanday qilib til o'rganadi</h2>
     <p class="translation-note">Quyida maqolaning to'liq o'zbekcha tarjimasi. Inglizcha matn bilan solishtirib o'qing.</p>
-
-    <div id="tr-en" style="display:none"></div>
     <div id="tr-uz">
       <p><strong>An'anaviy fikrga zid ravishda, hali kech emas.</strong> — Emily Goodman, Reader's Digest.</p>
       <p>Viskonsin shtati Miluoki shahridan Dulsi Shoner ikki yildan ko'proq vaqt davomida smartfonida har kuni nemis tili darslarini bajaradi. Ba'zilarga bu o'z-o'ziga bergan uy vazifasidek tuyulishi mumkin, ammo til ishqibozi va Reader's Digest hamda boshqa nashrlarning nusxa bo'limi boshlig'i bo'lgan Shoner buni bunday deb hisoblamaydi.</p>
       <p>"Men bundan juda zavqlanaman", deydi u. "Nemis tilida qisqa hikoya o'qiy olish — bu rohat."</p>
       <p>Kollejdagi nemis tili haqida Shoner shunday deydi: "Juda kam narsani eslab qolganman."</p>
-      <p>Ammo ikkinchi (yoki uchinchi, yoki to'rtinchi...) tilni o'rganadiganlar uchun mukofotlar juda katta: sayohat imkoniyatlarining ko'payishi, albatta, balki xotira, diqqat va bir vaqtda bir necha ishni bajarish qobiliyatining yaxshilanishi ham. Ikki tilli miyalar Altsgeymer kasalligi kabi kognitiv kasalliklardan yaxshiroq himoyalangan. Va Babbel til ilovasi tomonidan o'tkazilgan so'rovga ko'ra, bir nechta tilni bilish sizni yanada jozibali ko'rsatishi mumkin.</p>
+      <p>Ammo ikkinchi (yoki uchinchi, yoki to'rtinchi...) tilni o'rganadiganlar uchun mukofotlar juda katta: sayohat imkoniyatlarining ko'payishi, albatta, balki xotira, diqqat va bir vaqtda bir necha ishni bajarish qobiliyatining yaxshilanishi ham. Ikki tilli miyalar Altsgeymer kasalligi kabi kognitiv kasalliklardan yaxshiroq himoyalangan.</p>
       <p>Boshqa tilda o'qish, yozish yoki suhbat olib borish qobiliyati — bu kamdan-kam amerikaliklar harakat qiladigan, hatto erishadigan yutuqdir. Universitet talabalarimizning atigi 7 foizi ingliz tilidan boshqa tilni o'rganadi, amerikalik kattalarning esa 1 foizdan kamrog'i maktabda o'rgangan chet tilini yuqori darajada biladi.</p>
       <p><em>"Yangi tilni o'rganish imkonsiz bo'ladigan sehrli nuqta yo'q."</em></p>
       <p>Xo'sh, nega ko'pchiligimiz ko'p tilli emasmiz yoki bo'lishga harakat qilmayapmiz? Bu savolga o'nlab munosib javoblar bor, ammo bitta keng tarqalgan e'tirozning asosi juda kam: kattalar, ayniqsa keksalar, bolalar kabi oson til o'rgana olmaydi degan fikr.</p>
@@ -497,7 +542,7 @@ body.reading .article{grid-column:1/-1;max-width:var(--measure);margin:0 auto}
   </div>
 </div>
 
-<!-- ===== VOCABULARY (flashcards) ===== -->
+<!-- ===== VOCABULARY ===== -->
 <section class="vocab" id="vocab">
   <div class="vocab-card">
     <div class="vocab-head">
@@ -549,7 +594,6 @@ body.reading .article{grid-column:1/-1;max-width:var(--measure);margin:0 auto}
       <button class="reset-btn" id="resetVocab">Restart flashcards</button>
     </div>
 
-    <!-- Word list -->
     <div class="wordlist-wrap" id="wordlist">
       <div class="wordlist-head">
         <div>
@@ -589,7 +633,6 @@ body.reading .article{grid-column:1/-1;max-width:var(--measure);margin:0 auto}
 </section>
 
 <div id="toast" role="status" aria-live="polite"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span id="toastMsg">Done</span></div>
-
 <script>
 /* ============================================================
    HELPERS
@@ -598,86 +641,368 @@ const $=(s,c=document)=>c.querySelector(s);
 const $$=(s,c=document)=>[...c.querySelectorAll(s)];
 const root=document.documentElement;
 let toastTimer;
-function toast(m){$('#toastMsg').textContent=m;const el=$('#toast');el.classList.add('show');
-  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400);}
+function toast(m){
+  $('#toastMsg').textContent=m;
+  const el=$('#toast');
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove('show'),2400);
+}
 
-/* THEME */
+/* ============================================================
+   THEME
+   ============================================================ */
 const themeBtn=$('#themeBtn');
 if(localStorage.getItem('theme'))root.dataset.theme=localStorage.getItem('theme');
 else if(matchMedia('(prefers-color-scheme:dark)').matches)root.dataset.theme='dark';
-function updTheme(){const d=root.dataset.theme==='dark';
-  themeBtn.innerHTML=d?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>':'<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';}
-updTheme();
-themeBtn.onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
-  localStorage.setItem('theme',root.dataset.theme);updTheme();};
 
-/* FONT */
+function updTheme(){
+  const d=root.dataset.theme==='dark';
+  themeBtn.innerHTML=d
+    ?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
+    :'<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+}
+updTheme();
+themeBtn.onclick=()=>{
+  root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+  localStorage.setItem('theme',root.dataset.theme);
+  updTheme();
+};
+
+/* ============================================================
+   FONT SIZE
+   ============================================================ */
 let fs=parseInt(localStorage.getItem('fontSize')||'19',10);
-function applyFont(){root.style.setProperty('--fs-body',fs+'px');localStorage.setItem('fontSize',fs);}
+function applyFont(){
+  root.style.setProperty('--fs-body',fs+'px');
+  localStorage.setItem('fontSize',fs);
+}
 applyFont();
 $('#fontPlus').onclick=()=>{if(fs<26){fs++;applyFont();}};
 $('#fontMinus').onclick=()=>{if(fs>14){fs--;applyFont();}};
 
-/* PROGRESS */
+/* ============================================================
+   PROGRESS BAR
+   ============================================================ */
 const progress=$('#progress');
-function updateProgress(){const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;
-  progress.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';}
-addEventListener('scroll',updateProgress,{passive:true});addEventListener('resize',updateProgress);
+function updateProgress(){
+  const h=document.documentElement;
+  const max=h.scrollHeight-h.clientHeight;
+  progress.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+}
+addEventListener('scroll',updateProgress,{passive:true});
+addEventListener('resize',updateProgress);
 
-/* TOC spy */
+/* ============================================================
+   TOC SPY
+   ============================================================ */
 const tocLinks=$$('#toc a');
-const headings=tocLinks.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
-const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){
-  const id=e.target.id;tocLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));}});},
-  {rootMargin:'-30% 0px -60% 0px'});
+const headings=tocLinks
+  .map(a=>document.getElementById(a.getAttribute('href').slice(1)))
+  .filter(Boolean);
+const spy=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const id=e.target.id;
+      tocLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
+    }
+  });
+},{rootMargin:'-30% 0px -60% 0px'});
 headings.forEach(h=>spy.observe(h));
 
-/* READING MODE */
-$('#readBtn').onclick=function(){document.body.classList.toggle('reading');this.classList.toggle('active');};
+/* ============================================================
+   READING MODE
+   ============================================================ */
+$('#readBtn').onclick=function(){
+  document.body.classList.toggle('reading');
+  this.classList.toggle('active');
+};
 
-/* TTS */
-const speakBtn=$('#speakBtn');let speaking=false;
-function getArticleText(){const c=$('.article').cloneNode(true);c.querySelectorAll('.source').forEach(n=>n.remove());
-  return c.innerText.replace(/\s+/g,' ').trim();}
-speakBtn.onclick=()=>{if(!('speechSynthesis'in window)){toast('Speech not supported');return;}
-  if(speaking){speechSynthesis.cancel();speaking=false;speakBtn.classList.remove('active');toast('Paused');return;}
-  const u=new SpeechSynthesisUtterance(getArticleText());u.lang='en-US';u.rate=.95;
-  u.onend=()=>{speaking=false;speakBtn.classList.remove('active');};speechSynthesis.speak(u);
-  speaking=true;speakBtn.classList.add('active');toast('Reading aloud…');};
+/* ============================================================
+   TEXT-TO-SPEECH
+   ============================================================ */
+const speakBtn=$('#speakBtn');
+let speaking=false;
+function getArticleText(){
+  const c=$('.article').cloneNode(true);
+  c.querySelectorAll('.source').forEach(n=>n.remove());
+  return c.innerText.replace(/\s+/g,' ').trim();
+}
+speakBtn.onclick=()=>{
+  if(!('speechSynthesis' in window)){toast('Speech not supported');return;}
+  if(speaking){
+    speechSynthesis.cancel();
+    speaking=false;
+    speakBtn.classList.remove('active');
+    toast('Paused');
+    return;
+  }
+  const u=new SpeechSynthesisUtterance(getArticleText());
+  u.lang='en-US';
+  u.rate=.95;
+  u.onend=()=>{speaking=false;speakBtn.classList.remove('active');};
+  speechSynthesis.speak(u);
+  speaking=true;
+  speakBtn.classList.add('active');
+  toast('Reading aloud…');
+};
 
-/* PRINT */
+/* ============================================================
+   PRINT
+   ============================================================ */
 $('#printBtn').onclick=()=>window.print();
 
-/* COPY + SAVE */
-$('#copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('Link copied');}catch{toast('Could not copy');}};
-const saveBtn=$('#saveBtn');const SK='articleSaved';
+/* ============================================================
+   COPY & SAVE
+   ============================================================ */
+$('#copyBtn').onclick=async()=>{
+  try{await navigator.clipboard.writeText(location.href);toast('Link copied');}
+  catch{toast('Could not copy');}
+};
+const saveBtn=$('#saveBtn');
+const SK='articleSaved';
 function updSave(){saveBtn.classList.toggle('active',localStorage.getItem(SK)==='1');}
 updSave();
-saveBtn.onclick=()=>{const on=localStorage.getItem(SK)==='1';localStorage.setItem(SK,on?'0':'1');updSave();toast(on?'Removed':'Saved');};
+saveBtn.onclick=()=>{
+  const on=localStorage.getItem(SK)==='1';
+  localStorage.setItem(SK,on?'0':'1');
+  updSave();
+  toast(on?'Removed':'Saved');
+};
 
-/* READ TIME */
-(function(){const w=getArticleText().split(/\s+/).length;$('#readtime').textContent=Math.max(1,Math.round(w/220))+' min read';})();
+/* ============================================================
+   READ TIME
+   ============================================================ */
+(function(){
+  const w=getArticleText().split(/\s+/).length;
+  $('#readtime').textContent=Math.max(1,Math.round(w/220))+' min read';
+})();
 
-/* MOTIVATION LANG */
+/* ============================================================
+   MOTIVATION LANGUAGE TOGGLE
+   ============================================================ */
 $$('.lang-toggle button').forEach(btn=>{
-  btn.onclick=()=>{const lang=btn.dataset.lang;
-    $$('.lang-toggle button').forEach(b=>b.classList.toggle('active',b===btn));
-    $$('[data-en]').forEach(el=>{el.textContent=el.dataset[lang]||el.dataset.en;});};
-});
-
-/* TRANSLATION LANG */
-$$('.lang-pill').forEach(btn=>{
   btn.onclick=()=>{
-    $$('.lang-pill').forEach(b=>b.classList.toggle('active',b===btn));
-    if(btn.dataset.tr==='uz'){$('#tr-uz').style.display='block';$('#tr-en').style.display='none';}
-    else{$('#tr-uz').style.display='none';$('#tr-en').style.display='block';}
+    const lang=btn.dataset.lang;
+    $$('.lang-toggle button').forEach(b=>b.classList.toggle('active',b===btn));
+    $$('[data-en]').forEach(el=>{
+      el.textContent=el.dataset[lang]||el.dataset.en;
+    });
   };
 });
 
 /* ============================================================
+   TRANSLATION LANGUAGE TOGGLE
+   ============================================================ */
+$$('.lang-pill').forEach(btn=>{
+  btn.onclick=()=>{
+    $$('.lang-pill').forEach(b=>b.classList.toggle('active',b===btn));
+    if(btn.dataset.tr==='uz'){$('#tr-uz').style.display='block';}
+    else{$('#tr-uz').style.display='none';}
+  };
+});
+
+/* ============================================================
+   12 READING TEXTS DATA
+   ============================================================ */
+const readingData = [
+  {
+    title: "The Myth of Age in Language Learning",
+    level: "B2",
+    text: "For decades, a widespread belief has discouraged adults from learning new languages: the idea that only children can truly master a foreign tongue. This myth is now being dismantled by modern neuroscience. Research from the University of Kansas shows that adult learners—even complete beginners—can process sentence structures in new languages much like native speakers. Cambridge University studies confirm that language instruction affects adults and children in similar ways. The key difference lies not in brain plasticity but in learning context. Children learn through immersion and play; adults often learn in rigid academic settings with high stakes. When adults adopt childlike curiosity and low-pressure methods, their learning accelerates dramatically. Age is not a barrier—attitude is.",
+    translation: "O'nlab yillar davomida keng tarqalgan e'tiqod kattalarni yangi tillarni o'rganishdan qaytarib kelgan: faqat bolalar chet tilini chinakam egallashi mumkin degan fikr. Bu afsona endi zamonaviy nevrologiya tomonidan yo'q qilinmoqda. Kanzas universiteti tadqiqoti shuni ko'rsatadiki, kattalar o'quvchilar — hatto to'liq boshlovchilar ham — yangi tillardagi gap tuzilishlarini ona tilida so'zlovchilar kabi qayta ishlay oladilar. Kembrij universiteti tadqiqotlari til ta'limi kattalar va bolalarga o'xshash tarzda ta'sir qilishini tasdiqlaydi. Asosiy farq miya plastisiyasida emas, balki o'rganish kontekstida. Bolalar immersion va o'yin orqali o'rganadilar; kattalar ko'pincha yuqori xavfli qattiq akademik sharoitlarda o'rganadilar.",
+    vocab: ["dismantle","plasticity","immersion","curiosity","accelerate"],
+    questions: [
+      { q: "Asosiy afsona nima?", options: ["Kattalar til o'rgana olmaydi","Bolalar o'rgana olmaydi","Faqat yoshlar"], correct: 0 },
+      { q: "Kanzas tadqiqoti nima ko'rsatdi?", options: ["Kattalar tushunadi","Kattalar boshlovchi ham gap tuzilishini qayta ishlaydi","Bolalar tezroq"], correct: 1 },
+      { q: "Asosiy farq nimada?", options: ["Miya hajmida","O'rganish kontekstida","Yoshda"], correct: 1 }
+    ]
+  },
+  {
+    title: "The Power of Spaced Repetition",
+    level: "B2",
+    text: "Spaced repetition is one of the most powerful learning techniques ever discovered. Instead of cramming information in one intense session, you review it at increasing intervals over time. This technique works because of the 'forgetting curve'—a phenomenon first described by psychologist Hermann Ebbinghaus in 1885. He found that we forget new information rapidly at first, then more slowly. By reviewing material just before we would forget it, we strengthen memory traces and move information into long-term storage. Modern language apps like Anki, Duolingo and Memrise use spaced repetition algorithms to optimize vocabulary learning. Research shows that students using spaced repetition remember 20–30% more vocabulary than those using traditional study methods. The technique is especially effective for language learning, where thousands of words must be memorized.",
+    translation: "Bo'shliqli takrorlash — bu kashf etilgan eng kuchli o'rganish texnikalaridan biri. Ma'lumotni bitta qizg'in sessiyada tiqishtirish o'rniga, siz uni vaqt o'tishi bilan ortib boruvchi intervallarda ko'rib chiqasiz. Bu texnika 'unutish egri chizig'i' tufayli ishlaydi — bu hodisani birinchi marta 1885 yilda psixolog Hermann Ebbinghaus tasvirlagan. U biz yangi ma'lumotni avval tez, keyin sekinroq unutishimizni aniqladi. Materialni unutishimizdan oldin ko'rib chiqish orqali biz xotira izlarini mustahkamlaymiz va ma'lumotni uzoq muddatli xotiraga o'tkazamiz.",
+    vocab: ["cramming","interval","forgetting curve","algorithm","optimize"],
+    questions: [
+      { q: "Bo'shliqli takrorlash nima?", options: ["Bir marta o'rganish","Vaqt oralig'ida takrorlash","Faqat yozish"], correct: 1 },
+      { q: "Unutish egri chizig'ini kim tasvirlagan?", options: ["Ebbinghaus","Pavlov","Freud"], correct: 0 },
+      { q: "Qancha ko'proq eslab qolish mumkin?", options: ["5%","20-30%","50%"], correct: 1 }
+    ]
+  },
+  {
+    title: "Learning Through Immersion",
+    level: "B2",
+    text: "Immersion is the fastest path to fluency. When you surround yourself with a language—through films, podcasts, books, conversations and even labeled objects in your home—your brain begins to absorb patterns naturally. Immersion works because it forces you to engage with language in context, not as isolated words. In a real conversation, you must interpret tone, gesture, and cultural cues alongside vocabulary. This rich, multi-layered input builds deeper understanding. Polyglots like Steve Kaufmann and Benny Lewis emphasize that you don't need to live abroad to immerse yourself. You can create a 'language bubble' at home: change your phone settings, watch Netflix in your target language, listen to podcasts during commutes, and label household items. Even 30 minutes of daily immersion produces noticeable progress within weeks.",
+    translation: "Immersion — bu ravonlikka eng tez yo'l. O'zingizni til bilan o'rab olganingizda — filmlar, podkastlar, kitoblar, suhbatlar va hatto uyingizdagi yorliqli narsalar orqali — miyangiz qoliplarni tabiiy ravishda singdira boshlaydi. Immersion ishlaydi, chunki u sizni tilda kontekstda faoliyat ko'rsatishga majbur qiladi, izolyatsiya qilingan so'zlar sifatida emas. Haqiqiy suhbatda siz so'z boyligi bilan bir qatorda ohang, imo-ishora va madaniy ishoralarni ham talqin qilishingiz kerak.",
+    vocab: ["immersion","fluency","context","interpret","polyglot"],
+    questions: [
+      { q: "Immersion nima?", options: ["Tilda cho'mish","Faqat o'qish","Faqat yozish"], correct: 0 },
+      { q: "Chet elda yashash shartmi?", options: ["Ha, albatta","Yo'q, uyda ham mumkin","Faqat Yevropada"], correct: 1 },
+      { q: "Kuniga qancha vaqt yetarli?", options: ["5 soat","30 daqiqa","8 soat"], correct: 1 }
+    ]
+  },
+  {
+    title: "Overcoming the Fear of Mistakes",
+    level: "B2",
+    text: "The fear of making mistakes is one of the biggest obstacles for adult language learners. Children make errors constantly—they say 'goed' instead of 'went' or 'childs' instead of 'children'—yet they aren't embarrassed. These errors actually reveal an understanding of underlying rules. Adults, by contrast, often freeze up because they fear looking foolish. This fear is counterproductive. Research in second-language acquisition shows that making mistakes is essential for learning. Each error provides feedback that helps the brain refine its internal model of the language. Fluent speakers make mistakes too; they simply don't let fear stop them from communicating. The key is to shift your mindset: mistakes aren't failures—they're data points that guide improvement. The more you speak, the more you'll learn.",
+    translation: "Xato qilish qo'rquvi kattalar til o'quvchilarining eng katta to'siqlaridan biridir. Bolalar doimo xato qilishadi — ular 'went' o'rniga 'goed' yoki 'children' o'rniga 'childs' deyishadi — lekin ular uyalishmaydi. Bu xatolar aslida asosiy qoidalarni tushunishni ochib beradi. Kattalar esa, aksincha, ko'pincha ahmoq ko'rinishdan qo'rqib, muzlab qolishadi. Bu qo'rquv teskari samara beradi. Ikkinchi tilni o'zlashtirish tadqiqotlari shuni ko'rsatadiki, xato qilish o'rganish uchun zarurdir.",
+    vocab: ["obstacle","reveal","counterproductive","refine","mindset"],
+    questions: [
+      { q: "Bolalar xatolardan uyaladimi?", options: ["Ha","Yo'q","Ba'zan"], correct: 1 },
+      { q: "Xatolar nimani ochib beradi?", options: ["Bilimsizlikni","Asosiy qoidalarni tushunishni","Dangasalikni"], correct: 1 },
+      { q: "Xatolar nimani beradi?", options: ["Fikr-mulohaza","Jazo","Pul"], correct: 0 }
+    ]
+  },
+  {
+    title: "Technology and Language Learning",
+    level: "C1",
+    text: "Technology has transformed how we learn languages. From AI-powered tutors to speech recognition, modern tools offer unprecedented opportunities. Apps like Duolingo use gamification—points, streaks, badges—to motivate daily practice. AI chatbots like ChatGPT can simulate conversations at any level, providing instant feedback without judgment. Speech recognition tools like ELSA Speak analyze pronunciation with astonishing precision. Virtual reality is beginning to offer immersive environments where learners can practice ordering food in Paris or negotiating in Tokyo. However, technology is only as effective as the learner's engagement with it. Passive scrolling through flashcards won't produce fluency. The most successful learners combine technology with human interaction, real-world practice and consistent reflection. Technology is a powerful amplifier—but not a replacement for effort.",
+    translation: "Texnologiya til o'rganish uslubimizni o'zgartirdi. AI bilan ishlaydigan repetitorlardan tortib nutqni aniqlashgacha, zamonaviy vositalar misli ko'rilmagan imkoniyatlarni taqdim etadi. Duolingo kabi ilovalar o'yinlashtirishdan foydalanadi — ballar, seriyalar, nishonlar — kundalik mashqni rag'batlantirish uchun. ChatGPT kabi AI chat-botlari har qanday darajadagi suhbatlarni taqlid qilishi mumkin, hukm qilmasdan bir zumda fikr-mulohaza beradi.",
+    vocab: ["unprecedented","gamification","simulate","precision","amplifier"],
+    questions: [
+      { q: "Duolingo nimadan foydalanadi?", options: ["O'yinlashtirish","Faqat matn","Faqat ovoz"], correct: 0 },
+      { q: "AI chat-bot nima qila oladi?", options: ["Suhbatni taqlid qiladi","Faqat tarjima","Faqat yozadi"], correct: 0 },
+      { q: "Texnologiya nima?", options: ["Kuchli kuchaytirgich","Yagona yechim","Faqat qo'shimcha"], correct: 0 }
+    ]
+  },
+  {
+    title: "The Role of Motivation in Language Learning",
+    level: "C1",
+    text: "Motivation is the engine that drives language acquisition. Linguists distinguish between two types: extrinsic motivation (external rewards like grades, job opportunities, or travel) and intrinsic motivation (internal satisfaction, curiosity, or personal growth). While extrinsic motivators can kickstart learning, research consistently shows that intrinsic motivation produces deeper, more lasting results. Intrinsically motivated learners persist through challenges, seek out authentic materials, and enjoy the process. They don't just study—they live the language. Self-determination theory, developed by psychologists Deci and Ryan, identifies three core needs that fuel intrinsic motivation: autonomy (feeling in control), competence (feeling effective), and relatedness (feeling connected to others). Successful language programs cultivate all three.",
+    translation: "Motivatsiya — bu til o'zlashtirishni boshqaradigan dvigatel. Tilshunoslar ikki turni ajratadilar: tashqi motivatsiya (baholar, ish imkoniyatlari yoki sayohat kabi tashqi mukofotlar) va ichki motivatsiya (ichki qoniqish, qiziqish yoki shaxsiy o'sish). Tashqi motivatorlar o'rganishni boshlashi mumkin bo'lsa-da, tadqiqotlar doimiy ravishda ichki motivatsiya chuqurroq va uzoqroq natijalar berishini ko'rsatadi.",
+    vocab: ["acquisition","intrinsic","persist","autonomy","cultivate"],
+    questions: [
+      { q: "Qaysi motivatsiya uzoqroq natija beradi?", options: ["Tashqi","Ichki","Ikkalasi ham teng"], correct: 1 },
+      { q: "O'z-o'zini aniqlash nazariyasi kim tomonidan?", options: ["Deci va Ryan","Pavlov","Chomsky"], correct: 0 },
+      { q: "Uch asosiy ehtiyoj nima?", options: ["Avtonomiya, kompetensiya, aloqadorlik","Pul, shon, kuch","Ovqat, suv, uyqu"], correct: 0 }
+    ]
+  },
+  {
+    title: "Pronunciation: The Overlooked Skill",
+    level: "B2",
+    text: "Pronunciation is often neglected in language classrooms, yet it's crucial for being understood. Many learners focus on grammar and vocabulary while ignoring the sounds of the language. This creates a frustrating gap: they know the words but can't be understood when speaking. Good pronunciation involves more than individual sounds—it includes stress, rhythm, intonation, and connected speech. English, for example, is stress-timed: some syllables are long and clear, while others are reduced to schwas. Mastering this rhythm is key to sounding natural. Tools like the International Phonetic Alphabet (IPA), minimal pair practice, and shadowing (repeating after native speakers) are proven methods. A useful technique is 'record and compare'—record yourself, listen back, and compare with a native speaker. Technology makes this easier than ever.",
+    translation: "Talaffuz ko'pincha til sinflarida e'tiborsiz qoldiriladi, ammo tushunilish uchun juda muhimdir. Ko'plab o'quvchilar grammatika va so'z boyligiga e'tibor berishadi, tilning tovushlarini e'tiborsiz qoldirishadi. Bu asabiy bo'shliq yaratadi: ular so'zlarni bilishadi, lekin gapirganda tushunilmaydilar. Yaxshi talaffuz individual tovushlardan ko'proq narsani o'z ichiga oladi — bu urg'u, ritm, intonatsiya va bog'langan nutqni o'z ichiga oladi.",
+    vocab: ["neglect","intonation","syllable","schwa","proven"],
+    questions: [
+      { q: "Talaffuz nima uchun muhim?", options: ["Chiroyli ko'rinish uchun","Tushunilish uchun","Faqat imtihon uchun"], correct: 1 },
+      { q: "Ingliz tili qanday ritmga ega?", options: ["Urg'u-vaqtli","Bo'g'in-vaqtli","Tovush-vaqtli"], correct: 0 },
+      { q: "Qanday usul foydali?", options: ["Yozib olish va solishtirish","Faqat o'qish","Faqat tinglash"], correct: 0 }
+    ]
+  },
+  {
+    title: "The Bilingual Brain: Cognitive Benefits",
+    level: "C1",
+    text: "Bilingualism offers profound cognitive advantages that extend far beyond communication. Research shows that managing two languages strengthens the brain's executive function—the set of mental skills that include attention control, working memory, and cognitive flexibility. Bilinguals constantly switch between languages, which exercises the brain like a muscle. Studies have found that bilinguals outperform monolinguals on tasks requiring focus and multitasking. Perhaps most remarkably, bilingualism may delay the onset of dementia by up to five years. The 'cognitive reserve' built through lifelong language use provides a buffer against age-related decline. Brain imaging studies reveal that bilinguals have denser gray matter in language-related areas. These benefits begin early and persist throughout life.",
+    translation: "Ikki tillilik aloqadan ancha uzoqqa cho'ziladigan chuqur kognitiv afzalliklarni taklif qiladi. Tadqiqotlar shuni ko'rsatadiki, ikki tilni boshqarish miyaning ijro etuvchi funktsiyasini kuchaytiradi — bu diqqatni nazorat qilish, ish xotirasi va kognitiv moslashuvchanlikni o'z ichiga olgan aqliy ko'nikmalar to'plami. Ikki tilli odamlar doimiy ravishda tillar o'rtasida almashadilar, bu miyani mushak kabi mashq qildiradi.",
+    vocab: ["executive function","cognitive reserve","buffer","dementia","persist"],
+    questions: [
+      { q: "Ikki tillilik nimani kuchaytiradi?", options: ["Faqat aloqani","Ijro etuvchi funktsiyani","Faqat eshitishni"], correct: 1 },
+      { q: "Demansni qancha kechiktirishi mumkin?", options: ["1 yil","5 yilgacha","10 yil"], correct: 1 },
+      { q: "Miya tasviri nimani ko'rsatdi?", options: ["Zichroq kulrang modda","Kichikroq miya","Hech narsa"], correct: 0 }
+    ]
+  },
+  {
+    title: "Language Learning Through Music and Film",
+    level: "B1",
+    text: "Music and film are powerful tools for language learning. Songs help with pronunciation, rhythm, and vocabulary because melodies make phrases memorable. Studies show that we remember words better when they're set to music—a phenomenon called the 'Mozart effect' in some contexts. Films provide authentic dialogue, cultural context, and emotional engagement. Watching films with subtitles in the target language improves both listening and reading skills simultaneously. The key is active engagement: pause to note new expressions, repeat lines, and discuss the plot. Research suggests that comprehensible input—material slightly above your current level—is optimal. This is why children's shows or films you already know in your native language work well. The combination of audio, visual, and emotional elements creates deeper memory encoding than text alone.",
+    translation: "Musiqa va kino til o'rganish uchun kuchli vositalardir. Qo'shiqlar talaffuz, ritm va so'z boyligi bilan yordam beradi, chunki ohanglar iboralarni esda qoladigan qiladi. Tadqiqotlar shuni ko'rsatadiki, biz so'zlarni musiqaga qo'yilganda yaxshiroq eslab qolamiz — ba'zi kontekstlarda 'Motsart effekti' deb ataladigan hodisa.",
+    vocab: ["melody","phenomenon","engagement","comprehensible","encoding"],
+    questions: [
+      { q: "Qo'shiqlar nimaga yordam beradi?", options: ["Faqat tinglashga","Talaffuz, ritm va lug'atga","Faqat yozishga"], correct: 1 },
+      { q: "Filmlar nima beradi?", options: ["Faqat ovoz","Haqiqiy dialog va madaniy kontekst","Faqat rasm"], correct: 1 },
+      { q: "Qanday material optimal?", options: ["Juda qiyin","Tushunarli kirish","Juda oson"], correct: 1 }
+    ]
+  },
+  {
+    title: "The Social Side of Language Learning",
+    level: "B2",
+    text: "Language is fundamentally social. While self-study is valuable, real progress accelerates when you interact with others. Conversation partners provide something no app can: unpredictable, real-time feedback. When you speak with another person, you must adapt to their pace, clarify misunderstandings, and respond to unexpected topics. This dynamic pressure builds fluency faster than scripted exercises. Language exchange platforms like HelloTalk, Tandem, and italki connect learners worldwide. Local meetups, conversation clubs, and online communities offer additional opportunities. Research shows that learners who practice speaking regularly develop confidence and fluency significantly faster than those who study alone. Even brief daily conversations—15 minutes with a tutor or language partner—produce measurable improvement. The social dimension also provides accountability and motivation, two factors that sustain long-term learning.",
+    translation: "Til asosan ijtimoiydir. O'z-o'zini o'rganish qimmatli bo'lsa-da, boshqalar bilan muloqot qilganingizda haqiqiy taraqqiyot tezlashadi. Suhbatdoshlar hech qanday ilova bera olmaydigan narsani taqdim etadilar: oldindan aytib bo'lmaydigan, real vaqtda fikr-mulohaza. Boshqa odam bilan gaplashganingizda, siz ularning tezligiga moslashishingiz, tushunmovchiliklarni aniqlashtirishingiz va kutilmagan mavzularga javob berishingiz kerak.",
+    vocab: ["fundamentally","dynamic","clarify","accountability","sustain"],
+    questions: [
+      { q: "Til asosan qanday?", options: ["Individual","Ijtimoiy","Yozma"], correct: 1 },
+      { q: "Suhbatdoshlar nima beradi?", options: ["Real vaqtda fikr-mulohaza","Faqat pul","Faqat kitob"], correct: 0 },
+      { q: "Kuniga qancha vaqt yetarli?", options: ["15 daqiqa","3 soat","1 soat"], correct: 0 }
+    ]
+  },
+  {
+    title: "Learning Multiple Languages at Once",
+    level: "C1",
+    text: "Is it possible to learn multiple languages simultaneously? Polyglots like Benny Lewis and Luca Lampariello say yes—with careful strategy. The key is to stagger your learning: reach an intermediate level (B1) in one language before adding another. This prevents confusion and ensures that your foundation is solid. Another crucial principle is to separate languages by context: use different apps, notebooks, or even times of day for each language. This helps your brain compartmentalize and prevents interference. Related languages (like Spanish and Italian, or Norwegian and Swedish) can be learned together more easily because they share vocabulary and grammar patterns. However, learning unrelated languages simultaneously (like Mandarin and Arabic) requires more conscious separation. The most important factor is sustainability: don't take on more than you can maintain.",
+    translation: "Bir vaqtning o'zida bir nechta tillarni o'rganish mumkinmi? Benni Lyuis va Luka Lampariello kabi poliglotlar ehtiyotkor strategiya bilan 'ha' deyishadi. Asosiy narsa — o'rganishni bosqichma-bosqich qilish: boshqasini qo'shishdan oldin bir tilda o'rta darajaga (B1) erishing. Bu chalkashlikning oldini oladi va asosingiz mustahkam bo'lishini ta'minlaydi.",
+    vocab: ["simultaneously","stagger","compartmentalize","interference","sustainability"],
+    questions: [
+      { q: "Bir vaqtda o'rganish mumkinmi?", options: ["Yo'q","Ha, strategiya bilan","Faqat bolalar"], correct: 1 },
+      { q: "Qaysi darajaga yetgandan keyin qo'shish kerak?", options: ["A1","B1 o'rta","C2"], correct: 1 },
+      { q: "Eng muhim omil nima?", options: ["Tezlik","Barqarorlik","Miqdor"], correct: 1 }
+    ]
+  },
+  {
+    title: "Why Adults Actually Learn Languages Better",
+    level: "C1",
+    text: "Contrary to popular belief, adults often learn languages more efficiently than children—for specific reasons. Adults already understand how language works: they grasp grammar concepts, can use dictionaries strategically, and can analyze patterns consciously. They have better metacognition—the ability to think about their own thinking—which allows them to choose effective strategies. Adults also have clearer goals and stronger motivation, whether for career, travel, or personal fulfillment. The notion that children are 'sponges' is partly true, but primarily because they have more time and less fear of embarrassment. Adults who recreate these conditions—time and low anxiety—learn rapidly. Studies show that adults can reach conversational fluency in 6–12 months with consistent daily practice, a feat that would take children years. The real advantage is not age but self-awareness and deliberate practice.",
+    translation: "Keng tarqalgan e'tiqoddan farqli o'laroq, kattalar ko'pincha tillarni bolalarga qaraganda samaraliroq o'rganadilar — muayyan sabablarga ko'ra. Kattalar allaqachon til qanday ishlashini tushunadilar: ular grammatik tushunchalarni tushunadilar, lug'atlardan strategik foydalanishlari mumkin va qoliplarni ongli ravishda tahlil qilishlari mumkin.",
+    vocab: ["metacognition","strategically","analyze","fulfillment","deliberate"],
+    questions: [
+      { q: "Kattalar nimani yaxshi tushunadilar?", options: ["Faqat so'zlarni","Til qanday ishlashini","Faqat grammatikani"], correct: 1 },
+      { q: "Metakognitsiya nima?", options: ["O'z fikrlash haqida o'ylash","Miya hajmi","Xotira"], correct: 0 },
+      { q: "Kattalar qancha vaqtda ravonlikka erishadilar?", options: ["6-12 oy","10 yil","5 yil"], correct: 0 }
+    ]
+  }
+];
+
+/* ============================================================
+   RENDER 12 READING TEXTS
+   ============================================================ */
+const readingContainer=document.getElementById('reading-container');
+readingData.forEach((r,idx)=>{
+  const card=document.createElement('div');
+  card.className='reading-card';
+  card.innerHTML=`
+    <div class="reading-card-head">
+      <div class="reading-card-title">${idx+1}. ${r.title}</div>
+      <div class="reading-lv-badge">${r.level} Level</div>
+    </div>
+    <div class="reading-body">${r.text}</div>
+    <button class="reading-toggle-btn" onclick="toggleTrans(${idx})">🇺🇿 Tarjimani ko'rish</button>
+    <div class="reading-trans" id="rt-${idx}">${r.translation}</div>
+    <div class="reading-vocab-row">${r.vocab.map(v=>`<span class="reading-vocab-tag">${v}</span>`).join('')}</div>
+    <div class="reading-q-area">
+      <div class="reading-q-title">🎯 Savollar</div>
+      ${r.questions.map((q,qi)=>`
+        <div class="reading-q-item">
+          <div class="reading-q-q">${qi+1}. ${q.q}</div>
+          <div class="reading-q-opts" id="rq-${idx}-${qi}">
+            ${q.options.map((o,oi)=>`<div class="reading-q-opt" onclick="checkRQ(${idx},${qi},${oi},${q.correct},this)">${o}</div>`).join('')}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  readingContainer.appendChild(card);
+});
+
+function toggleTrans(idx){
+  const el=document.getElementById('rt-'+idx);
+  el.classList.toggle('show');
+}
+function checkRQ(rIdx,qIdx,sel,correct,el){
+  const cont=document.getElementById('rq-'+rIdx+'-'+qIdx);
+  if(cont.classList.contains('answered'))return;
+  cont.classList.add('answered');
+  const opts=cont.querySelectorAll('.reading-q-opt');
+  opts.forEach((o,i)=>{
+    o.classList.add('answered');
+    if(i===correct)o.classList.add('correct');
+    if(i===sel&&i!==correct)o.classList.add('wrong');
+  });
+}
+
+/* ============================================================
    VOCAB DATA (110 words)
    ============================================================ */
-const VOCAB = [
+const VOCAB=[
 {w:"acquire",lv:"B2",pos:"Verb",ipa:"/əˈkwaɪər/",uz:"Egallamoq, o'zlashtirmoq",en:"To learn or develop a skill or quality.",ex:"Adults can acquire new languages.",exT:"Kattalar yangi tillarni o'zlashtira oladi."},
 {w:"cognitive",lv:"B2",pos:"Adj",ipa:"/ˈkɒɡ.nə.tɪv/",uz:"Bilish, aqliy",en:"Relating to mental processes like thinking and learning.",ex:"Cognitive benefits of bilingualism.",exT:"Ikki tillilikning aqliy foydalari."},
 {w:"proficient",lv:"B2",pos:"Adj",ipa:"/prəˈfɪʃ.ənt/",uz:"Malakali, yuqori darajada biladigan",en:"Competent or skilled in something.",ex:"She is proficient in three languages.",exT:"U uch tilni yuqori darajada biladi."},
@@ -784,13 +1109,12 @@ const VOCAB = [
 {w:"delight",lv:"B2",pos:"Noun",ipa:"/dɪˈlaɪt/",uz:"Zavq, rohat",en:"Great pleasure.",ex:"It's a delight to read.",exT:"O'qish rohatdir."},
 {w:"profoundly",lv:"C1",pos:"Adv",ipa:"/prəˈfaʊnd.li/",uz:"Chuqur tarzda",en:"Deeply or intensely.",ex:"The rewards are profoundly important.",exT:"Mukofotlar chuqur ahamiyatga ega."},
 {w:"attempt",lv:"B2",pos:"Verb",ipa:"/əˈtempt/",uz:"Harakat qilmoq, urinmoq",en:"To try to do something.",ex:"Few attempt this.",exT:"Kamchilik bunga harakat qiladi."},
-{w:"pressure",lv:"B1",pos:"Noun",ipa:"/ˈpreʃ.ər/",uz:"Bosim",en:"Stress or force.",ex:"Pressure to maintain grades.",exT:"Baholarni saqlash bosimi."},
 {w:"sincerely",lv:"B2",pos:"Adv",ipa:"/sɪnˈsɪə.li/",uz:"Chin dildan",en:"In a genuine way.",ex:"Sincerely invested in learning.",exT:"O'rganishga chin dildan sarmoya kiritgan."},
 {w:"sustain",lv:"B2",pos:"Verb",ipa:"/səˈsteɪn/",uz:"Qo'llab-quvvatlamoq, davom ettirmoq",en:"To keep something going over time.",ex:"Intrinsic interest sustains effort.",exT:"Ichki qiziqish harakatni davom ettiradi."}
 ];
 
 /* ============================================================
-   FLASHCARDS
+   FLASHCARD SYSTEM
    ============================================================ */
 const SK_KNOWN='vocabKnown';
 let known=[];
@@ -828,13 +1152,22 @@ function renderCard(){
 function flipCard(){flipped=!flipped;$('#flashcard').classList.toggle('flipped',flipped);}
 function markKnown(){
   if(!current)return;
-  if(!known.includes(current._idx)){known.push(current._idx);localStorage.setItem(SK_KNOWN,JSON.stringify(known));}
-  toast('✓ Marked as known'); queue.shift(); updateStats();
-  if(queue.length===0){showEmpty();return;} nextCard();
+  if(!known.includes(current._idx)){
+    known.push(current._idx);
+    localStorage.setItem(SK_KNOWN,JSON.stringify(known));
+  }
+  toast('✓ Marked as known');
+  queue.shift();
+  updateStats();
+  if(queue.length===0){showEmpty();return;}
+  nextCard();
 }
 function markAgain(){
   if(!current)return;
-  const item=queue.shift(); queue.push(item); toast('↻ Will review again'); nextCard();
+  const item=queue.shift();
+  queue.push(item);
+  toast('↻ Will review again');
+  nextCard();
 }
 function updateStats(){
   $('#statKnown').textContent=known.length;
@@ -842,16 +1175,28 @@ function updateStats(){
   $('#statTotal').textContent=VOCAB.length;
   $('#vocabProgress').style.width=(known.length/VOCAB.length)*100+'%';
 }
-function showEmpty(){$('#cardArea').style.display='none';$('#vocabEmpty').style.display='block';$('#emptyTotal').textContent=VOCAB.length;}
-function hideEmpty(){$('#cardArea').style.display='block';$('#vocabEmpty').style.display='none';}
+function showEmpty(){
+  $('#cardArea').style.display='none';
+  $('#vocabEmpty').style.display='block';
+  $('#emptyTotal').textContent=VOCAB.length;
+}
+function hideEmpty(){
+  $('#cardArea').style.display='block';
+  $('#vocabEmpty').style.display='none';
+}
 
 $('#flashcard').onclick=flipCard;
 $('#flashcard').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flipCard();}};
 $('#flipBtn').onclick=flipCard;
 $('#knowBtn').onclick=markKnown;
 $('#againBtn').onclick=markAgain;
-$('#resetVocab').onclick=()=>{if(!confirm('Restart all flashcards? Progress will be cleared.'))return;
-  known=[];localStorage.setItem(SK_KNOWN,'[]');initQueue();toast('Restarted');};
+$('#resetVocab').onclick=()=>{
+  if(!confirm('Restart all flashcards? Progress will be cleared.'))return;
+  known=[];
+  localStorage.setItem(SK_KNOWN,'[]');
+  initQueue();
+  toast('Restarted');
+};
 
 /* ============================================================
    WORD LIST
@@ -872,75 +1217,47 @@ function renderWordList(filter='all'){
   $('#wlCount').textContent=`Showing ${items.length} of ${VOCAB.length} words`;
 }
 $$('.filter-btn').forEach(btn=>{
-  btn.onclick=()=>{$$('.filter-btn').forEach(b=>b.classList.toggle('active',b===btn));
-    renderWordList(btn.dataset.lv);};
+  btn.onclick=()=>{
+    $$('.filter-btn').forEach(b=>b.classList.toggle('active',b===btn));
+    renderWordList(btn.dataset.lv);
+  };
 });
 renderWordList();
 
 /* ============================================================
    QUIZ (10 questions)
    ============================================================ */
-const QUIZ = [
-  {
-    q:"What does Dulcie Shoener do every day on her smartphone?",
-    opts:["Watches Spanish soap operas","Does German lessons","Reads English books","Listens to instrumental music"],
-    a:1,
-    expl:"She has done daily German lessons for more than two years."
-  },
-  {
-    q:"According to the article, which benefit is NOT mentioned for language learners?",
-    opts:["Improved memory and focus","Better multitasking ability","Higher income and salary","Protection against cognitive disorders"],
-    a:2,
-    expl:"Income is not mentioned. Memory, multitasking, and cognitive protection are all listed."
-  },
-  {
-    q:"What percentage of American university students study a language other than English?",
-    opts:["1%","7%","15%","25%"],
-    a:1,
-    expl:"The article says just 7 percent of university students study another language."
-  },
-  {
-    q:"What did newer research at the University of Kansas show?",
-    opts:["Adults cannot learn new languages","Children learn faster than adults","Adult beginners can process sentence structures like native speakers","Only young children can become bilingual"],
-    a:2,
-    expl:"Adult learners—even as beginners—could process sentence structures much like native speakers."
-  },
-  {
-    q:"According to the article, why do children pick up languages easily?",
-    opts:["Their brains are younger","Because of how they learn — by listening naturally","They study harder than adults","They have better teachers"],
-    a:1,
-    expl:"It has more to do with HOW they learn (naturally, by listening) than their age."
-  },
-  {
-    q:"What is an 'extrinsic motivator' according to linguists?",
-    opts:["Personal joy in learning","A good grade or graduation requirement","Curiosity about culture","Natural talent"],
-    a:1,
-    expl:"Extrinsic motivators are external, like grades or requirements."
-  },
-  {
-    q:"What does the article suggest about making mistakes?",
-    opts:["Avoid them at all costs","They indicate you can't learn","Even fluent speakers still understand you when you falter","Only children should make mistakes"],
-    a:2,
-    expl:"Even when you falter, those who are fluent should still understand what you mean."
-  },
-  {
-    q:"What does 'Try less' tip recommend?",
-    opts:["Give up if it's hard","Don't be hyper-focused; relax to absorb patterns","Study only in the morning","Avoid listening to music"],
-    a:1,
-    expl:"You're more receptive to language patterns when you aren't hyper-focused on learning them."
-  },
-  {
-    q:"Which app is mentioned as making learning 'addictive'?",
-    opts:["Rosetta Stone","Pimsleur","Duolingo","Italki"],
-    a:2,
-    expl:"Duolingo and Babbel 'gamify your learning' and can feel addictive."
-  },
-  {
-    q:"What is the main message of the article?",
-    opts:["Only children can learn languages","It's too late to learn a language as an adult","Adults can learn languages effectively with the right approach","Language learning is impossible without native speakers"],
-    a:2,
-    expl:"The article argues it is NOT too late — adults can learn languages effectively with the right motivation and methods."
-  }
+const QUIZ=[
+  {q:"What does Dulcie Shoener do every day on her smartphone?",
+   opts:["Watches Spanish soap operas","Does German lessons","Reads English books","Listens to instrumental music"],
+   a:1,expl:"She has done daily German lessons for more than two years."},
+  {q:"According to the article, which benefit is NOT mentioned for language learners?",
+   opts:["Improved memory and focus","Better multitasking ability","Higher income and salary","Protection against cognitive disorders"],
+   a:2,expl:"Income is not mentioned. Memory, multitasking, and cognitive protection are all listed."},
+  {q:"What percentage of American university students study a language other than English?",
+   opts:["1%","7%","15%","25%"],
+   a:1,expl:"The article says just 7 percent of university students study another language."},
+  {q:"What did newer research at the University of Kansas show?",
+   opts:["Adults cannot learn new languages","Children learn faster than adults","Adult beginners can process sentence structures like native speakers","Only young children can become bilingual"],
+   a:2,expl:"Adult learners—even as beginners—could process sentence structures much like native speakers."},
+  {q:"According to the article, why do children pick up languages easily?",
+   opts:["Their brains are younger","Because of how they learn — by listening naturally","They study harder than adults","They have better teachers"],
+   a:1,expl:"It has more to do with HOW they learn (naturally, by listening) than their age."},
+  {q:"What is an 'extrinsic motivator' according to linguists?",
+   opts:["Personal joy in learning","A good grade or graduation requirement","Curiosity about culture","Natural talent"],
+   a:1,expl:"Extrinsic motivators are external, like grades or requirements."},
+  {q:"What does the article suggest about making mistakes?",
+   opts:["Avoid them at all costs","They indicate you can't learn","Even fluent speakers still understand you when you falter","Only children should make mistakes"],
+   a:2,expl:"Even when you falter, those who are fluent should still understand what you mean."},
+  {q:"What does 'Try less' tip recommend?",
+   opts:["Give up if it's hard","Don't be hyper-focused; relax to absorb patterns","Study only in the morning","Avoid listening to music"],
+   a:1,expl:"You're more receptive to language patterns when you aren't hyper-focused on learning them."},
+  {q:"Which app is mentioned as making learning 'addictive'?",
+   opts:["Rosetta Stone","Pimsleur","Duolingo","Italki"],
+   a:2,expl:"Duolingo and Babbel 'gamify your learning' and can feel addictive."},
+  {q:"What is the main message of the article?",
+   opts:["Only children can learn languages","It's too late to learn a language as an adult","Adults can learn languages effectively with the right approach","Language learning is impossible without native speakers"],
+   a:2,expl:"The article argues it is NOT too late — adults can learn languages effectively with the right motivation and methods."}
 ];
 
 const quizItemsEl=$('#quizItems');
@@ -1052,180 +1369,11 @@ addEventListener('keydown',e=>{
   if(k==='-')$('#fontMinus').click();
 });
 
-/* Boot */
+/* ============================================================
+   BOOT
+   ============================================================ */
 initQueue();
 updateProgress();
-</script>
-
-<style>
-/* ===== V2 LEARNING WORKSPACE ===== */
-.v2-wrap{max-width:1180px;margin:0 auto 80px;padding:0 24px;font-family:var(--font-sans)}
-.v2-shell{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:clamp(20px,4vw,42px);box-shadow:var(--shadow)}
-.v2-eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:800}
-.v2-title{font:700 clamp(1.8rem,4vw,2.5rem)/1.1 var(--font-serif);margin:8px 0 10px;letter-spacing:-.7px}
-.v2-intro{font-size:14px;color:var(--ink-muted);max-width:720px}
-.v2-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 22px;border-bottom:1px solid var(--rule);padding-bottom:12px}
-.v2-tab,.v2-btn{border:1px solid var(--rule);background:var(--bg);color:var(--ink-soft);border-radius:9px;padding:10px 14px;font:600 13px var(--font-sans);cursor:pointer;transition:.2s}
-.v2-tab.active,.v2-btn.primary{background:var(--accent);color:white;border-color:var(--accent)}
-.v2-tab:hover,.v2-btn:hover{border-color:var(--accent);color:var(--accent)}.v2-tab.active:hover,.v2-btn.primary:hover{color:white}
-.v2-panel{display:none}.v2-panel.active{display:block}
-.v2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.v2-stat{border:1px solid var(--rule);border-radius:10px;padding:16px;background:var(--bg)}
-.v2-stat b{display:block;font:700 1.65rem var(--font-sans);color:var(--accent)}.v2-stat span{font-size:12px;color:var(--ink-muted)}
-.v2-card{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:18px;margin:14px 0}
-.v2-card h3{font:700 1.15rem var(--font-serif);margin-bottom:8px}.v2-muted{font-size:13px;color:var(--ink-muted)}
-.v2-field{width:100%;padding:11px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink);font:14px var(--font-sans);margin:7px 0 12px}
-.v2-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.v2-tag{display:inline-block;border-radius:30px;padding:4px 9px;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:700;margin:3px 4px 3px 0}
-.v2-word{font:700 1.8rem var(--font-serif);margin:4px 0}.v2-definition{font-size:14px;line-height:1.6;color:var(--ink-soft)}
-.v2-feedback{min-height:22px;font-size:13px;margin-top:10px;color:var(--ok)}
-.v2-question{padding:16px 0;border-bottom:1px solid var(--rule)}.v2-question:last-child{border:0}.v2-question p{font-weight:650;margin-bottom:10px}
-.v2-option{display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-size:14px;cursor:pointer}.v2-option input{margin-top:4px;accent-color:var(--accent)}
-.v2-writing{min-height:170px;resize:vertical;line-height:1.6}.v2-meter{height:8px;background:var(--rule);border-radius:30px;overflow:hidden;margin:8px 0}.v2-meter span{display:block;height:100%;background:var(--accent);width:0;transition:.2s}
-.v2-checklist{display:grid;gap:8px;margin:12px 0}.v2-checklist label{font-size:13px;display:flex;gap:8px;align-items:flex-start}.v2-checklist input{accent-color:var(--accent);margin-top:3px}
-.v2-prompt{font:600 1.25rem/1.45 var(--font-serif);padding:18px;background:var(--accent-soft);border-radius:10px;margin:12px 0}
-.v2-note{font-size:12px;color:var(--ink-muted);line-height:1.55;margin-top:12px}
-@media(max-width:640px){.v2-wrap{padding:0 14px}.v2-shell{padding:20px 15px}.v2-tabs{gap:6px}.v2-tab{padding:9px 10px;font-size:12px}}
-</style>
-<section class="v2-wrap" id="learning-v2">
- <div class="v2-shell">
-  <div class="v2-eyebrow">Learning system · Version 2.0</div>
-  <h2 class="v2-title">Turn reading into real English skills.</h2>
-  <p class="v2-intro">A practical workspace built around this article: learn vocabulary in context, review it over time, practise IELTS-style reading, analyse grammar, and produce your own English. Your progress is saved in this browser on this device.</p>
-  <div class="v2-tabs" role="tablist" aria-label="Learning workspace">
-   <button class="v2-tab active" data-v2="dashboard" role="tab" aria-selected="true">Overview</button>
-   <button class="v2-tab" data-v2="smart" role="tab" aria-selected="false">Smart review</button>
-   <button class="v2-tab" data-v2="ielts" role="tab" aria-selected="false">IELTS practice</button>
-   <button class="v2-tab" data-v2="grammar" role="tab" aria-selected="false">Grammar lab</button>
-   <button class="v2-tab" data-v2="writing" role="tab" aria-selected="false">Writing</button>
-   <button class="v2-tab" data-v2="speaking" role="tab" aria-selected="false">Speaking</button>
-  </div>
-  <div class="v2-panel active" id="v2-dashboard">
-   <div class="v2-grid">
-    <div class="v2-stat"><b id="v2-learned">0</b><span>Vocabulary items reviewed</span></div>
-    <div class="v2-stat"><b id="v2-due">0</b><span>Words due for review today</span></div>
-    <div class="v2-stat"><b id="v2-quiz">—</b><span>Latest IELTS practice score</span></div>
-    <div class="v2-stat"><b id="v2-words">0</b><span>Words in your writing draft</span></div>
-   </div>
-   <div class="v2-card"><h3>Suggested study sequence</h3><p class="v2-definition">1. Read one section without translation. 2. Check unfamiliar vocabulary in context. 3. Review due flashcards. 4. Answer the reading questions and explain your evidence. 5. Analyse one sentence. 6. Write or speak using at least three new expressions.</p></div>
-   <p class="v2-note">Progress is stored with localStorage. It stays in this browser and may not transfer to another device or browser. Clearing site data can erase it.</p>
-  </div>
-  <div class="v2-panel" id="v2-smart">
-   <div class="v2-row" style="justify-content:space-between"><div><div class="v2-eyebrow">Spaced repetition</div><h3 class="v2-title" style="font-size:1.7rem">Review what is due</h3></div><span class="v2-tag" id="v2-queue-label">Loading queue</span></div>
-   <div class="v2-card" id="v2-review-card"><div class="v2-muted" id="v2-review-count">Card 0</div><div class="v2-word" id="v2-review-word">Loading…</div><div class="v2-muted" id="v2-review-ipa"></div><div id="v2-review-answer" hidden><p class="v2-definition" id="v2-review-meaning"></p><p class="v2-definition" id="v2-review-example" style="font-style:italic"></p><div id="v2-review-relations"></div></div></div>
-   <div class="v2-row"><button class="v2-btn" id="v2-reveal">Show meaning</button><button class="v2-btn" id="v2-again">Again · 1 day</button><button class="v2-btn" id="v2-hard">Hard · 3 days</button><button class="v2-btn primary" id="v2-good">Good · 7 days</button><button class="v2-btn" id="v2-easy">Easy · 14 days</button></div>
-   <div class="v2-feedback" id="v2-review-feedback" aria-live="polite"></div>
-   <p class="v2-note">Intervals are a simple starter schedule, not a scientifically calibrated estimate of memory. Choose honestly: if you cannot recall a word without looking, select “Again”.</p>
-  </div>
-  <div class="v2-panel" id="v2-ielts">
-   <div class="v2-eyebrow">Reading skills</div><h3 class="v2-title" style="font-size:1.7rem">IELTS-style mini practice</h3>
-   <p class="v2-muted">Questions are based on the supplied article, not official IELTS questions.</p>
-   <div id="v2-questions">
-    <div class="v2-question"><p>1. TRUE / FALSE / NOT GIVEN: The article says that adults can never process new-language sentence structures in a native-like way.</p><label class="v2-option"><input type="radio" name="v2q0" value="T"> TRUE</label><label class="v2-option"><input type="radio" name="v2q0" value="F"> FALSE</label><label class="v2-option"><input type="radio" name="v2q0" value="N"> NOT GIVEN</label></div>
-    <div class="v2-question"><p>2. TRUE / FALSE / NOT GIVEN: The article says children learn partly by listening to people and media around them.</p><label class="v2-option"><input type="radio" name="v2q1" value="T"> TRUE</label><label class="v2-option"><input type="radio" name="v2q1" value="F"> FALSE</label><label class="v2-option"><input type="radio" name="v2q1" value="N"> NOT GIVEN</label></div>
-    <div class="v2-question"><p>3. Choose the best heading for the “Don’t sweat your mistakes” tip.</p><label class="v2-option"><input type="radio" name="v2q2" value="A"> A. Errors can reveal developing understanding</label><label class="v2-option"><input type="radio" name="v2q2" value="B"> B. Memorise every irregular verb first</label><label class="v2-option"><input type="radio" name="v2q2" value="C"> C. Avoid speaking until you are fluent</label></div>
-    <div class="v2-question"><p>4. Complete the phrase from the article: The most successful students are often ______ motivated.</p><input class="v2-field" id="v2q3" placeholder="One word"></div>
-    <div class="v2-question"><p>5. What is the central argument of the article?</p><label class="v2-option"><input type="radio" name="v2q4" value="A"> A. Only children can become bilingual.</label><label class="v2-option"><input type="radio" name="v2q4" value="B"> B. Adults can learn when motivation and methods support them.</label><label class="v2-option"><input type="radio" name="v2q4" value="C"> C. Apps are the only effective learning tools.</label></div>
-   </div>
-   <div class="v2-row"><button class="v2-btn primary" id="v2-check-ielts">Check answers</button><button class="v2-btn" id="v2-reset-ielts">Reset</button></div><div class="v2-feedback" id="v2-ielts-result" aria-live="polite"></div>
-  </div>
-  <div class="v2-panel" id="v2-grammar">
-   <div class="v2-eyebrow">Sentence analysis</div><h3 class="v2-title" style="font-size:1.7rem">Grammar lab</h3>
-   <div class="v2-card"><span class="v2-tag">Complex sentence</span><h3>Although children often misapply these rules, they pick up on the patterns and use them in novel situations.</h3><p class="v2-definition"><b>Although</b> introduces a subordinate concessive clause. The main clause is “they pick up on the patterns and use them in novel situations.”</p><p class="v2-definition"><b>Subject:</b> children / they · <b>Verbs:</b> misapply / pick up / use · <b>Object:</b> these rules / the patterns / them.</p><p class="v2-definition"><b>Meaning:</b> Bolalar bu qoidalarni ko‘pincha noto‘g‘ri qo‘llashsa-da, qoliplarni anglab, ularni yangi vaziyatlarda ishlatadilar.</p></div>
-   <div class="v2-card"><span class="v2-tag">Contrast linker</span><h3>By contrast, adults tend to learn in rigid academic settings.</h3><p class="v2-definition"><b>By contrast</b> = aksincha / taqqoslaganda. It introduces a contrasting idea. It is commonly followed by a comma at the beginning of a sentence.</p></div>
-   <div class="v2-card"><span class="v2-tag">Relative clause</span><h3>Resources that work best for you</h3><p class="v2-definition"><b>that work best for you</b> describes “resources”. It is a defining relative clause: it tells us which resources.</p></div>
-   <p class="v2-note">Try to identify the subject, finite verb, conjunction and clause boundary yourself before reading each explanation.</p>
-  </div>
-  <div class="v2-panel" id="v2-writing">
-   <div class="v2-eyebrow">Writing practice</div><h3 class="v2-title" style="font-size:1.7rem">Write a short response</h3>
-   <div class="v2-card"><h3>Task</h3><p class="v2-definition">Some people believe that adults find it difficult to learn a new language. To what extent do you agree or disagree? Write 120–180 words and use ideas from the article plus your own reasoning.</p><p class="v2-muted">This is a practice prompt, not an official IELTS task.</p></div>
-   <textarea id="v2-writing-text" class="v2-field v2-writing" placeholder="Write your response in English here…"></textarea>
-   <div class="v2-row" style="justify-content:space-between"><span class="v2-muted"><b id="v2-writing-count">0</b> words</span><span class="v2-muted" id="v2-writing-status">Saved locally as you type</span></div><div class="v2-meter"><span id="v2-writing-meter"></span></div>
-   <div class="v2-checklist"><label><input type="checkbox"> I clearly answered the question.</label><label><input type="checkbox"> I included a clear topic sentence.</label><label><input type="checkbox"> I supported my ideas with reasons or examples.</label><label><input type="checkbox"> I used linking words accurately.</label><label><input type="checkbox"> I checked verb tense, articles and subject–verb agreement.</label></div>
-   <button class="v2-btn" id="v2-clear-writing">Clear draft</button><p class="v2-note">The draft is saved only in this browser. No automatic AI grading is performed; use the checklist as a self-review guide.</p>
-  </div>
-  <div class="v2-panel" id="v2-speaking">
-   <div class="v2-eyebrow">Speaking practice</div><h3 class="v2-title" style="font-size:1.7rem">Speak from ideas, not memorised scripts</h3>
-   <div class="v2-card"><div class="v2-muted">PART 1 · Short answer</div><div class="v2-prompt" id="v2-speaking-prompt">Why are you learning English?</div><button class="v2-btn" id="v2-next-prompt">Next prompt</button></div>
-   <div class="v2-card"><h3>Self-evaluation</h3><p class="v2-muted">After speaking aloud, assess your attempt honestly.</p><div class="v2-checklist"><label><input type="checkbox"> I answered the question directly.</label><label><input type="checkbox"> I added a reason or example.</label><label><input type="checkbox"> I spoke in complete sentences.</label><label><input type="checkbox"> I noticed and corrected at least one mistake.</label></div><label class="v2-muted" for="v2-speaking-notes">Words or mistakes to review</label><textarea id="v2-speaking-notes" class="v2-field" rows="3" placeholder="Write brief notes…"></textarea><button class="v2-btn primary" id="v2-save-speaking">Save speaking notes</button><span class="v2-feedback" id="v2-speaking-status" aria-live="polite"></span></div>
-  </div>
- </div>
-</section>
-<script>
-(()=>{
- 'use strict';
- const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
- const KEY='languageReaderV2';
- let state={reviews:{},latestScore:null,writing:'',speakingNotes:''};
- try{state={...state,...JSON.parse(localStorage.getItem(KEY)||'{}')};}catch{}
- const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
- const today=()=>new Date().toISOString().slice(0,10);
- const addDays=(n)=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
- // Fix the original language toggle: English view now displays the actual English article.
- const trEn=$('#tr-en'), mainArticle=$('#top');
- if(trEn&&mainArticle){const clone=mainArticle.cloneNode(true);clone.querySelectorAll('.byline,.source').forEach(n=>n.remove());trEn.innerHTML=clone.innerHTML;}
- // Correct the original TTS button's misleading pause behaviour: pause/resume where supported.
- const speechBtn=$('#speakBtn');
- if(speechBtn&&('speechSynthesis'in window)){
-   speechBtn.onclick=()=>{const synth=window.speechSynthesis;
-     if(synth.speaking&&!synth.paused){synth.pause();speechBtn.classList.add('active');if(typeof toast==='function')toast('Paused');return;}
-     if(synth.paused){synth.resume();speechBtn.classList.add('active');if(typeof toast==='function')toast('Resumed');return;}
-     const text=(mainArticle?.innerText||'').replace(/\s+/g,' ').trim();if(!text)return;
-     const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.9;u.onend=()=>speechBtn.classList.remove('active');u.onerror=()=>speechBtn.classList.remove('active');synth.speak(u);speechBtn.classList.add('active');
-   };
- }
- // Tabs
- $$('.v2-tab').forEach(b=>b.addEventListener('click',()=>{$$('.v2-tab').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-selected',x===b?'true':'false')});$$('.v2-panel').forEach(p=>p.classList.toggle('active',p.id==='v2-'+b.dataset.v2));}));
- // Vocabulary metadata: entries are authored where relations are reliable; otherwise clearly marked.
- const relations={
-  acquire:{syn:['obtain','gain','develop'],ant:['lose','give up'],col:['acquire a skill','acquire knowledge','acquire a language']},
-  proficient:{syn:['skilled','competent','capable'],ant:['unskilled','inexperienced'],col:['proficient in English','highly proficient','become proficient']},
-  immerse:{syn:['involve','engage deeply'],ant:['withdraw','disengage'],col:['immerse yourself in','language immersion','fully immersed']},
-  motivation:{syn:['drive','incentive','enthusiasm'],ant:['discouragement','apathy'],col:['strong motivation','intrinsic motivation','motivation to learn']},
-  profound:{syn:['deep','significant','far-reaching'],ant:['slight','superficial','minor'],col:['profound impact','profound effect','profound change']},
-  conventional:{syn:['traditional','usual','customary'],ant:['unconventional','innovative'],col:['conventional approach','conventional wisdom']},
-  feat:{syn:['achievement','accomplishment','success'],ant:['failure'],col:['remarkable feat','difficult feat','accomplish a feat']},
-  debate:{syn:['discuss','argue','deliberate'],ant:['agree','settle'],col:['heated debate','debate an issue','widely debated']},
-  structure:{syn:['arrangement','framework','organization'],ant:['disorder','chaos'],col:['sentence structure','grammatical structure','complex structure']},
-  instruction:{syn:['teaching','guidance','direction'],ant:['—'],col:['language instruction','clear instructions','follow instructions']},
-  solidify:{syn:['strengthen','reinforce','consolidate'],ant:['weaken','undermine'],col:['solidify understanding','solidify a skill','solidify learning']},
-  reward:{syn:['benefit','advantage','payoff'],ant:['penalty','drawback'],col:['great reward','reap the rewards','rewarding experience']},
-  effort:{syn:['attempt','endeavour','work'],ant:['inaction','laziness'],col:['make an effort','considerable effort','put effort into']},
-  fluent:{syn:['articulate','smooth-speaking'],ant:['hesitant','inarticulate'],col:['fluent speaker','become fluent','fluent in a language']},
-  stress:{syn:['pressure','tension','strain'],ant:['calm','ease'],col:['reduce stress','under stress','stressful situation']},
-  achieve:{syn:['accomplish','attain','reach'],ant:['fail','fall short'],col:['achieve a goal','achieve success','achieve fluency']},
-  attempt:{syn:['try','undertake','endeavour'],ant:['avoid','abandon'],col:['make an attempt','attempt to do','first attempt']},
-  exception:{syn:['special case','exclusion'],ant:['rule','standard case'],col:['with the exception of','make an exception','rare exception']},
-  pattern:{syn:['model','trend','form'],ant:['randomness'],col:['recognise a pattern','language pattern','follow a pattern']},
-  contrast:{syn:['difference','distinction','opposition'],ant:['similarity','resemblance'],col:['by contrast','in contrast to','sharp contrast']},
-  delight:{syn:['pleasure','joy','satisfaction'],ant:['disappointment','displeasure'],col:['take delight in','great delight','to one’s delight']},
-  sustain:{syn:['maintain','continue','support'],ant:['interrupt','undermine'],col:['sustain effort','sustain interest','sustain progress']}
- };
- const words=(typeof VOCAB!=='undefined' && Array.isArray(VOCAB))?VOCAB:[];
- const due=()=>words.map((w,i)=>({w,i,r:state.reviews?.[i]||{due:today(),interval:0,reps:0}})).filter(x=>x.r.due<=today());
- let queue=due(),pos=0,current=null;
- function renderReview(){queue=due();if(!queue.length){$('#v2-review-word').textContent='All caught up!';$('#v2-review-count').textContent='No cards due';$('#v2-queue-label').textContent='0 due';$('#v2-review-ipa').textContent='Come back when your next review is due.';$('#v2-review-answer').hidden=true;['v2-again','v2-hard','v2-good','v2-easy','v2-reveal'].forEach(id=>$('#'+id).disabled=true);return;}
-  ['v2-again','v2-hard','v2-good','v2-easy','v2-reveal'].forEach(id=>$('#'+id).disabled=false);
-  pos=Math.min(pos,queue.length-1);current=queue[pos];$('#v2-review-count').textContent=`Card ${pos+1} of ${queue.length}`;$('#v2-queue-label').textContent=`${queue.length} due`;
-  $('#v2-review-word').textContent=current.w.w;$('#v2-review-ipa').textContent=current.w.ipa+' · '+current.w.lv+' · '+current.w.pos;
-  $('#v2-review-answer').hidden=true;$('#v2-review-meaning').textContent=current.w.uz+' — '+current.w.en;$('#v2-review-example').textContent=current.w.ex+' / '+current.w.exT;
-  const rel=relations[current.w.w.toLowerCase()];$('#v2-review-relations').innerHTML=rel?`<p class="v2-definition"><b>Synonyms:</b> ${rel.syn.join(', ')}</p><p class="v2-definition"><b>Antonyms:</b> ${rel.ant.join(', ')}</p><p class="v2-definition"><b>Collocations:</b> ${rel.col.join(' · ')}</p>`:'<p class="v2-note">Additional synonyms, antonyms and collocations have not yet been verified for this entry. Use a trusted learner dictionary before memorising alternatives.</p>';
- }
- $('#v2-reveal').onclick=()=>$('#v2-review-answer').hidden=false;
- function grade(days,label){if(!current)return;const old=state.reviews[current.i]||{reps:0};state.reviews[current.i]={due:addDays(days),interval:days,reps:(old.reps||0)+1,last:today(),rating:label};save();$('#v2-review-feedback').textContent=`Saved: ${current.w.w} · next review in ${days} day(s).`;pos=0;renderReview();updateDash();}
- $('#v2-again').onclick=()=>grade(1,'again');$('#v2-hard').onclick=()=>grade(3,'hard');$('#v2-good').onclick=()=>grade(7,'good');$('#v2-easy').onclick=()=>grade(14,'easy');
- // IELTS-style question checking
- $('#v2-check-ielts').onclick=()=>{const expected=['F','T','A','intrinsically','B'];const vals=[...Array(3)].map((_,i)=>document.querySelector(`input[name="v2q${i}"]:checked`)?.value||'');vals.push($('#v2q3').value.trim().toLowerCase());vals.push(document.querySelector('input[name="v2q4"]:checked')?.value||'');if(vals.some(v=>!v)){ $('#v2-ielts-result').textContent='Please answer all five questions.';return;}let score=0;expected.forEach((a,i)=>{if(vals[i]===a)score++});state.latestScore=score;save();$('#v2-ielts-result').textContent=`Score: ${score}/5. Review the article and find the exact sentence that supports each answer.`;updateDash();};
- $('#v2-reset-ielts').onclick=()=>{$$('#v2-questions input').forEach(x=>{if(x.type==='radio')x.checked=false;else x.value=''});$('#v2-ielts-result').textContent='';};
- // Writing autosave and word count
- const writing=$('#v2-writing-text');writing.value=state.writing||'';
- function countWords(t){return (t.trim().match(/\S+/g)||[]).length;}
- function updateWriting(){const n=countWords(writing.value);$('#v2-writing-count').textContent=n;$('#v2-writing-meter').style.width=Math.min(100,n/180*100)+'%';state.writing=writing.value;save();updateDash();}
- writing.addEventListener('input',updateWriting);$('#v2-clear-writing').onclick=()=>{if(confirm('Clear your saved writing draft?')){writing.value='';updateWriting();}};updateWriting();
- $('#v2-save-speaking').onclick=()=>{state.speakingNotes=$('#v2-speaking-notes').value;save();$('#v2-speaking-status').textContent='Saved in this browser.';};$('#v2-speaking-notes').value=state.speakingNotes||'';
- const prompts=['Why are you learning English?','What do you find most challenging about learning a language?','Describe a skill you would like to master.','Do you prefer studying alone or with other people? Why?','How can technology help people learn languages?','Describe a time when you learned something through practice.'];let pi=0;$('#v2-next-prompt').onclick=()=>{pi=(pi+1)%prompts.length;$('#v2-speaking-prompt').textContent=prompts[pi];};
- function updateDash(){const reviewed=Object.keys(state.reviews||{}).length;$('#v2-learned').textContent=reviewed;$('#v2-due').textContent=due().length;$('#v2-quiz').textContent=state.latestScore===null?'—':state.latestScore+'/5';$('#v2-words').textContent=countWords(writing.value);}
- updateDash();renderReview();
-})();
 </script>
 
 </body>

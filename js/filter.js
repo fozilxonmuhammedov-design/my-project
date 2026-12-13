@@ -1,10 +1,51 @@
 /* ============================================================
-   FILTER.JS — BARCHA BO'LIMLAR UCHUN QIDIRUV VA FILTRLAR
-   Version: 6.1 — Xavfsiz va kengaytirilgan qidiruv
+   FILTER.JS — BARCHA BO'LIMLAR UCHUN QIDIRUV
+   Version: 7.1 — Tuzilmalar uchun moslashuvchan qidiruv
    ============================================================ */
 
 /* ============================================================
-1. TUZILMALAR FILTRI
+   YORDAMCHI FUNKSIYALAR
+   ============================================================ */
+function _norm(v) {
+  return String(v ?? '').trim().toLowerCase();
+}
+
+/* Tuzilmalar uchun: name, formula ichida qidiradi (contains) */
+function _structMatch(name, formula, query) {
+  if (!query) return true;
+  const n = _norm(name);
+  const f = _norm(formula);
+  return n.includes(query) || f.includes(query);
+}
+
+/* So'zlar uchun: aniq tenglik yoki boshlanish */
+function _vocabMatch(word, query) {
+  if (!query) return true;
+  const w = _norm(word);
+  return w === query || w.startsWith(query);
+}
+
+/* Zamonlar uchun: name yoki uzName ichida */
+function _tenseMatch(name, uzName, query) {
+  if (!query) return true;
+  const n = _norm(name);
+  const u = _norm(uzName);
+  return n.includes(query) || u.includes(query);
+}
+
+/* Fe'llar uchun: base, past, pp aniq yoki boshlanish */
+function _verbMatch(base, past, pp, query) {
+  if (!query) return true;
+  const b = _norm(base);
+  const p = _norm(past);
+  const ppn = _norm(pp);
+  return b === query || b.startsWith(query) ||
+         p === query || p.startsWith(query) ||
+         ppn === query || ppn.startsWith(query);
+}
+
+/* ============================================================
+1. TUZILMALAR FILTRI — name + formula ichida qidiradi
    ============================================================ */
 function filterStructures() {
   const searchInput = document.getElementById('searchInput');
@@ -15,19 +56,19 @@ function filterStructures() {
   if (typeof structures === 'undefined' || !Array.isArray(structures)) return;
   if (typeof renderStructures !== 'function') return;
 
-  const query = searchInput.value.toLowerCase().trim();
+  const query = _norm(searchInput.value);
   const selectedLevel = levelFilter.value;
   const selectedBand = bandFilter.value;
 
   const filtered = structures.filter(s => {
     if (!s) return false;
 
-    const name = String(s.name ?? '').toLowerCase();
-    const formula = String(s.formula ?? '').toLowerCase();
+    const name = s.name ?? '';
+    const formula = s.formula ?? '';
     const level = String(s.level ?? '');
     const band = String(s.ieltsBand ?? '');
 
-    const matchesSearch = !query || name.includes(query) || formula.includes(query);
+    const matchesSearch = _structMatch(name, formula, query);
     const matchesLevel = selectedLevel === 'all' || level === selectedLevel;
     const matchesBand = selectedBand === 'all' || band === selectedBand;
 
@@ -38,7 +79,7 @@ function filterStructures() {
 }
 
 /* ============================================================
-2. SO'ZLAR FILTRI (IPA, ta'rif va teglarni ham qidiradigan qilindi)
+2. SO'ZLAR FILTRI — aniq yoki boshlanish
    ============================================================ */
 function filterVocab() {
   const searchInput = document.getElementById('vocabSearch');
@@ -48,31 +89,16 @@ function filterVocab() {
   if (typeof vocabulary === 'undefined' || !Array.isArray(vocabulary)) return;
   if (typeof renderVocab !== 'function') return;
 
-  const query = searchInput.value.toLowerCase().trim();
+  const query = _norm(searchInput.value);
   const selectedLevel = levelFilter.value;
 
   const filtered = vocabulary.filter(v => {
     if (!v) return false;
 
-    const word = String(v.word ?? '').toLowerCase();
-    const uz = String(v.uz ?? '').toLowerCase();
-    const en = String(v.en ?? '').toLowerCase();
-    const ipa = String(v.ipa ?? '').toLowerCase();
+    const word = v.word ?? '';
     const level = String(v.level ?? '');
-    
-    // Teglar yoki collocations massivi bo'lsa ularni ham qo'shib qidirish
-    const tagsText = Array.isArray(v.tags) ? v.tags.join(' ').toLowerCase() : '';
-    const collText = Array.isArray(v.collocations) ? v.collocations.join(' ').toLowerCase() : '';
 
-    const matchesSearch = 
-      !query || 
-      word.includes(query) || 
-      uz.includes(query) || 
-      en.includes(query) || 
-      ipa.includes(query) ||
-      tagsText.includes(query) ||
-      collText.includes(query);
-
+    const matchesSearch = _vocabMatch(word, query);
     const matchesLevel = selectedLevel === 'all' || level === selectedLevel;
 
     return matchesSearch && matchesLevel;
@@ -82,7 +108,7 @@ function filterVocab() {
 }
 
 /* ============================================================
-3. ZAMONLAR FILTRI
+3. ZAMONLAR FILTRI — name + uzName ichida
    ============================================================ */
 function filterTenses() {
   const searchInput = document.getElementById('tenseSearch');
@@ -92,18 +118,17 @@ function filterTenses() {
   if (typeof tenses === 'undefined' || !Array.isArray(tenses)) return;
   if (typeof renderTenses !== 'function') return;
 
-  const query = searchInput.value.toLowerCase().trim();
+  const query = _norm(searchInput.value);
   const selectedLevel = levelFilter.value;
 
   const filtered = tenses.filter(t => {
     if (!t) return false;
 
-    const name = String(t.name ?? '').toLowerCase();
-    const uzName = String(t.uzName ?? '').toLowerCase();
-    const shortDesc = String(t.shortDesc ?? '').toLowerCase();
+    const name = t.name ?? '';
+    const uzName = t.uzName ?? '';
     const level = String(t.level ?? '');
 
-    const matchesSearch = !query || name.includes(query) || uzName.includes(query) || shortDesc.includes(query);
+    const matchesSearch = _tenseMatch(name, uzName, query);
     const matchesLevel = selectedLevel === 'all' || level === selectedLevel;
 
     return matchesSearch && matchesLevel;
@@ -113,7 +138,7 @@ function filterTenses() {
 }
 
 /* ============================================================
-4. NOTO'G'RI FE'LLAR FILTRI
+4. NOTO'G'RI FE'LLAR FILTRI — base/past/pp aniq yoki boshlanish
    ============================================================ */
 function filterIrregular() {
   const searchInput = document.getElementById('irregularSearch');
@@ -123,36 +148,18 @@ function filterIrregular() {
   if (typeof irregularVerbs === 'undefined' || !Array.isArray(irregularVerbs)) return;
   if (typeof renderIrregular !== 'function') return;
 
-  const query = searchInput.value.toLowerCase().trim();
+  const query = _norm(searchInput.value);
   const selectedLevel = levelFilter.value;
 
   const filtered = irregularVerbs.filter(v => {
     if (!v) return false;
 
-    const base = String(v.base ?? '').toLowerCase();
-    const past = String(v.past ?? '').toLowerCase();
-    const pp = String(v.pastParticiple ?? '').toLowerCase();
-    const uz = String(v.uz ?? '').toLowerCase();
-    const note = String(v.note ?? '').toLowerCase();
-    const mistake = String(v.mistake ?? '').toLowerCase();
-    const ipa = String(v.ipa ?? '').toLowerCase();
+    const base = v.base ?? '';
+    const past = v.past ?? '';
+    const pp = v.pastParticiple ?? '';
     const level = String(v.level ?? '');
 
-    const relatedText = Array.isArray(v.related)
-      ? v.related.map(r => String(r).toLowerCase()).join(' ')
-      : '';
-
-    const matchesSearch =
-      !query ||
-      base.includes(query) ||
-      past.includes(query) ||
-      pp.includes(query) ||
-      uz.includes(query) ||
-      note.includes(query) ||
-      mistake.includes(query) ||
-      ipa.includes(query) ||
-      relatedText.includes(query);
-
+    const matchesSearch = _verbMatch(base, past, pp, query);
     const matchesLevel = selectedLevel === 'all' || level === selectedLevel;
 
     return matchesSearch && matchesLevel;
@@ -200,3 +207,10 @@ function resetAllFilters() {
     renderIrregular(irregularVerbs);
   }
 }
+
+/* Global eksport */
+window.filterStructures = filterStructures;
+window.filterVocab = filterVocab;
+window.filterTenses = filterTenses;
+window.filterIrregular = filterIrregular;
+window.resetAllFilters = resetAllFilters;

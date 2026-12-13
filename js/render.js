@@ -1,6 +1,6 @@
 /* ============================================================
    RENDER — TUZILMALAR, SO'ZLAR, ZAMONLAR, FE'LLAR
-   Version: 9.0 "Ultimate Fix" — inline style olib tashlandi
+   Version: 9.1 — Bo'sh natijada hech narsa chiqmaydi
    ============================================================ */
 
 /* ---------- XSS himoyasi ---------- */
@@ -14,7 +14,7 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
-/* ---------- Level rang — CSS o'zgaruvchilar orqali ---------- */
+/* ---------- Level rang ---------- */
 function getLevelColor(level) {
   const colors = {
     B1: 'var(--level-b1, #0d9488)',
@@ -24,32 +24,18 @@ function getLevelColor(level) {
   return colors[level] || 'var(--primary, #d97706)';
 }
 
-/* ============================================================
-   CHASTOTA CLASS — TO'LIQ MAPPING
-   B1: juda yuqori / yuqori
-   B2: o'rta / past
-   C1: past / juda past
-   ============================================================ */
+/* ---------- Chastota class ---------- */
 function getFreqClass(freq) {
   if (!freq) return 'freq-none';
-
-  // Normalizatsiya: apostroflar, bo'shliqlar, katta-kichik harflar
   const n = String(freq)
     .trim()
     .toLowerCase()
-    .replace(/[‘’ʻʼ`´]/g, "'");  // barcha apostroflarni ASCII ' ga aylantirish
-
-  // B1 — eng ko'p ishlatiladigan
+    .replace(/[‘’ʻʼ`´]/g, "'");
   if (n === 'juda yuqori') return 'freq-very-high';
   if (n === 'yuqori') return 'freq-high';
-
-  // B2 — akademik
   if (n === "o'rta") return 'freq-medium';
   if (n === 'past') return 'freq-low';
-
-  // C1 — noyob
   if (n === 'juda past') return 'freq-very-low';
-
   return 'freq-none';
 }
 
@@ -67,8 +53,9 @@ function renderStructures(list) {
     counter.textContent = `${list.length} ta tuzilma ko'rsatilmoqda (jami ${structures.length})`;
   }
 
+  // BO'SH NATIJA — hech narsa ko'rsatmaymiz
   if (list.length === 0) {
-    grid.innerHTML = '<p class="no-results">Hech narsa topilmadi. Filtrlarni o\'zgartirib ko\'ring.</p>';
+    grid.innerHTML = '';
     return;
   }
 
@@ -119,8 +106,9 @@ function renderVocab(list) {
       `${list.length} ta so'z ko'rsatilmoqda (jami ${vocabulary.length} ta — B1: ${counts.B1}, B2: ${counts.B2}, C1: ${counts.C1})`;
   }
 
+  // BO'SH NATIJA — hech narsa ko'rsatmaymiz
   if (list.length === 0) {
-    grid.innerHTML = '<p class="no-results">Hech narsa topilmadi.</p>';
+    grid.innerHTML = '';
     return;
   }
 
@@ -163,8 +151,9 @@ function renderTenses(list) {
     counter.textContent = `${list.length} ta zamon ko'rsatilmoqda (jami ${tenses.length})`;
   }
 
+  // BO'SH NATIJA — hech narsa ko'rsatmaymiz
   if (list.length === 0) {
-    grid.innerHTML = '<p class="no-results">Hech narsa topilmadi.</p>';
+    grid.innerHTML = '';
     return;
   }
 
@@ -192,7 +181,7 @@ function renderTenses(list) {
 }
 
 /* ============================================================
-   4. NOTO'G'RI FE'LLAR — 150 ta
+   4. NOTO'G'RI FE'LLAR
    ============================================================ */
 function renderIrregular(list) {
   const grid = document.getElementById('irregularGrid');
@@ -210,8 +199,9 @@ function renderIrregular(list) {
       `${list.length} ta fe'l ko'rsatilmoqda (jami ${irregularVerbs.length} ta — B1: ${counts.B1}, B2: ${counts.B2}, C1: ${counts.C1})`;
   }
 
+  // BO'SH NATIJA — hech narsa ko'rsatmaymiz
   if (list.length === 0) {
-    grid.innerHTML = '<p class="no-results">Hech narsa topilmadi. Filtrlarni o\'zgartirib ko\'ring.</p>';
+    grid.innerHTML = '';
     return;
   }
 
@@ -219,9 +209,7 @@ function renderIrregular(list) {
 }
 
 /* ============================================================
-   FE'L KARTASI — to'liq
-   ASOSIY TUZATISH: inline border-left-color OLIB TASHLANDI
-   data-level CSS orqali boshqariladi
+   FE'L KARTASI
    ============================================================ */
 function renderIrregularCard(v) {
   if (!v) return '';

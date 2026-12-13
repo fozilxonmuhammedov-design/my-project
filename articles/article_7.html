@@ -1,119 +1,1094 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="uz" data-theme="dark">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="The mystery of Abracadabra — Advanced vocabulary studio with 12 reading texts, 100+ words, and interactive practice.">
 <title>Abracadabra — Advanced Vocabulary Studio</title>
 <style>
-:root{--bg:#080d18;--panel:#101a2b;--panel2:#142238;--line:#263b58;--text:#edf4ff;--muted:#9fb0c8;--cyan:#65e4dc;--violet:#a99aff;--gold:#f3c979;--green:#7ce0a3;--red:#ff8794}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b3150 0,transparent 38%),radial-gradient(ellipse at 90% 20%,#29234a 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.65 Inter,system-ui,Segoe UI,sans-serif}
-.wrap{max-width:1240px;margin:auto;padding:26px}.hero{padding:64px 0 38px}.eyebrow{color:var(--cyan);letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;font-weight:800}.hero h1{font-size:clamp(2.5rem,7vw,5.6rem);line-height:.98;letter-spacing:-.055em;margin:18px 0 20px;max-width:950px}.hero h1 span{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--gold));background-clip:text;color:transparent}.hero p{max-width:750px;color:var(--muted);font-size:1.08rem}.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.pill{border:1px solid var(--line);background:#ffffff08;padding:6px 11px;border-radius:30px;color:#c7d5e9;font-size:.78rem}
-nav{position:sticky;top:0;z-index:9;background:#080d18eF;backdrop-filter:blur(16px);border-block:1px solid var(--line)}nav .inner{max-width:1240px;margin:auto;padding:9px 26px;display:flex;gap:7px;overflow:auto}nav a{color:var(--muted);text-decoration:none;white-space:nowrap;padding:8px 12px;border-radius:9px;font-size:.84rem}nav a:hover{background:var(--panel2);color:var(--cyan)}
-section{margin:25px 0;scroll-margin-top:76px}.panel{background:linear-gradient(145deg,#111d30ed,#0d1727f2);border:1px solid var(--line);border-radius:20px;padding:clamp(19px,3vw,34px);box-shadow:0 22px 70px #0005}.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:18px}.kicker{color:var(--cyan);font-size:.72rem;letter-spacing:.16em;font-weight:800}.section-head h2{font-size:1.75rem;margin:4px 0}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}.stat{background:#ffffff07;border:1px solid var(--line);border-radius:14px;padding:14px}.stat b{display:block;font-size:1.6rem;color:var(--cyan)}.stat span{font-size:.75rem;color:var(--muted)}.bar{height:8px;background:#25344b;border-radius:20px;overflow:hidden;margin:12px 0 20px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .25s}
-.tools{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}.field,select{background:#0b1422;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px 13px;min-width:0}.tools input{flex:1;min-width:220px}.btn{border:1px solid var(--line);background:#182941;color:var(--text);padding:10px 14px;border-radius:11px;cursor:pointer;font-weight:650}.btn:hover{border-color:var(--cyan);color:var(--cyan)}.btn.primary{background:linear-gradient(100deg,#176b72,#554b94);border:0}.btn.active{border-color:var(--cyan);color:var(--cyan);background:#65e4dc15}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.word{border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#16253b,#101a2b);padding:17px;display:flex;flex-direction:column;min-height:290px;transition:.2s}.word:hover{transform:translateY(-3px);border-color:#577c9e;box-shadow:0 12px 30px #0003}.word.known{border-color:#387a62;background:linear-gradient(145deg,#15352f,#101a2b)}.word-top{display:flex;justify-content:space-between;align-items:start;gap:8px}.word h3{font-size:1.25rem;line-height:1.2;margin:0}.level{font-size:.67rem;color:var(--gold);border:1px solid #7e6638;border-radius:20px;padding:3px 8px;white-space:nowrap}.ipa{color:var(--cyan);font-size:.87rem;margin:7px 0}.meaning{font-size:1rem;font-weight:750;margin:2px 0 7px}.definition{color:#c0cde0;font-size:.86rem;margin:0 0 10px}.meta{font-size:.8rem;color:var(--muted);margin:5px 0}.meta b{color:#dce8f8}.example{border-left:2px solid var(--violet);padding:7px 10px;margin:9px 0;background:#ffffff06;border-radius:0 8px 8px 0;font-size:.83rem}.example em{color:#e3dfff}.word-actions{display:flex;gap:7px;margin-top:auto;padding-top:12px}.word-actions button{flex:1;font-size:.76rem;padding:8px 7px}.empty{padding:25px;color:var(--muted);text-align:center;border:1px dashed var(--line);border-radius:12px;grid-column:1/-1}
-.reading p{color:#d0dced}.reading h3{color:var(--cyan);margin:22px 0 4px}.translation{display:none;border-left:2px solid var(--gold);padding:10px 15px;background:#f3c9790b;color:#e5d6b5;border-radius:0 10px 10px 0}.task{padding:16px;border:1px solid var(--line);border-radius:13px;margin:12px 0;background:#ffffff05}.task h3{margin:0 0 8px;color:var(--violet)}.question{padding:15px 0;border-bottom:1px solid var(--line)}.options{display:grid;gap:8px;margin-top:10px}.options button{text-align:left}.correct{border-color:var(--green)!important;background:#7ce0a315!important}.wrong{border-color:var(--red)!important;background:#ff879415!important}textarea{width:100%;min-height:150px;resize:vertical}.small{font-size:.8rem;color:var(--muted)}.notice{padding:13px 15px;border:1px solid #7e6638;background:#f3c9790d;border-radius:12px;color:#e8d5ac}.footer{text-align:center;color:var(--muted);padding:38px 0 55px;font-size:.8rem}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.wrap{padding:15px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero{padding-top:40px}}
-</style></head><body>
-<header class="wrap hero"><div class="eyebrow">Language intelligence · Vocabulary collection 02</div>
-<h1>The mystery of <span>ABRACADABRA</span></h1>
-<p>Deep vocabulary training based on the article’s historical themes: ancient medicine, written charms, competing etymologies, supernatural beliefs and the rise of stage magic.</p>
-<div class="pills"><span class="pill">B1–C2 vocabulary focus</span><span class="pill">One word = one card</span><span class="pill">IPA + Uzbek + synonyms</span><span class="pill">Active recall system</span></div></header>
-<nav><div class="inner"><a href="#overview">Overview</a><a href="#reading">Reading</a><a href="#vocabulary">Vocabulary cards</a><a href="#grammar">Grammar</a><a href="#quiz">Quiz</a><a href="#writing">Writing</a><a href="#speaking">Speaking</a></div></nav>
+:root{
+  --bg:#080d18;--panel:#101a2b;--panel2:#142238;--line:#263b58;
+  --text:#edf4ff;--muted:#9fb0c8;--cyan:#65e4dc;--violet:#a99aff;
+  --gold:#f3c979;--green:#7ce0a3;--red:#ff8794;
+  --fs-base:15px;
+}
+[data-theme="light"]{
+  --bg:#f4f1ec;--panel:#ffffff;--panel2:#eef1f5;--line:#dde3ec;
+  --text:#16221f;--muted:#5a7068;--cyan:#0d8a6c;--violet:#7b4dd6;
+  --gold:#b8892e;--green:#1e7d4f;--red:#b83227;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:radial-gradient(ellipse at 15% 0%,#1b3150 0,transparent 38%),
+    radial-gradient(ellipse at 90% 20%,#29234a 0,transparent 34%),var(--bg);
+  color:var(--text);font:var(--fs-base)/1.65 Inter,system-ui,Segoe UI,sans-serif;
+  transition:background .3s,color .3s;
+}
+[data-theme="light"] body{
+  background:radial-gradient(ellipse at 15% 0%,#e6f4ec 0,transparent 38%),
+    radial-gradient(ellipse at 90% 20%,#e8e8f5 0,transparent 34%),var(--bg);
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+
+/* Toolbar */
+#toolbar{position:fixed;top:18px;right:18px;z-index:900;display:flex;gap:8px;
+  align-items:center;background:var(--panel);border:1px solid var(--line);
+  padding:6px;border-radius:50px;box-shadow:0 8px 25px #0005}
+.tb-btn{width:38px;height:38px;border:none;border-radius:50%;background:transparent;
+  color:var(--muted);cursor:pointer;display:grid;place-items:center;font-size:17px;
+  transition:all .2s}
+.tb-btn:hover{background:var(--panel2);color:var(--cyan)}
+.tb-btn.active{background:var(--cyan);color:var(--bg)}
+.font-ctrl{display:flex;gap:2px;padding:0 6px;border-left:1px solid var(--line);
+  border-right:1px solid var(--line);margin:0 2px}
+.font-ctrl button{background:transparent;border:none;color:var(--muted);
+  cursor:pointer;font-weight:600;width:30px;height:38px;border-radius:6px;
+  font-size:13px;transition:all .2s}
+.font-ctrl button:hover{color:var(--cyan);background:var(--panel2)}
+
+/* Progress bar */
+#progressBar{position:fixed;top:0;left:0;height:3px;width:0%;z-index:1000;
+  background:linear-gradient(90deg,var(--cyan),var(--violet),var(--gold));
+  transition:width .1s linear;box-shadow:0 0 10px var(--cyan)}
+
+/* Wrap */
+.wrap{max-width:1240px;margin:auto;padding:26px}
+
+/* Hero */
+.hero{padding:64px 0 38px}
+.eyebrow{color:var(--cyan);letter-spacing:.2em;text-transform:uppercase;
+  font-size:.72rem;font-weight:800}
+.hero h1{font-size:clamp(2.5rem,7vw,5.6rem);line-height:.98;letter-spacing:-.055em;
+  margin:18px 0 20px;max-width:950px}
+.hero h1 span{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--gold));
+  background-clip:text;color:transparent;-webkit-background-clip:text}
+.hero p{max-width:750px;color:var(--muted);font-size:1.08rem}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.pill{border:1px solid var(--line);background:#ffffff08;padding:6px 11px;
+  border-radius:30px;color:#c7d5e9;font-size:.78rem}
+[data-theme="light"] .pill{color:var(--muted);background:#00000006}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(16px);border-block:1px solid var(--line)}
+nav .inner{max-width:1240px;margin:auto;padding:9px 26px;display:flex;
+  gap:7px;overflow:auto}
+nav a{color:var(--muted);text-decoration:none;white-space:nowrap;
+  padding:8px 12px;border-radius:9px;font-size:.84rem;transition:all .2s}
+nav a:hover{background:var(--panel2);color:var(--cyan)}
+
+/* Sections */
+section{margin:25px 0;scroll-margin-top:76px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;
+  padding:clamp(19px,3vw,34px);box-shadow:0 22px 70px #0005}
+[data-theme="light"] .panel{box-shadow:0 22px 70px rgba(40,30,20,.06)}
+.section-head{display:flex;align-items:end;justify-content:space-between;
+  gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.kicker{color:var(--cyan);font-size:.72rem;letter-spacing:.16em;font-weight:800}
+.section-head h2{font-size:1.75rem;margin:4px 0}
+.muted{color:var(--muted)}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
+.stat{background:#ffffff07;border:1px solid var(--line);border-radius:14px;padding:14px}
+[data-theme="light"] .stat{background:#00000004}
+.stat b{display:block;font-size:1.6rem;color:var(--cyan)}
+.stat span{font-size:.75rem;color:var(--muted)}
+
+/* Progress bar (small) */
+.bar{height:8px;background:#25344b;border-radius:20px;overflow:hidden;margin:12px 0 20px}
+[data-theme="light"] .bar{background:#dde3ec}
+.bar i{display:block;height:100%;width:0;
+  background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .25s}
+
+/* Tools */
+.tools{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
+.field,select{background:var(--bg);color:var(--text);border:1px solid var(--line);
+  border-radius:11px;padding:11px 13px;min-width:0}
+.tools input{flex:1;min-width:220px}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);
+  padding:10px 14px;border-radius:11px;cursor:pointer;font-weight:650;transition:all .2s}
+.btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn.primary{background:linear-gradient(100deg,#176b72,#554b94);border:0;color:#fff}
+.btn.active{border-color:var(--cyan);color:var(--cyan);background:#65e4dc15}
+
+/* Grid */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+
+/* Word card */
+.word{border:1px solid var(--line);border-radius:16px;
+  background:linear-gradient(145deg,var(--panel2),var(--panel));
+  padding:17px;display:flex;flex-direction:column;min-height:290px;transition:.2s}
+[data-theme="light"] .word{background:var(--panel2)}
+.word:hover{transform:translateY(-3px);border-color:#577c9e;box-shadow:0 12px 30px #0003}
+.word.known{border-color:#387a62;background:linear-gradient(145deg,#15352f,var(--panel))}
+[data-theme="light"] .word.known{background:#e6f4ec}
+.word-top{display:flex;justify-content:space-between;align-items:start;gap:8px}
+.word h3{font-size:1.25rem;line-height:1.2;margin:0}
+.level{font-size:.67rem;color:var(--gold);border:1px solid #7e6638;
+  border-radius:20px;padding:3px 8px;white-space:nowrap}
+.ipa{color:var(--cyan);font-size:.87rem;margin:7px 0}
+.meaning{font-size:1rem;font-weight:750;margin:2px 0 7px}
+.definition{color:#c0cde0;font-size:.86rem;margin:0 0 10px}
+[data-theme="light"] .definition{color:var(--muted)}
+.meta{font-size:.8rem;color:var(--muted);margin:5px 0}
+.meta b{color:#dce8f8}
+[data-theme="light"] .meta b{color:var(--text)}
+.example{border-left:2px solid var(--violet);padding:7px 10px;margin:9px 0;
+  background:#ffffff06;border-radius:0 8px 8px 0;font-size:.83rem}
+[data-theme="light"] .example{background:#00000004}
+.example em{color:#e3dfff}
+[data-theme="light"] .example em{color:var(--violet)}
+.word-actions{display:flex;gap:7px;margin-top:auto;padding-top:12px}
+.word-actions button{flex:1;font-size:.76rem;padding:8px 7px}
+.empty{padding:25px;color:var(--muted);text-align:center;border:1px dashed var(--line);
+  border-radius:12px;grid-column:1/-1}
+
+/* Reading */
+.reading p{color:#d0dced}
+[data-theme="light"] .reading p{color:#2d3748}
+.reading h3{color:var(--cyan);margin:22px 0 4px}
+.translation{display:none;border-left:2px solid var(--gold);padding:10px 15px;
+  background:#f3c9790b;color:#e5d6b5;border-radius:0 10px 10px 0}
+[data-theme="light"] .translation{color:var(--muted);background:#fff8e6}
+
+/* Task */
+.task{padding:16px;border:1px solid var(--line);border-radius:13px;
+  margin:12px 0;background:#ffffff05}
+[data-theme="light"] .task{background:#00000004}
+.task h3{margin:0 0 8px;color:var(--violet)}
+
+/* Question */
+.question{padding:15px 0;border-bottom:1px solid var(--line)}
+.question:last-child{border:0}
+.options{display:grid;gap:8px;margin-top:10px}
+.options button{text-align:left}
+.correct{border-color:var(--green)!important;background:#7ce0a315!important;color:#fff!important}
+.wrong{border-color:var(--red)!important;background:#ff879415!important;color:#fff!important}
+
+/* Textarea */
+textarea{width:100%;min-height:150px;resize:vertical}
+.small{font-size:.8rem;color:var(--muted)}
+
+/* Notice */
+.notice{padding:13px 15px;border:1px solid #7e6638;background:#f3c9790d;
+  border-radius:12px;color:#e8d5ac;margin:10px 0}
+[data-theme="light"] .notice{color:#8a6914;background:#fff8e6}
+
+/* Footer */
+.footer{text-align:center;color:var(--muted);padding:38px 0 55px;font-size:.8rem}
+
+/* Reading card (for 12 texts) */
+.reading-card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;
+  padding:28px;margin-bottom:20px;transition:all .25s}
+.reading-card:hover{border-color:var(--cyan);box-shadow:0 8px 30px rgba(0,0,0,.15)}
+.reading-head{display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.reading-title{font-size:1.3rem;font-weight:700;color:var(--cyan)}
+.reading-badge{font-size:.72rem;padding:3px 12px;border-radius:50px;
+  background:linear-gradient(135deg,var(--cyan),var(--violet));color:var(--bg);font-weight:700}
+.reading-body{line-height:1.9;color:var(--text);text-align:justify;
+  margin-bottom:14px;font-size:1rem}
+.reading-trans{display:none;margin-top:14px;padding:16px;border-radius:10px;
+  background:rgba(101,228,220,.08);border-left:3px solid var(--cyan);
+  color:var(--muted);line-height:1.8;font-size:.95rem;text-align:justify}
+.reading-trans.show{display:block;animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.reading-vocab-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.reading-vocab-tag{font-size:.72rem;padding:3px 10px;border-radius:50px;
+  background:rgba(101,228,220,.12);color:var(--cyan);border:1px solid rgba(101,228,220,.3)}
+.reading-toggle-btn{padding:8px 18px;border-radius:50px;border:1px solid var(--line);
+  background:var(--panel);color:var(--text);font-size:.82rem;font-weight:600;transition:all .2s}
+.reading-toggle-btn:hover{background:var(--cyan);color:var(--bg);border-color:var(--cyan)}
+.reading-q-area{margin-top:18px;padding-top:18px;border-top:1px dashed var(--line)}
+.reading-q-item{margin-bottom:14px}
+.reading-q-q{font-weight:600;margin-bottom:8px;font-size:.95rem}
+.reading-q-opts{display:flex;flex-direction:column;gap:6px}
+.reading-q-opt{padding:9px 14px;border-radius:8px;border:1px solid var(--line);
+  background:#ffffff06;color:var(--text);font-size:.9rem;cursor:pointer;transition:all .2s}
+[data-theme="light"] .reading-q-opt{background:#00000004}
+.reading-q-opt:hover{background:rgba(101,228,220,.1);border-color:var(--cyan)}
+.reading-q-opt.correct{background:#17432e;border-color:var(--green);color:#fff}
+.reading-q-opt.wrong{background:#48252c;border-color:var(--red);color:#fff}
+.reading-q-opt.answered{pointer-events:none}
+
+.rm-head{text-align:center;margin-bottom:32px}
+.rm-title{font-size:2rem;font-weight:700;margin-bottom:8px}
+.rm-sub{color:var(--muted);max-width:640px;margin:0 auto;font-size:.95rem}
+
+/* Flashcard */
+.flashcard{perspective:1600px;height:280px;margin:20px 0}
+.flashcard-inner{position:relative;width:100%;height:100%;
+  transition:transform .7s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d;cursor:pointer}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:16px;padding:32px;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;border:1px solid var(--line);text-align:center}
+.fc-front{background:linear-gradient(135deg,var(--panel2),var(--panel))}
+.fc-back{background:linear-gradient(135deg,#176b72,#554b94);color:#fff;
+  transform:rotateY(180deg)}
+.fc-word{font-size:2.5rem;font-weight:800;color:var(--cyan);margin-bottom:10px;letter-spacing:-.5px}
+.fc-back .fc-word{color:#fff}
+.fc-ipa{color:var(--gold);font-size:1rem;margin-bottom:16px}
+.fc-meaning{font-size:1.4rem;font-weight:700;margin-bottom:10px}
+.fc-def{font-size:.95rem;color:var(--muted);margin-bottom:8px}
+.fc-back .fc-def{color:rgba(255,255,255,.85)}
+.fc-hint{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-top:auto}
+.fc-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:15px 0}
+.fc-meta{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-bottom:12px}
+
+/* Toast */
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120%);
+  background:var(--text);color:var(--bg);padding:12px 22px;border-radius:50px;
+  font-size:.88rem;font-weight:600;z-index:1100;
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+  display:flex;align-items:center;gap:8px;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+#toast.show{transform:translate(-50%,0)}
+
+/* Mobile */
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+  .wrap{padding:15px}
+  .grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .hero{padding-top:40px}
+  .reading-card{padding:20px}
+  .reading-title{font-size:1.15rem}
+  .flashcard{height:250px}
+  .fc-face{padding:20px}
+  .fc-word{font-size:1.8rem}
+}
+</style>
+</head>
+<body>
+
+<div id="progressBar"></div>
+
+<nav id="toolbar" aria-label="Reading controls">
+  <button class="tb-btn" id="themeBtn" title="Theme">🌙</button>
+  <div class="font-ctrl">
+    <button id="fontMinus" title="Smaller">A−</button>
+    <button id="fontPlus" title="Larger">A+</button>
+  </div>
+  <button class="tb-btn" id="speakBtn" title="Listen">🔊</button>
+  <button class="tb-btn" id="printBtn" title="Print">🖨️</button>
+</nav>
+
+<header class="wrap hero">
+  <div class="eyebrow">Language intelligence · Vocabulary collection 02</div>
+  <h1>The mystery of <span>ABRACADABRA</span></h1>
+  <p>Deep vocabulary training based on the article's historical themes: ancient medicine, written charms, competing etymologies, supernatural beliefs and the rise of stage magic.</p>
+  <div class="pills">
+    <span class="pill">B1–C2 vocabulary focus</span>
+    <span class="pill">100+ word cards</span>
+    <span class="pill">12 reading texts</span>
+    <span class="pill">Active recall system</span>
+  </div>
+</header>
+
+<nav>
+  <div class="inner">
+    <a href="#overview">Overview</a>
+    <a href="#reading">Reading</a>
+    <a href="#reading-master">12 Texts</a>
+    <a href="#vocabulary">Vocabulary cards</a>
+    <a href="#flashcard">Flashcard</a>
+    <a href="#grammar">Grammar</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#writing">Writing</a>
+    <a href="#speaking">Speaking</a>
+  </div>
+</nav>
+
 <main class="wrap">
-<section id="overview" class="panel"><div class="section-head"><div><div class="kicker">YOUR LEARNING DASHBOARD</div><h2>Vocabulary command centre</h2><div class="muted">A2 darajasidagi oddiy so‘zlar kiritilmadi. Tanlov B1 va undan yuqori darajadagi muhim birliklarga qaratilgan.</div></div></div>
-<div class="stats"><div class="stat"><b id="total">0</b><span>Vocabulary cards</span></div><div class="stat"><b id="known">0</b><span>Mastered</span></div><div class="stat"><b id="review">0</b><span>To review</span></div><div class="stat"><b id="percent">0%</b><span>Progress</span></div></div><div class="bar"><i id="progress"></i></div><div class="notice">Muhim: oldingi ko‘rinishda mavjud bo‘lgan maqola matni qisqartirilgan qayta bayon edi. Shu sababli quyidagi ro‘yxat aynan o‘sha ko‘rinadigan maqola mazmunidan tuzilgan kengaytirilgan B1+ lug‘at to‘plamidir; asl maqoladagi ko‘rinmayotgan so‘zlar haqida to‘liq qamrov da’vo qilinmaydi.</div></section>
-<section id="reading" class="panel reading"><div class="section-head"><div><div class="kicker">01 / READING ROOM</div><h2>Article-based reading</h2></div><button class="btn" id="toggleUz">O‘zbekcha mazmunni ko‘rsatish</button></div>
-<h3>An ancient written charm</h3><p>The word <i>abracadabra</i> has a long and uncertain history. One of its earliest recorded appearances is associated with a second-century medical text attributed to Quintus Serenus Sammonicus. The text describes a written charm that people believed could relieve fever. The word was arranged in a triangular pattern, with one letter disappearing from each successive line.</p><div class="translation">“Abrakadabra” so‘zining uzoq va aniq bo‘lmagan tarixi bor. Uning eng qadimgi yozma uchrashuvlaridan biri Kvint Seren Sammonikka nisbat beriladigan II asr tibbiy matni bilan bog‘liq. Unda odamlar isitmani yengillashtirishi mumkin deb ishongan yozma tumor tasvirlangan. So‘z uchburchak shaklida joylashtirilib, har bir keyingi qatorda bittadan harf kamaytirib borilgan.</div>
-<h3>Competing explanations</h3><p>Researchers have identified similar word patterns in several ancient manuscripts. Proposed explanations connect the term with Egyptian, Coptic, Hebrew or Aramaic language traditions. Nevertheless, no single etymology has been universally accepted. The uncertainty surrounding its origin has contributed to the word’s enduring fascination.</p><div class="translation">Tadqiqotchilar bir nechta qadimiy qo‘lyozmalarda o‘xshash so‘z shakllarini aniqlashgan. Taklif etilgan izohlar bu atamani Misr, kopt, ibroniy yoki oromiy til an’analari bilan bog‘laydi. Shunga qaramay, uning kelib chiqishi bo‘yicha yagona izoh umumiy tarzda qabul qilinmagan. Kelib chiqishidagi noaniqlik so‘zga bo‘lgan uzoq davom etuvchi qiziqishni kuchaytirgan.</div>
-<h3>From remedy to performance</h3><p>For centuries, variations of the word appeared in charms intended to ward off illness or harmful forces. As medical knowledge advanced, its supposed therapeutic function gradually receded. By the nineteenth century, the expression had become increasingly associated with stage performers, illusion and theatrical mystery.</p><div class="translation">Asrlar davomida bu so‘zning turli shakllari kasallik yoki zararli kuchlarni daf etishga mo‘ljallangan tumorlar tarkibida uchragan. Tibbiy bilimlar rivojlangani sari uning taxmin qilingan davolovchi vazifasi asta-sekin chekingan. XIX asrga kelib, bu ibora sahna ijrochilari, illyuziya va teatr sir-sinoati bilan tobora ko‘proq bog‘lana boshlagan.</div>
-</section>
-<section id="vocabulary" class="panel"><div class="section-head"><div><div class="kicker">02 / HIGH-VALUE WORD BANK</div><h2>Every word gets its own card</h2><div class="muted">Search, filter, listen, then mark each word as mastered or review.</div></div></div>
-<div class="tools"><input class="field" id="search" placeholder="Search word, Uzbek meaning, synonym..."><select id="level"><option value="all">All levels</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select><select id="status"><option value="all">All cards</option><option value="review">To review</option><option value="known">Mastered</option></select><button class="btn" id="shuffle">Shuffle cards</button></div><div id="cards" class="grid"></div></section>
-<section id="grammar" class="panel"><div class="kicker">03 / GRAMMAR LAB</div><h2>Academic structures from the topic</h2>
-<div class="task"><h3>1. Be attributed to + noun</h3><p><b>The text is attributed to a second-century writer.</b></p><p class="muted">Matn II asr yozuvchisiga nisbat beriladi. Tarixiy manbaning muallifi aniq bo‘lmaganda ishlatiladi.</p></div>
-<div class="task"><h3>2. Be associated with + noun</h3><p><b>The expression became associated with stage magic.</b></p><p class="muted">Bu ibora sahna sehr-jodusi bilan bog‘lana boshladi. “Biror narsa bilan aloqador bo‘lmoq” ma’nosida.</p></div>
-<div class="task"><h3>3. Be believed to have + past participle</h3><p><b>The charm was believed to have protected its owner.</b></p><p class="muted">Tumor egasini himoya qilgan deb ishonilgan. O‘tmishdagi ishonchni ifodalaydi.</p></div>
-<div class="task"><h3>4. As + subject + verb, subject + verb</h3><p><b>As medical knowledge advanced, the charm lost its supposed function.</b></p><p class="muted">Tibbiy bilimlar rivojlangani sari tumor taxmin qilingan vazifasini yo‘qotdi.</p></div>
-<div class="task"><h3>5. No single ... has been universally accepted</h3><p><b>No single explanation has been universally accepted.</b></p><p class="muted">Hech bir izoh hamma tomonidan birdek qabul qilinmagan. Present Perfect Passive.</p></div>
-<div class="task"><h3>6. Intended to + verb</h3><p><b>The charm was intended to ward off illness.</b></p><p class="muted">Tumor kasallikni daf etish uchun mo‘ljallangan edi.</p></div>
-</section>
-<section id="quiz" class="panel"><div class="kicker">04 / COMPREHENSION CHECK</div><h2>Test your understanding</h2><div id="questions"></div><div class="tools"><button class="btn primary" id="check">Check answers</button><button class="btn" id="reset">Try again</button></div><div id="result" class="notice" hidden></div></section>
-<section id="writing" class="panel"><div class="kicker">05 / WRITING STUDIO</div><h2>Use the new vocabulary</h2><div class="task"><b>Task:</b> Explain how the meaning and public image of “abracadabra” changed over time. Include at least five vocabulary words from the cards. (100–140 words)</div><textarea class="field" id="draft" placeholder="The historical development of the word..."></textarea><div class="tools"><button class="btn" id="count">Count words</button><button class="btn" id="save">Save draft on this device</button></div><div class="small" id="wordcount">Target: 100–140 words.</div></section>
-<section id="speaking" class="panel"><div class="kicker">06 / SPEAKING ROOM</div><h2>Explain, compare, evaluate</h2><div class="task"><b>Part 1</b><p>Why are people interested in mysterious words and ancient traditions?</p></div><div class="task"><b>Part 2</b><p>Describe a historical belief that you find fascinating. Explain its background, purpose and influence.</p></div><div class="task"><b>Part 3</b><p>1. How has scientific progress changed traditional beliefs?</p><p>2. Why do performers still use mystery and illusion?</p><p>3. Should historical claims always be supported by written evidence?</p></div></section>
-<footer class="footer">ABRACADABRA · ADVANCED VOCABULARY STUDIO · STUDY WITH PRECISION</footer></main>
+
+  <!-- ===== OVERVIEW ===== -->
+  <section id="overview" class="panel">
+    <div class="section-head">
+      <div>
+        <div class="kicker">YOUR LEARNING DASHBOARD</div>
+        <h2>Vocabulary command centre</h2>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="total">0</b><span>Vocabulary cards</span></div>
+      <div class="stat"><b id="known">0</b><span>Mastered</span></div>
+      <div class="stat"><b id="review">0</b><span>To review</span></div>
+      <div class="stat"><b id="percent">0%</b><span>Progress</span></div>
+    </div>
+    <div class="bar"><i id="progress"></i></div>
+    <div class="notice">
+      <b>Study Plan:</b> Read each text carefully → Review vocabulary cards → Flip flashcards for active recall → Complete grammar exercises → Test yourself with the quiz → Practice writing and speaking.
+    </div>
+  </section>
+
+  <!-- ===== READING ROOM ===== -->
+  <section id="reading" class="panel reading">
+    <div class="section-head">
+      <div>
+        <div class="kicker">01 / READING ROOM</div>
+        <h2>Article-based reading</h2>
+      </div>
+      <button class="btn" id="toggleUz">O'zbekcha mazmunni ko'rsatish</button>
+    </div>
+
+    <h3>An ancient written charm</h3>
+    <p>The word <i>abracadabra</i> has a long and uncertain history. One of its earliest recorded appearances is associated with a second-century medical text attributed to Quintus Serenus Sammonicus. The text describes a written charm that people believed could relieve fever. The word was arranged in a triangular pattern, with one letter disappearing from each successive line.</p>
+    <div class="translation">"Abrakadabra" so'zining uzoq va aniq bo'lmagan tarixi bor. Uning eng qadimgi yozma uchrashuvlaridan biri Kvint Seren Sammonikka nisbat beriladigan II asr tibbiy matni bilan bog'liq. Unda odamlar isitmani yengillashtirishi mumkin deb ishongan yozma tumor tasvirlangan. So'z uchburchak shaklida joylashtirilib, har bir keyingi qatorda bittadan harf kamaytirib borilgan.</div>
+
+    <h3>Competing explanations</h3>
+    <p>Researchers have identified similar word patterns in several ancient manuscripts. Proposed explanations connect the term with Egyptian, Coptic, Hebrew or Aramaic language traditions. Nevertheless, no single etymology has been universally accepted. The uncertainty surrounding its origin has contributed to the word's enduring fascination.</p>
+    <div class="translation">Tadqiqotchilar bir nechta qadimiy qo'lyozmalarda o'xshash so'z shakllarini aniqlashgan. Taklif etilgan izohlar bu atamani Misr, kopt, ibroniy yoki oromiy til an'analari bilan bog'laydi. Shunga qaramay, uning kelib chiqishi bo'yicha yagona izoh umumiy tarzda qabul qilinmagan. Kelib chiqishidagi noaniqlik so'zga bo'lgan uzoq davom etuvchi qiziqishni kuchaytirgan.</div>
+
+    <h3>From remedy to performance</h3>
+    <p>For centuries, variations of the word appeared in charms intended to ward off illness or harmful forces. As medical knowledge advanced, its supposed therapeutic function gradually receded. By the nineteenth century, the expression had become increasingly associated with stage performers, illusion and theatrical mystery.</p>
+    <div class="translation">Asrlar davomida bu so'zning turli shakllari kasallik yoki zararli kuchlarni daf etishga mo'ljallangan tumorlar tarkibida uchragan. Tibbiy bilimlar rivojlangani sari uning taxmin qilingan davolovchi vazifasi asta-sekin chekingan. XIX asrga kelib, bu ibora sahna ijrochilari, illyuziya va teatr sir-sinoati bilan tobora ko'proq bog'lana boshlagan.</div>
+  </section>
+
+  <!-- ===== 12 READING TEXTS ===== -->
+  <section id="reading-master" class="panel">
+    <div class="rm-head">
+      <div class="kicker" style="margin-bottom:8px;">READING MASTER</div>
+      <h2 class="rm-title">📖 12 Texts on Abracadabra &amp; Mystery</h2>
+      <p class="rm-sub">Explore the history of magic words, ancient medicine, and cultural beliefs through 12 carefully written articles. Each text includes translation and comprehension questions.</p>
+    </div>
+    <div id="readingContainer"></div>
+  </section>
+
+  <!-- ===== VOCABULARY CARDS ===== -->
+  <section id="vocabulary" class="panel">
+    <div class="section-head">
+      <div>
+        <div class="kicker">02 / HIGH-VALUE WORD BANK</div>
+        <h2>Every word gets its own card</h2>
+        <div class="muted">Search, filter, listen, then mark each word as mastered or review.</div>
+      </div>
+    </div>
+    <div class="tools">
+      <input class="field" id="search" placeholder="Search word, Uzbek meaning, synonym...">
+      <select id="level">
+        <option value="all">All levels</option>
+        <option>B1</option><option>B2</option><option>C1</option><option>C2</option>
+      </select>
+      <select id="status">
+        <option value="all">All cards</option>
+        <option value="review">To review</option>
+        <option value="known">Mastered</option>
+      </select>
+      <button class="btn" id="shuffle">Shuffle cards</button>
+    </div>
+    <div id="cards" class="grid"></div>
+  </section>
+
+  <!-- ===== FLASHCARD ===== -->
+  <section id="flashcard" class="panel">
+    <div class="section-head">
+      <div>
+        <div class="kicker">03 / ACTIVE RECALL</div>
+        <h2>Flashcard Practice</h2>
+        <div class="muted">Click the card to flip between English and Uzbek.</div>
+      </div>
+    </div>
+    <div class="fc-meta">
+      <span>Card <b id="fcIndex">1</b> of <span id="fcTotal">0</span></span>
+      <span id="fcLevelBadge">—</span>
+    </div>
+    <div class="flashcard" id="flashcard" tabindex="0" role="button">
+      <div class="flashcard-inner">
+        <div class="fc-face fc-front">
+          <div class="fc-word" id="fcWord">—</div>
+          <div class="fc-ipa" id="fcIpa">—</div>
+          <div class="fc-hint">Click to reveal →</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-meaning" id="fcMeaning">—</div>
+          <div class="fc-def" id="fcDef">—</div>
+          <div class="fc-def" style="font-style:italic;margin-top:12px;" id="fcExample">—</div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-controls">
+      <button class="btn" id="fcPrev">← Previous</button>
+      <button class="btn primary" id="fcFlip">Flip Card</button>
+      <button class="btn" id="fcNext">Next →</button>
+      <button class="btn" id="fcSpeak">🔊 Listen</button>
+    </div>
+  </section>
+
+  <!-- ===== GRAMMAR ===== -->
+  <section id="grammar" class="panel">
+    <div class="kicker">04 / GRAMMAR LAB</div>
+    <h2>Academic structures from the topic</h2>
+
+    <div class="task">
+      <h3>1. Be attributed to + noun</h3>
+      <p><b>The text is attributed to a second-century writer.</b></p>
+      <p class="muted">Matn II asr yozuvchisiga nisbat beriladi. Tarixiy manbaning muallifi aniq bo'lmaganda ishlatiladi.</p>
+    </div>
+    <div class="task">
+      <h3>2. Be associated with + noun</h3>
+      <p><b>The expression became associated with stage magic.</b></p>
+      <p class="muted">Bu ibora sahna sehr-jodusi bilan bog'lana boshladi. "Biror narsa bilan aloqador bo'lmoq" ma'nosida.</p>
+    </div>
+    <div class="task">
+      <h3>3. Be believed to have + past participle</h3>
+      <p><b>The charm was believed to have protected its owner.</b></p>
+      <p class="muted">Tumor egasini himoya qilgan deb ishonilgan. O'tmishdagi ishonchni ifodalaydi.</p>
+    </div>
+    <div class="task">
+      <h3>4. As + subject + verb, subject + verb</h3>
+      <p><b>As medical knowledge advanced, the charm lost its supposed function.</b></p>
+      <p class="muted">Tibbiy bilimlar rivojlangani sari tumor taxmin qilingan vazifasini yo'qotdi.</p>
+    </div>
+    <div class="task">
+      <h3>5. No single ... has been universally accepted</h3>
+      <p><b>No single explanation has been universally accepted.</b></p>
+      <p class="muted">Hech bir izoh hamma tomonidan birdek qabul qilinmagan. Present Perfect Passive.</p>
+    </div>
+    <div class="task">
+      <h3>6. Intended to + verb</h3>
+      <p><b>The charm was intended to ward off illness.</b></p>
+      <p class="muted">Tumor kasallikni daf etish uchun mo'ljallangan edi.</p>
+    </div>
+  </section>
+
+  <!-- ===== QUIZ ===== -->
+  <section id="quiz" class="panel">
+    <div class="kicker">05 / COMPREHENSION CHECK</div>
+    <h2>Test your understanding</h2>
+    <div id="questions"></div>
+    <div class="tools">
+      <button class="btn primary" id="check">Check answers</button>
+      <button class="btn" id="reset">Try again</button>
+    </div>
+    <div id="result" class="notice" hidden></div>
+  </section>
+
+  <!-- ===== WRITING ===== -->
+  <section id="writing" class="panel">
+    <div class="kicker">06 / WRITING STUDIO</div>
+    <h2>Use the new vocabulary</h2>
+    <div class="task">
+      <b>Task:</b> Explain how the meaning and public image of "abracadabra" changed over time. Include at least five vocabulary words from the cards. (100–140 words)
+    </div>
+    <textarea class="field" id="draft" placeholder="The historical development of the word..."></textarea>
+    <div class="tools">
+      <button class="btn" id="count">Count words</button>
+      <button class="btn" id="save">Save draft on this device</button>
+    </div>
+    <div class="small" id="wordcount">Target: 100–140 words.</div>
+  </section>
+
+  <!-- ===== SPEAKING ===== -->
+  <section id="speaking" class="panel">
+    <div class="kicker">07 / SPEAKING ROOM</div>
+    <h2>Explain, compare, evaluate</h2>
+    <div class="task">
+      <b>Part 1</b>
+      <p>Why are people interested in mysterious words and ancient traditions?</p>
+    </div>
+    <div class="task">
+      <b>Part 2</b>
+      <p>Describe a historical belief that you find fascinating. Explain its background, purpose and influence.</p>
+    </div>
+    <div class="task">
+      <b>Part 3</b>
+      <p>1. How has scientific progress changed traditional beliefs?</p>
+      <p>2. Why do performers still use mystery and illusion?</p>
+      <p>3. Should historical claims always be supported by written evidence?</p>
+    </div>
+    <div class="tools">
+      <button class="btn primary" id="startTimer">Start 45-second practice</button>
+      <b id="timerDisplay" class="muted">00:45</b>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">ABRACADABRA · ADVANCED VOCABULARY STUDIO · STUDY WITH PRECISION</footer>
+
+<div id="toast" role="status" aria-live="polite"><span id="toastMsg">Done</span></div>
 <script>
-const words = [
-["ancient","/ˈeɪnʃənt/","qadimiy","B1","belonging to a very distant past","old, antique","modern, contemporary","Ancient manuscripts preserve unusual expressions.","Qadimiy qo‘lyozmalar noodatiy iboralarni saqlaydi."],
-["mysterious","/mɪˈstɪəriəs/","sirli, jumboqli","B1","difficult to explain or understand","enigmatic, puzzling","obvious, transparent","Its mysterious origin attracted researchers.","Uning sirli kelib chiqishi tadqiqotchilarni qiziqtirdi."],
-["recorded","/rɪˈkɔːdɪd/","yozib qayd etilgan","B1","written down or officially documented","documented, registered","unrecorded, undocumented","The earliest recorded use dates back many centuries.","Eng qadimgi qayd etilgan qo‘llanish ko‘p asrlar avvaliga borib taqaladi."],
-["appearance","/əˈpɪərəns/","paydo bo‘lish, uchrash","B1","the fact of becoming visible or being mentioned","emergence, occurrence","disappearance, absence","Its first appearance in a manuscript is significant.","Uning qo‘lyozmadagi ilk uchrashi muhim."],
-["medical","/ˈmedɪkəl/","tibbiy","B1","connected with the treatment of illness","clinical, medicinal","non-medical","The expression appears in a medical text.","Bu ibora tibbiy matnda uchraydi."],
-["attributed","/əˈtrɪbjuːtɪd/","nisbat berilgan","B2","regarded as being caused or written by someone","ascribed, credited","disassociated","The manuscript is attributed to an ancient scholar.","Qo‘lyozma qadimiy olimga nisbat beriladi."],
-["charm","/tʃɑːm/","tumor, sehrli buyum","B2","an object or phrase believed to have magical power","amulet, talisman","—","The written charm was believed to offer protection.","Yozma tumor himoya beradi deb ishonilgan."],
-["suffering","/ˈsʌfərɪŋ/","azob chekayotgan","B2","experiencing physical or mental pain","afflicted, distressed","recovering, thriving","The account refers to people suffering from fever.","Hikoyada isitmadan azob chekayotgan odamlar tilga olinadi."],
-["fever","/ˈfiːvə/","isitma","B1","a high body temperature, often caused by illness","high temperature, febrile condition","—","The historical remedy was intended for fever.","Tarixiy davo isitma uchun mo‘ljallangan edi."],
-["arranged","/əˈreɪndʒd/","tartiblangan, joylashtirilgan","B1","put into a particular order or pattern","organised, positioned","disordered, scattered","The letters were arranged in a triangle.","Harflar uchburchak shaklida joylashtirilgan."],
-["successive","/səkˈsesɪv/","ketma-ket, navbatdagi","C1","following one after another without interruption","consecutive, sequential","intermittent, alternating","Each successive line contained fewer letters.","Har bir keyingi qatorda kamroq harf bor edi."],
-["manuscript","/ˈmænjuskrɪpt/","qo‘lyozma","B2","a document written by hand, especially an old one","handwritten document, text","printed edition","Researchers compared several ancient manuscripts.","Tadqiqotchilar bir nechta qadimiy qo‘lyozmani taqqoslashdi."],
-["researcher","/rɪˈsɜːtʃə/","tadqiqotchi","B1","a person who studies a subject carefully","investigator, scholar","—","Researchers examined the word’s possible origins.","Tadqiqotchilar so‘zning ehtimoliy kelib chiqishini o‘rgandilar."],
-["identify","/aɪˈdentɪfaɪ/","aniqlamoq, tanib olmoq","B1","to recognise or establish what something is","recognise, determine","misidentify, overlook","They identified similar patterns in other texts.","Ular boshqa matnlarda o‘xshash shakllarni aniqlashdi."],
-["pattern","/ˈpætən/","naqsh, qolip, shakl","B1","a repeated or recognisable arrangement","sequence, design","randomness, irregularity","The triangular pattern became a distinctive feature.","Uchburchak shakl o‘ziga xos belgiga aylandi."],
-["proposed","/prəˈpəʊzd/","taklif etilgan","B2","suggested for consideration or discussion","suggested, put forward","withdrawn, rejected","Several explanations have been proposed.","Bir nechta izoh taklif qilingan."],
-["explanation","/ˌekspləˈneɪʃən/","izoh, tushuntirish","B1","a statement that makes something clear","interpretation, account","confusion, obscurity","No explanation has gained universal agreement.","Hech bir izoh umumiy kelishuvga erishmagan."],
-["connect","/kəˈnekt/","bog‘lamoq, aloqador qilmoq","B1","to link two or more things","associate, relate","separate, disconnect","Some theories connect the term with ancient languages.","Ba’zi nazariyalar atamani qadimiy tillar bilan bog‘laydi."],
-["tradition","/trəˈdɪʃən/","an’ana","B1","a belief or practice passed through generations","custom, heritage","innovation, novelty","The word appears in several language traditions.","Bu so‘z bir nechta til an’analarida uchraydi."],
-["etymology","/ˌetɪˈmɒlədʒi/","so‘zning kelib chiqishini o‘rganuvchi soha","C1","the study of the origin and history of words","word history, linguistic origin","—","Its etymology remains disputed.","Uning etimologiyasi hanuz bahsli."],
-["universally","/ˌjuːnɪˈvɜːsəli/","umumiy tarzda, hamma tomonidan","B2","by everyone or in every place","widely, generally","locally, selectively","The theory is not universally accepted.","Bu nazariya hamma tomonidan qabul qilinmagan."],
-["accepted","/əkˈseptɪd/","qabul qilingan","B1","generally agreed to be valid or suitable","recognised, approved","rejected, disputed","The origin has no universally accepted answer.","Kelib chiqishi bo‘yicha umumqabul qilingan javob yo‘q."],
-["uncertainty","/ʌnˈsɜːtənti/","noaniqlik","B2","the state of not knowing something for sure","ambiguity, doubt","certainty, assurance","Uncertainty surrounds the word’s early history.","So‘zning dastlabki tarixini noaniqlik qamrab olgan."],
-["surrounding","/səˈraʊndɪŋ/","atrofidagi, bilan bog‘liq","B2","existing around or connected with something","related, accompanying","unrelated","The mystery surrounding its origin remains intriguing.","Uning kelib chiqishi bilan bog‘liq sir hanuz qiziqarli."],
-["contribute","/kənˈtrɪbjuːt/","hissa qo‘shmoq, sabab bo‘lmoq","B2","to help cause or develop something","promote, add to, foster","hinder, prevent","The mystery contributed to its lasting appeal.","Sirli jihati uning uzoq davom etgan jozibasiga hissa qo‘shdi."],
-["enduring","/ɪnˈdjʊərɪŋ/","uzoq saqlanadigan, bardavom","C1","continuing for a long time","lasting, persistent","temporary, short-lived","The word has an enduring place in popular culture.","Bu so‘z ommaviy madaniyatda bardavom o‘ringa ega."],
-["fascination","/ˌfæsɪˈneɪʃən/","kuchli qiziqish, maftunkorlik","B2","a very strong interest or attraction","captivation, intrigue","boredom, indifference","Its history holds a lasting fascination for readers.","Uning tarixi o‘quvchilarni uzoq vaqt qiziqtiradi."],
-["variation","/ˌveəriˈeɪʃən/","o‘zgarish, variant","B2","a form that is slightly different from another","variant, modification","uniformity, consistency","Variations of the word appeared in charms.","So‘zning turli variantlari tumorlar tarkibida uchragan."],
-["intended","/ɪnˈtendɪd/","mo‘ljallangan","B1","planned or designed for a particular purpose","designed, meant","accidental, unintended","The charm was intended to prevent illness.","Tumor kasallikning oldini olish uchun mo‘ljallangan edi."],
-["ward off","/wɔːd ɒf/","daf etmoq, qaytarmoq","C1","to prevent something harmful from affecting you","repel, fend off","invite, attract","People used charms to ward off harmful forces.","Odamlar zararli kuchlarni daf etish uchun tumor ishlatishgan."],
-["harmful","/ˈhɑːmfəl/","zararli","B1","causing damage or injury","damaging, detrimental","beneficial, harmless","The charm was thought to repel harmful forces.","Tumor zararli kuchlarni qaytaradi deb o‘ylangan."],
-["force","/fɔːs/","kuch, ta’sir etuvchi qudrat","B2","power or influence that can cause an effect","power, influence","weakness, impotence","Some traditions refer to supernatural forces.","Ba’zi an’analar g‘ayritabiiy kuchlarni tilga oladi."],
-["advance","/ədˈvɑːns/","rivojlanmoq, taraqqiy etmoq","B2","to develop or make progress","progress, evolve","decline, regress","Medical knowledge continued to advance.","Tibbiy bilimlar rivojlanishda davom etdi."],
-["supposed","/səˈpəʊzd/","taxmin qilingan, deb qaralgan","B2","believed or claimed to be true, but not certain","alleged, presumed","proven, confirmed","Its supposed healing power was questioned.","Uning taxmin qilingan davolovchi kuchi shubha ostiga olindi."],
-["therapeutic","/ˌθerəˈpjuːtɪk/","davolashga oid, shifobaxsh","C1","relating to the treatment of illness","medicinal, healing","harmful, pathogenic","The word gradually lost its supposed therapeutic role.","So‘z taxmin qilingan davolovchi vazifasini asta-sekin yo‘qotdi."],
-["function","/ˈfʌŋkʃən/","vazifa, funksiya","B1","the purpose or role of something","purpose, role","dysfunction","Its original function is still debated.","Uning dastlabki vazifasi hanuz bahsli."],
-["gradually","/ˈɡrædʒuəli/","asta-sekin","B1","slowly, over a period of time","progressively, steadily","suddenly, abruptly","The expression gradually changed in meaning.","Ibora ma’nosi asta-sekin o‘zgardi."],
-["recede","/rɪˈsiːd/","chekinmoq, pasaymoq","C1","to become less important or move further away","diminish, retreat","intensify, approach","Its medical role gradually receded.","Uning tibbiy roli asta-sekin chekina boshladi."],
-["increasingly","/ɪnˈkriːsɪŋli/","tobora ko‘proq","B2","more and more as time passes","progressively, ever more","decreasingly","It became increasingly linked with performance.","U tobora ko‘proq tomosha bilan bog‘landi."],
-["associated","/əˈsəʊsieɪtɪd/","bog‘liq, aloqador","B2","connected in people's minds with something","linked, connected","unrelated, detached","The word is associated with stage magic.","Bu so‘z sahna sehr-jodusi bilan bog‘liq."],
-["performer","/pəˈfɔːmə/","ijrochi, sahna san’atkori","B1","a person who entertains an audience","entertainer, artist","spectator, audience member","Performers used the word to create suspense.","Ijrochilar hayajon uyg‘otish uchun bu so‘zni ishlatishgan."],
-["illusion","/ɪˈluːʒən/","illyuziya, ko‘zbo‘yamachilik","B2","something that appears real but is not","deception, misconception","reality, truth","Stage illusion depends on controlled attention.","Sahna illyuziyasi e’tiborni boshqarishga bog‘liq."],
-["theatrical","/θiˈætrɪkəl/","teatrga xos, sahnaviy","C1","connected with theatre or dramatic performance","dramatic, stage-like","natural, understated","The expression gained theatrical associations.","Bu ibora sahnaviy ma’nolar bilan bog‘landi."],
-["appeal","/əˈpiːl/","joziba, qiziqish uyg‘otish xususiyati","B2","the quality of being attractive or interesting","attraction, charm","unattractiveness, repulsion","Its unusual sound is part of its appeal.","Uning noodatiy jarangi jozibasining bir qismidir."],
-["distinctive","/dɪˈstɪŋktɪv/","o‘ziga xos, ajralib turadigan","B2","having a quality that makes something recognisable","characteristic, recognisable","ordinary, indistinguishable","The triangular layout is a distinctive feature.","Uchburchak joylashuv o‘ziga xos xususiyatdir."],
-["evidence","/ˈevɪdəns/","dalil, isbot","B1","facts or information showing whether something is true","proof, indication","disproof, refutation","Historical belief is not scientific evidence.","Tarixiy e’tiqod ilmiy dalil degani emas."],
-["disputed","/dɪˈspjuːtɪd/","bahsli, munozarali","C1","not agreed on; argued about","controversial, contested","undisputed, settled","The proposed origin remains disputed.","Taklif qilingan kelib chiqish hanuz bahsli."],
-["preserve","/prɪˈzɜːv/","saqlab qolmoq","B2","to keep something in its original or existing state","maintain, conserve","destroy, discard","Manuscripts preserve traces of ancient beliefs.","Qo‘lyozmalar qadimiy e’tiqod izlarini saqlaydi."],
-["interpretation","/ɪnˌtɜːprɪˈteɪʃən/","talqin, izohlash","C1","an explanation of the meaning of something","reading, explanation","misinterpretation","Different interpretations have been suggested.","Turli talqinlar taklif qilingan."],
-["supernatural","/ˌsuːpəˈnætʃərəl/","g‘ayritabiiy","B2","beyond what is explained by natural laws","paranormal, otherworldly","natural, ordinary","The charm was linked to supernatural protection.","Tumor g‘ayritabiiy himoya bilan bog‘langan."],
-["amulet","/ˈæmjʊlɪt/","tumor, ko‘zmunchoq","C1","an object worn or carried to protect against danger","talisman, charm","—","The word may have been carried as an amulet.","Bu so‘z tumor sifatida olib yurilgan bo‘lishi mumkin."],
-["eternal","/ɪˈtɜːnəl/","abadiy, mangu","B2","lasting forever or for a very long time","everlasting, perpetual","temporary, finite","The expression gained an almost eternal cultural life.","Bu ibora deyarli abadiy madaniy hayotga ega bo‘ldi."],
-["perception","/pəˈsepʃən/","idrok, qarash","C1","the way something is understood or regarded","understanding, viewpoint","misunderstanding","Its public perception changed over time.","U haqidagi ommaviy qarash vaqt o‘tishi bilan o‘zgardi."],
-["evolve","/ɪˈvɒlv/","rivojlanib o‘zgarmoq","B2","to develop gradually into a different form","develop, transform","stagnate, regress","The word’s cultural role continued to evolve.","So‘zning madaniy vazifasi o‘zgarishda davom etdi."],
-["ritual","/ˈrɪtʃuəl/","marosim, rasm-rusum","B2","a series of actions performed in a fixed order","ceremony, rite","—","The phrase was sometimes used in ritual practices.","Bu ibora ba’zan marosim amaliyotlarida ishlatilgan."],
-["legacy","/ˈleɡəsi/","meros, tarixiy ta’sir","B2","something handed down from the past","heritage, inheritance","—","Its legacy survives in popular entertainment.","Uning merosi ommaviy tomoshalarda saqlanib qolgan."],
-["intriguing","/ɪnˈtriːɡɪŋ/","qiziqarli, jumboqli","C1","arousing curiosity or interest","fascinating, compelling","dull, tedious","The competing theories make the history intriguing.","Raqobat qiluvchi nazariyalar tarixni qiziqarli qiladi."],
-["ambiguous","/æmˈbɪɡjuəs/","ikki ma’noli, noaniq","C1","having more than one possible meaning","unclear, equivocal","unambiguous, explicit","The earliest evidence is ambiguous.","Eng qadimgi dalil noaniq."],
-["chronicle","/ˈkrɒnɪkəl/","tarixiy qayd, yilnoma","C1","a factual written record of events in order","record, account","—","The chronicle mentions a protective formula.","Yilnomada himoya formulasi tilga olinadi."],
-["formula","/ˈfɔːmjʊlə/","formula, qat’iy ibora","B2","a fixed set of words or symbols used for a purpose","expression, formulaic phrase","—","The repeated formula was believed to have power.","Takrorlangan formula kuchga ega deb ishonilgan."]
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $=(s,c=document)=>c.querySelector(s);
+const $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const root=document.documentElement;
+let toastTimer;
+function toast(m){
+  $('#toastMsg').textContent=m;
+  const el=$('#toast');
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove('show'),2400);
+}
+
+/* ============================================================
+   THEME
+   ============================================================ */
+const themeBtn=$('#themeBtn');
+if(localStorage.getItem('abra_theme'))root.dataset.theme=localStorage.getItem('abra_theme');
+function updTheme(){themeBtn.textContent=root.dataset.theme==='dark'?'🌙':'☀️';}
+updTheme();
+themeBtn.onclick=()=>{
+  root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+  localStorage.setItem('abra_theme',root.dataset.theme);
+  updTheme();
+};
+
+/* ============================================================
+   FONT SIZE
+   ============================================================ */
+let fs=parseInt(localStorage.getItem('abra_font')||'15',10);
+function applyFont(){root.style.setProperty('--fs-base',fs+'px');localStorage.setItem('abra_font',fs);}
+applyFont();
+$('#fontPlus').onclick=()=>{if(fs<21){fs++;applyFont();}};
+$('#fontMinus').onclick=()=>{if(fs>12){fs--;applyFont();}};
+
+/* ============================================================
+   PROGRESS BAR
+   ============================================================ */
+const progressBar=$('#progressBar');
+function updateProgress(){
+  const h=document.documentElement;
+  const max=h.scrollHeight-h.clientHeight;
+  progressBar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+}
+addEventListener('scroll',updateProgress,{passive:true});
+addEventListener('resize',updateProgress);
+
+/* ============================================================
+   TTS & PRINT
+   ============================================================ */
+const speakBtn=$('#speakBtn');
+let speaking=false;
+speakBtn.onclick=()=>{
+  if(!('speechSynthesis' in window)){toast('Speech not supported');return;}
+  if(speaking){speechSynthesis.cancel();speaking=false;speakBtn.classList.remove('active');toast('Paused');return;}
+  const u=new SpeechSynthesisUtterance($('.reading').innerText);
+  u.lang='en-GB';u.rate=.92;
+  u.onend=()=>{speaking=false;speakBtn.classList.remove('active');};
+  speechSynthesis.speak(u);
+  speaking=true;speakBtn.classList.add('active');toast('Reading aloud…');
+};
+$('#printBtn').onclick=()=>window.print();
+
+/* ============================================================
+   TRANSLATION TOGGLE
+   ============================================================ */
+$('#toggleUz').onclick=()=>{
+  $$('.translation').forEach(x=>x.style.display=x.style.display==='block'?'none':'block');
+};
+
+/* ============================================================
+   12 READING TEXTS DATA
+   ============================================================ */
+const readingData = [
+  {
+    title: "Ancient Origins of Magic Words",
+    level: "B2",
+    text: "Long before written language, humans used spoken formulas believed to have supernatural power. These 'magic words' appear in cultures across the world—from Egyptian incantations to Sanskrit mantras. The word 'abracadabra' is one of the most famous examples. Its origins are debated, but its structure—repeating sounds in patterns—reflects a universal human belief: that certain combinations of sounds can influence reality. Ancient healers, priests, and shamans used such formulas to cure illness, ward off evil, and invoke blessings. The rhythmic, repetitive nature of these words likely helped practitioners enter trance states and focus their intention.",
+    translation: "Yozma til paydo bo'lishidan ancha oldin odamlar g'ayritabiiy kuchga ega deb ishonilgan og'zaki formulalardan foydalanganlar. Bu 'sehrli so'zlar' dunyo bo'ylab madaniyatlarda uchraydi — Misr afsunlaridan tortib sanskrit mantralarigacha. 'Abrakadabra' so'zi eng mashhur misollardan biridir.",
+    vocab: ["formula","incantation","mantra","shaman","invoke"],
+    questions: [
+      { q: "Sehrli so'zlar qayerda uchraydi?", options: ["Faqat Misrda","Butun dunyo madaniyatlarida","Faqat Osiyoda"], correct: 1 },
+      { q: "Ular nima uchun ishlatilgan?", options: ["Faqat o'yin uchun","Kasallik va himoya uchun","Faqat savdo uchun"], correct: 1 },
+      { q: "Ritmik tabiat nima qiladi?", options: ["Trance holatiga yordam beradi","Ovozni kuchaytiradi","Tilni o'zgartiradi"], correct: 0 }
+    ]
+  },
+  {
+    title: "The Triangular Charm of Serenus Sammonicus",
+    level: "C1",
+    text: "Quintus Serenus Sammonicus, a physician in the court of Emperor Caracalla, prescribed a specific written charm for fever. He instructed patients to write 'ABRACADABRA' repeatedly, each time omitting the last letter, forming an inverted triangle. This arrangement was believed to symbolize the gradual shrinking of the illness. The charm was worn as an amulet around the neck for nine days. Sammonicus's medical work 'Liber Medicinalis' preserved this formula, and it spread throughout the Roman Empire. Medieval physicians continued to copy this charm into their own books, demonstrating how ancient medical practices survived into later centuries.",
+    translation: "Imperator Karakalla saroyidagi shifokor Kvint Seren Sammonik isitma uchun maxsus yozma tumorni buyurgan. U bemorlarga 'ABRAKADABRA'ni qayta-qayta yozishni, har safar oxirgi harfni tashlab, teskari uchburchak hosil qilishni buyurgan. Bu joylashuv kasallikning asta-sekin qisqarishini ramziy qilgan deb ishonilgan.",
+    vocab: ["physician","prescribe","amulet","medieval","preserve"],
+    questions: [
+      { q: "Sammonik kim edi?", options: ["Imperator","Shifokor","Rassom"], correct: 1 },
+      { q: "Tumor qanday shaklda?", options: ["Kvadrat","Uchburchak","Aylana"], correct: 1 },
+      { q: "Qancha kun taqilgan?", options: ["3","7","9"], correct: 2 }
+    ]
+  },
+  {
+    title: "Etymology: Competing Theories",
+    level: "C1",
+    text: "The etymology of 'abracadabra' remains contested. Several theories compete. One suggests it derives from the Aramaic phrase 'avra kedabra' ('I create as I speak'). Another links it to the Hebrew 'ab, ben, ruach hakodesh' (Father, Son, Holy Spirit). Some scholars propose a Greek origin, from 'abraxas'—a mystical word used in Gnostic texts. Others believe it comes from Coptic or Egyptian sources. Importantly, none of these theories has been conclusively proven. The word's unclear origin has paradoxically contributed to its mystique—its very ambiguity makes it feel more magical. Linguists continue to study ancient manuscripts in search of clues.",
+    translation: "'Abrakadabra'ning etimologiyasi bahsli bo'lib qolmoqda. Bir nechta nazariyalar raqobatlashadi. Biri uni oromiy iborasi 'avra kedabra' ('men gapirganimdek yarataman')dan kelib chiqqan deb taklif qiladi. Boshqasi uni ibroniy 'ab, ben, ruach hakodesh' (Ota, O'g'il, Muqaddas Ruh) bilan bog'laydi.",
+    vocab: ["etymology","derive","mystical","ambiguous","conclusive"],
+    questions: [
+      { q: "Nechta asosiy nazariya bor?", options: ["1","2","Ko'p"], correct: 2 },
+      { q: "Oromiy ma'nosi nima?", options: ["Men yarataman","Men gapiraman","Men yozaman"], correct: 0 },
+      { q: "Noaniqlik nimaga hissa qo'shdi?", options: ["Mistikaga","Aniqlikka","Soddalikka"], correct: 0 }
+    ]
+  },
+  {
+    title: "From Medicine to Magic Shows",
+    level: "B2",
+    text: "By the 19th century, 'abracadabra' had lost its medical credibility. But it gained new life in the theater. Stage magicians adopted the word as a dramatic device—a signal that something extraordinary was about to happen. Its rhythmic sound and exotic history made it perfect for creating suspense. Famous magicians like Jean Eugène Robert-Houdin and Harry Houdini used the word in their acts, cementing its association with magic in the public imagination. Today, 'abracadabra' is almost exclusively associated with stage magic, children's stories, and popular entertainment. Its journey from medical charm to theatrical catchphrase illustrates how language evolves alongside culture and science.",
+    translation: "XIX asrga kelib, 'abrakadabra' tibbiy ishonchliligini yo'qotdi. Ammo u teatrda yangi hayot topdi. Sahna sehrgarlari bu so'zni dramatik vosita sifatida qabul qilishdi — g'ayrioddiy narsa sodir bo'lishi haqida signal.",
+    vocab: ["credibility","dramatic","suspense","cement","catchphrase"],
+    questions: [
+      { q: "XIX asrda nima bo'ldi?", options: ["Tibbiy ishonch yo'qoldi","Mashhur bo'ldi","Yo'q bo'ldi"], correct: 0 },
+      { q: "Kim ishlatgan?", options: ["Shifokorlar","Sehrgarlar","Olimlar"], correct: 1 },
+      { q: "Bugun nima bilan bog'liq?", options: ["Tibbiyot","Sahna sehri","Sport"], correct: 1 }
+    ]
+  },
+  {
+    title: "Abracadabra in Popular Culture",
+    level: "B2",
+    text: "In modern culture, 'abracadabra' has become a universal shorthand for magic. It appears in countless children's books, cartoons, films, and songs. The British pop group Steve Miller Band released a hit song titled 'Abracadabra' in 1982. The word appears in Harry Potter, Disney films, and countless magic-themed video games. Its continued popularity demonstrates the enduring appeal of mystery and wonder. Even as science explains more of the natural world, people remain fascinated by the unexplained. The word functions as a cultural touchstone—a shared symbol that instantly evokes the idea of magic, transformation, and the impossible. In this way, 'abracadabra' has transcended its obscure origins to become part of global popular culture.",
+    translation: "Zamonaviy madaniyatda 'abrakadabra' sehr uchun universal qisqartmaga aylandi. U son-sanoqsiz bolalar kitoblarida, multfilmlarda, filmlarda va qo'shiqlarda uchraydi. Britaniyalik Stiv Miller guruhi 1982 yilda 'Abracadabra' nomli hit qo'shiq chiqargan.",
+    vocab: ["shorthand","enduring","touchstone","transcend","obscure"],
+    questions: [
+      { q: "Qaysi guruh qo'shiq chiqargan?", options: ["Beatles","Steve Miller Band","Queen"], correct: 1 },
+      { q: "Qaysi yilda?", options: ["1972","1982","1992"], correct: 1 },
+      { q: "Nima uchun mashhur?", options: ["Sir va hayrat jozibasi","Faqat bolalar uchun","Ilmiy ahamiyati"], correct: 0 }
+    ]
+  },
+  {
+    title: "The Psychology of Magical Thinking",
+    level: "C1",
+    text: "Magical thinking—the belief that our thoughts, words, or actions can influence events in ways that defy natural laws—is a universal human trait. Psychologists note that it appears in all cultures, often persisting even among highly educated people. Anthropologists like Bronisław Malinowski observed that magical thinking increases during times of uncertainty and danger. When outcomes are unpredictable but important, magical rituals provide a sense of control. Modern research suggests that magical beliefs activate the brain's reward system, releasing dopamine and creating feelings of comfort. Even skeptics may knock on wood or avoid walking under ladders. These behaviors aren't irrational—they're part of our cognitive makeup, providing psychological reassurance in an uncertain world.",
+    translation: "Sehrli fikrlash — bizning fikrlarimiz, so'zlarimiz yoki harakatlarimiz tabiat qonunlariga zid ravishda voqealarga ta'sir qilishi mumkinligiga ishonch — universal insoniy xususiyatdir. Psixologlar ta'kidlashadiki, bu barcha madaniyatlarda uchraydi.",
+    vocab: ["defy","anthropologist","uncertainty","dopamine","cognitive"],
+    questions: [
+      { q: "Sehrli fikrlash qachon kuchayadi?", options: ["Xavfsizlikda","Noaniqlikda","Uyquda"], correct: 1 },
+      { q: "Nima chiqariladi?", options: ["Dopamin","Adrenalin","Insulin"], correct: 0 },
+      { q: "Bu irratsionalmi?", options: ["Ha, butunlay","Yo'q, psixologik tasalli","Faqat bolalar uchun"], correct: 1 }
+    ]
+  },
+  {
+    title: "Gnostic Mysticism and Abraxas",
+    level: "C1",
+    text: "In Gnostic traditions of the early centuries CE, 'Abraxas' was a mystical name for the supreme deity. The Greek letters of Abraxas (ΑΒΡΑΞΑΣ) were thought to have numerical value, adding up to 365—the number of days in a year. This numerological significance made the name powerful in magical formulas. Gemstones inscribed with Abraxas and magical symbols were worn as protective amulets. Some scholars believe 'abracadabra' may derive from this tradition. The Gnostic emphasis on secret knowledge and hidden meanings resonates with the mystery surrounding abracadabra today. Both represent a human longing for meaning beyond the rational—a search for patterns, significance, and connection to something greater than ourselves.",
+    translation: "Milodiy dastlabki asrlarning Gnostic an'analarida 'Abraksas' oliy xudoning mistik nomi edi. Abraksasning yunon harflari (ΑΒΡΑΞΑΣ) raqamli qiymatga ega deb hisoblangan, ular yig'indisi 365 ga teng — yildagi kunlar soni.",
+    vocab: ["deity","numerological","inscribe","resonance","longing"],
+    questions: [
+      { q: "Abraksas nimani anglatadi?", options: ["Oliy xudo","Past xudo","Faqat so'z"], correct: 0 },
+      { q: "Yig'indi qancha?", options: ["100","365","500"], correct: 1 },
+      { q: "Qanday toshlar taqilgan?", options: ["Qimmatbaho","Abraksas yozilgan","Oddiy"], correct: 1 }
+    ]
+  },
+  {
+    title: "Language and the Power of Sound",
+    level: "B2",
+    text: "Why do certain words feel powerful? Linguists point to several factors: phonetics (how a word sounds), rhythm (its pattern of stress), and cultural association. 'Abracadabra' has three of these working together. Its plosive consonants ('b' and 'd') create a crisp, percussive sound. Its four-syllable rhythm (ab-ra-ca-DAB-ra) is memorable. And centuries of cultural use have imbued it with meaning. Research shows that certain sounds—especially those with repetitive patterns—trigger stronger emotional responses in the brain. This is why lullabies, chants, and prayers often use similar structures. The word's power isn't supernatural; it's psychological and phonetic. Sound patterns affect how we feel, remember, and respond. 'Abracadabra' is a perfect example of language's ability to shape perception.",
+    translation: "Nima uchun ba'zi so'zlar kuchli tuyuladi? Tilshunoslar bir nechta omillarni ta'kidlaydilar: fonetika (so'z qanday yangraydi), ritm (urg'u naqshi) va madaniy uyushish. 'Abrakadabra'da bu uchtasi birgalikda ishlaydi.",
+    vocab: ["phonetics","plosive","imbue","lullaby","perception"],
+    questions: [
+      { q: "Nechta omil bor?", options: ["2","3","5"], correct: 1 },
+      { q: "Qaysi undoshlar?", options: ["B va D","A va E","X va Y"], correct: 0 },
+      { q: "Bu tabiatan nima?", options: ["Ilohiy","Psixologik va fonetik","Sehrli"], correct: 1 }
+    ]
+  },
+  {
+    title: "Abracadabra in Other Languages",
+    level: "B1",
+    text: "The word 'abracadabra' has been adopted into many languages with little variation. In Russian, it's 'abrakadabra' (абракадабра). In Arabic, 'abraqadabra'. In Japanese, 'aborakadabura'. This consistency across languages is unusual—most loanwords change significantly. The stable form of abracadabra reflects its identity as a magic word rather than an ordinary word. When used in non-magic contexts, it sometimes means 'nonsense' or 'gibberish.' For example, in Russian, 'abrakadabra' can mean chaotic writing or incomprehensible speech. This secondary meaning reflects how magic words often blur the line between meaning and sound. They're not meant to be understood—they're meant to be felt.",
+    translation: "'Abrakadabra' so'zi ko'p tillarga kichik o'zgarishlar bilan qabul qilingan. Rus tilida 'abrakadabra' (абракадабра). Arab tilida 'abraqadabra'. Yapon tilida 'aborakadabura'. Bu tillar bo'ylab izchillik g'ayrioddiy — ko'p o'zlashma so'zlar sezilarli o'zgaradi.",
+    vocab: ["adopt","loanword","gibberish","chaotic","blur"],
+    questions: [
+      { q: "Rus tilida qanday?", options: ["Abrakadabra","Abraqadabra","Aborakadabura"], correct: 0 },
+      { q: "Ba'zi tillarda nima anglatadi?", options: ["Sehr","Bema'ni gap","Salom"], correct: 1 },
+      { q: "Tillar orasida nima?", options: ["Katta farq","Izchillik","Yo'qolish"], correct: 1 }
+    ]
+  },
+  {
+    title: "Modern Science of Placebos",
+    level: "C1",
+    text: "The placebo effect—where a treatment works because the patient believes it will—provides a modern scientific parallel to ancient charms. Placebos are inert substances (like sugar pills) that produce real physiological effects. In clinical trials, placebos often perform nearly as well as actual medications for pain, depression, and other conditions. The mechanism is well-understood: belief triggers the brain to release endorphins, dopamine, and other healing chemicals. Charms like abracadabra may have worked in a similar way—not through supernatural power, but through the brain's remarkable ability to respond to expectation. This doesn't mean the charm was worthless; it means the human mind has powerful self-healing capacities. Modern medicine is now exploring ways to harness the placebo effect ethically, combining it with real treatments to improve outcomes.",
+    translation: "Platsebo effekti — davolash bemor ishonadi deb ishlaydi — qadimiy tumorlarga zamonaviy ilmiy parallel taqdim etadi. Platsebolar inert moddalar (masalan, shakar tabletkalari) bo'lib, haqiqiy fiziologik ta'sirlarni keltirib chiqaradi.",
+    vocab: ["placebo","inert","physiological","endorphin","harness"],
+    questions: [
+      { q: "Platsebo nima?", options: ["Haqiqiy dori","Inert modda","Vitamin"], correct: 1 },
+      { q: "Nima chiqariladi?", options: ["Endorfin","Insulin","Kortizol"], correct: 0 },
+      { q: "Ilmiy nuqtai nazar nima?", options: ["Miya o'z-o'zini davolay oladi","Hech narsa ishlamaydi","Faqat tasodif"], correct: 0 }
+    ]
+  },
+  {
+    title: "The Persistence of Superstition",
+    level: "B2",
+    text: "Despite centuries of scientific progress, superstitions persist. A 2018 survey found that 60% of Americans admit to some superstitious behavior. Common examples include avoiding black cats, knocking on wood, or saying 'bless you' after a sneeze. Why do these beliefs survive? Psychologists offer several explanations. First, superstitions provide a sense of control in uncertain situations. Second, they reduce anxiety—even if they don't actually change outcomes. Third, they create social bonds (shared rituals bring people together). Finally, humans are pattern-seeking creatures—we naturally see connections even where none exist. Superstition, like magic words, reflects our deep desire to understand and influence the world. Modern people aren't less superstitious than ancient ones—we simply express it in different ways.",
+    translation: "Asrlar davomida ilmiy taraqqiyotga qaramay, xurofotlar saqlanib qolmoqda. 2018 yilgi so'rov shuni ko'rsatdiki, amerikaliklarning 60 foizi qandaydir xurofiy xatti-harakatni tan oladi. Keng tarqalgan misollarga qora mushuklardan qochish, yog'ochga taqillatish yoki aksirgandan keyin 'salomat bo'ling' deyish kiradi.",
+    vocab: ["superstition","persistence","ritual","pattern-seeking","influence"],
+    questions: [
+      { q: "Necha foiz amerikaliklar?", options: ["30%","60%","90%"], correct: 1 },
+      { q: "Nima uchun saqlanib qoladi?", options: ["Nazorat hissi","Bilimsizlik","Majburiyat"], correct: 0 },
+      { q: "Odamlar nima izlaydi?", options: ["Naqsh va aloqalar","Faqat pul","Faqat ovqat"], correct: 0 }
+    ]
+  },
+  {
+    title: "The Future of Magic Words",
+    level: "C1",
+    text: "In the age of AI, voice assistants, and digital interfaces, are magic words obsolete? Not quite. We still use verbal commands to control technology—'Hey Siri,' 'OK Google,' 'Alexa.' These phrases function like modern incantations, triggering invisible processes with words alone. The similarity is striking: we speak a formula, and something happens. Of course, we understand the technology behind voice assistants—they're powered by machine learning, not magic. But the experience feels magical. Our brains haven't evolved to intuitively grasp digital processes, so we experience them as mysterious. This is why voice interfaces often feel uncanny. As technology becomes more embedded in our lives, the line between 'magic' and 'science' may continue to blur. Words, whether spoken to a charm or a smart speaker, still carry remarkable power.",
+    translation: "AI, ovozli yordamchilar va raqamli interfeyslar davrida sehrli so'zlar eskirganmi? Unday emas. Biz hali ham texnologiyani boshqarish uchun og'zaki buyruqlardan foydalanamiz — 'Hey Siri', 'OK Google', 'Alexa'.",
+    vocab: ["obsolete","incantation","uncanny","embedded","interface"],
+    questions: [
+      { q: "Ovozli buyruqlar nima kabi?", options: ["Zamonaviy afsunlar","Oddiy so'zlar","Musiqa"], correct: 0 },
+      { q: "Tajriba qanday tuyuladi?", options: ["Sehrli","Zerikarli","Qiyin"], correct: 0 },
+      { q: "So'zlar hali ham nima?", options: ["Kuchga ega","Foydasiz","Eskirgan"], correct: 0 }
+    ]
+  }
 ];
-const $=s=>document.querySelector(s);let mastered=new Set(JSON.parse(localStorage.getItem('abraMastered')||'[]'));let current=[...words];
-function render(){let q=$('#search').value.toLowerCase(),lv=$('#level').value,st=$('#status').value;let list=current.filter(w=>(lv==='all'||w[3]===lv)&&(st==='all'||(st==='known'?mastered.has(w[0]):!mastered.has(w[0])))&&w.join(' ').toLowerCase().includes(q));$('#cards').innerHTML=list.map(w=>`<article class="word ${mastered.has(w[0])?'known':''}"><div class="word-top"><h3>${w[0]}</h3><span class="level">${w[3]}</span></div><div class="ipa">${w[1]}</div><div class="meaning">${w[2]}</div><p class="definition">${w[4]}</p><div class="meta"><b>Synonyms:</b> ${w[5]}</div><div class="meta"><b>Antonyms:</b> ${w[6]}</div><div class="example"><em>${w[7]}</em><br>${w[8]}</div><div class="word-actions"><button class="btn" onclick="speak('${w[0]}')">🔊 Listen</button><button class="btn ${mastered.has(w[0])?'active':''}" onclick="toggle('${w[0]}')">${mastered.has(w[0])?'✓ Mastered':'Mark learned'}</button></div></article>`).join('')||'<div class="empty">No matching cards. Try another search or filter.</div>';updateStats()}
-function updateStats(){let n=words.length,k=mastered.size;$('#total').textContent=n;$('#known').textContent=k;$('#review').textContent=n-k;$('#percent').textContent=Math.round(k/n*100)+'%';$('#progress').style.width=(k/n*100)+'%'}
-function toggle(w){mastered.has(w)?mastered.delete(w):mastered.add(w);localStorage.setItem('abraMastered',JSON.stringify([...mastered]));render()}
-function speak(w){if('speechSynthesis'in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(w);u.lang='en-GB';speechSynthesis.speak(u)}}
-$('#search').addEventListener('input',render);$('#level').addEventListener('change',render);$('#status').addEventListener('change',render);$('#shuffle').onclick=()=>{current.sort(()=>Math.random()-.5);render()};
-$('#toggleUz').onclick=()=>{document.querySelectorAll('.translation').forEach(x=>x.style.display=x.style.display==='block'?'none':'block')};
-const qs=[["What is one of the earliest recorded contexts for the word? ",["A nineteenth-century play","A second-century medical text","A modern dictionary"],1,"The article summary links an early appearance to a second-century medical text."],["What was the written charm believed to do?",["Relieve fever","Predict the future","Teach languages"],0,"It was believed to help with fever."],["What is known about the word’s etymology?",["One origin is universally accepted","Its origin is still uncertain","It definitely comes from one modern language"],1,"Several explanations exist, but none is universally accepted."],["What happened as medical knowledge advanced?",["Its therapeutic role receded","It became a medical treatment","It disappeared from all language"],0,"The supposed therapeutic function gradually declined."],["By the nineteenth century, the word was increasingly linked to…",["Agriculture","Stage performance and magic","Navigation"],1,"The summary connects it with performers, illusion and theatrical mystery."],["Which statement is the most careful historical conclusion?",["Ancient people’s belief proves the charm worked","The word’s origin is certain","Historical beliefs do not by themselves prove medical effectiveness"],2,"A historical belief is not scientific evidence of effectiveness."]];
-function buildQuiz(){$('#questions').innerHTML=qs.map((q,i)=>`<div class="question" data-q="${i}"><b>${i+1}. ${q[0]}</b><div class="options">${q[1].map((a,j)=>`<button class="btn" data-a="${j}">${a}</button>`).join('')}</div><div class="small" id="fb${i}"></div></div>`).join('');document.querySelectorAll('.options button').forEach(b=>b.onclick=()=>{let p=b.closest('.question');p.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active')})}
-$('#check').onclick=()=>{let score=0;qs.forEach((q,i)=>{let p=document.querySelector(`[data-q="${i}"]`),b=p.querySelector('.active'),v=b?+b.dataset.a:-1;p.querySelectorAll('button').forEach((x,j)=>{if(j===q[2])x.classList.add('correct');else if(j===v)x.classList.add('wrong')});if(v===q[2])score++;$('#fb'+i).textContent=q[3]});$('#result').hidden=false;$('#result').textContent=`Your score: ${score}/${qs.length} (${Math.round(score/qs.length*100)}%). Review the explanations and try again.`};
-$('#reset').onclick=()=>{buildQuiz();$('#result').hidden=true};buildQuiz();
-$('#count').onclick=()=>{let n=$('#draft').value.trim().split(/\s+/).filter(Boolean).length;$('#wordcount').textContent=`Word count: ${n}. Target: 100–140 words.`};$('#save').onclick=()=>{localStorage.setItem('abraDraft',$('#draft').value);$('#wordcount').textContent='Draft saved in this browser.'};$('#draft').value=localStorage.getItem('abraDraft')||'';render();
-</script></body></html>
+
+/* ============================================================
+   RENDER 12 READING TEXTS
+   ============================================================ */
+const readingContainer=$('#readingContainer');
+readingData.forEach((r,idx)=>{
+  const card=document.createElement('div');
+  card.className='reading-card';
+  card.innerHTML=`
+    <div class="reading-head">
+      <div class="reading-title">${idx+1}. ${r.title}</div>
+      <div class="reading-badge">${r.level}</div>
+    </div>
+    <div class="reading-body">${r.text}</div>
+    <button class="reading-toggle-btn" onclick="toggleTrans(${idx})">🇺🇿 Tarjimani ko'rish</button>
+    <div class="reading-trans" id="rt-${idx}">${r.translation}</div>
+    <div class="reading-vocab-row">${r.vocab.map(v=>`<span class="reading-vocab-tag">${v}</span>`).join('')}</div>
+    <div class="reading-q-area">
+      <div style="font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:12px;">🎯 Savollar</div>
+      ${r.questions.map((q,qi)=>`
+        <div class="reading-q-item">
+          <div class="reading-q-q">${qi+1}. ${q.q}</div>
+          <div class="reading-q-opts" id="rq-${idx}-${qi}">
+            ${q.options.map((o,oi)=>`<div class="reading-q-opt" onclick="checkRQ(${idx},${qi},${oi},${q.correct},this)">${o}</div>`).join('')}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  readingContainer.appendChild(card);
+});
+
+function toggleTrans(idx){document.getElementById('rt-'+idx).classList.toggle('show');}
+function checkRQ(rIdx,qIdx,sel,correct,el){
+  const cont=document.getElementById('rq-'+rIdx+'-'+qIdx);
+  if(cont.classList.contains('answered'))return;
+  cont.classList.add('answered');
+  const opts=cont.querySelectorAll('.reading-q-opt');
+  opts.forEach((o,i)=>{
+    o.classList.add('answered');
+    if(i===correct)o.classList.add('correct');
+    if(i===sel&&i!==correct)o.classList.add('wrong');
+  });
+}
+
+/* ============================================================
+   VOCABULARY DATA (100+ words)
+   ============================================================ */
+const words = [
+["ancient","/ˈeɪnʃənt/","qadimiy","B1","belonging to a very distant past","old, antique","modern, contemporary","Ancient manuscripts preserve unusual expressions.","Qadimiy qo'lyozmalar noodatiy iboralarni saqlaydi."],
+["mysterious","/mɪˈstɪəriəs/","sirli, jumboqli","B1","difficult to explain or understand","enigmatic, puzzling","obvious, transparent","Its mysterious origin attracted researchers.","Uning sirli kelib chiqishi tadqiqotchilarni qiziqtirdi."],
+["recorded","/rɪˈkɔːdɪd/","yozib qayd etilgan","B1","written down or documented","documented, registered","unrecorded, undocumented","The earliest recorded use dates back centuries.","Eng qadimgi qayd etilgan qo'llanish ko'p asrlar avvaliga borib taqaladi."],
+["appearance","/əˈpɪərəns/","paydo bo'lish, uchrash","B1","the fact of becoming visible","emergence, occurrence","disappearance, absence","Its first appearance in a manuscript is significant.","Uning qo'lyozmadagi ilk uchrashi muhim."],
+["medical","/ˈmedɪkəl/","tibbiy","B1","connected with the treatment of illness","clinical, medicinal","non-medical","The expression appears in a medical text.","Bu ibora tibbiy matnda uchraydi."],
+["attributed","/əˈtrɪbjuːtɪd/","nisbat berilgan","B2","regarded as being written by someone","ascribed, credited","disassociated","The manuscript is attributed to an ancient scholar.","Qo'lyozma qadimiy olimga nisbat beriladi."],
+["charm","/tʃɑːm/","tumor, sehrli buyum","B2","an object believed to have magical power","amulet, talisman","—","The written charm was believed to offer protection.","Yozma tumor himoya beradi deb ishonilgan."],
+["suffering","/ˈsʌfərɪŋ/","azob chekayotgan","B2","experiencing physical or mental pain","afflicted, distressed","recovering, thriving","People suffering from fever used the charm.","Isitmadan azob chekayotgan odamlar tumordan foydalanishgan."],
+["fever","/ˈfiːvə/","isitma","B1","a high body temperature caused by illness","high temperature","—","The historical remedy was for fever.","Tarixiy davo isitma uchun edi."],
+["arranged","/əˈreɪndʒd/","tartiblangan","B1","put into a particular order","organised, positioned","disordered","The letters were arranged in a triangle.","Harflar uchburchak shaklida joylashtirilgan."],
+["successive","/səkˈsesɪv/","ketma-ket","C1","following one after another","consecutive, sequential","intermittent","Each successive line contained fewer letters.","Har bir keyingi qatorda kamroq harf bor edi."],
+["manuscript","/ˈmænjuskrɪpt/","qo'lyozma","B2","a document written by hand","handwritten document","printed edition","Researchers compared ancient manuscripts.","Tadqiqotchilar qadimiy qo'lyozmalarni taqqoslashdi."],
+["researcher","/rɪˈsɜːtʃə/","tadqiqotchi","B1","a person who studies a subject carefully","investigator, scholar","—","Researchers examined the word's origins.","Tadqiqotchilar so'zning kelib chiqishini o'rgandilar."],
+["identify","/aɪˈdentɪfaɪ/","aniqlamoq","B1","to recognise or establish what something is","recognise, determine","misidentify","They identified similar patterns in texts.","Ular matnlarda o'xshash shakllarni aniqlashdi."],
+["pattern","/ˈpætən/","naqsh, shakl","B1","a repeated arrangement","sequence, design","randomness","The triangular pattern is distinctive.","Uchburchak shakl o'ziga xosdir."],
+["proposed","/prəˈpəʊzd/","taklif etilgan","B2","suggested for consideration","suggested, put forward","withdrawn","Several explanations have been proposed.","Bir nechta izoh taklif qilingan."],
+["explanation","/ˌekspləˈneɪʃən/","izoh","B1","a statement that makes something clear","interpretation","confusion","No explanation has gained universal agreement.","Hech bir izoh umumiy kelishuvga erishmagan."],
+["connect","/kəˈnekt/","bog'lamoq","B1","to link two or more things","associate, relate","separate","Some theories connect the term with ancient languages.","Ba'zi nazariyalar atamani qadimiy tillar bilan bog'laydi."],
+["tradition","/trəˈdɪʃən/","an'ana","B1","a practice passed through generations","custom, heritage","innovation","The word appears in several traditions.","Bu so'z bir nechta an'analarda uchraydi."],
+["etymology","/ˌetɪˈmɒlədʒi/","etimologiya","C1","the study of word origins","word history","—","Its etymology remains disputed.","Uning etimologiyasi bahsli."],
+["universally","/ˌjuːnɪˈvɜːsəli/","umumiy tarzda","B2","by everyone","widely, generally","locally","The theory is not universally accepted.","Bu nazariya hamma tomonidan qabul qilinmagan."],
+["accepted","/əkˈseptɪd/","qabul qilingan","B1","generally agreed to be valid","recognised, approved","rejected","No universally accepted answer exists.","Umumqabul qilingan javob yo'q."],
+["uncertainty","/ʌnˈsɜːtənti/","noaniqlik","B2","the state of not knowing for sure","ambiguity, doubt","certainty","Uncertainty surrounds the early history.","Dastlabki tarixni noaniqlik qamrab olgan."],
+["surrounding","/səˈraʊndɪŋ/","atrofidagi","B2","existing around or connected with","related, accompanying","unrelated","The mystery surrounding its origin is intriguing.","Kelib chiqishi bilan bog'liq sir qiziqarli."],
+["contribute","/kənˈtrɪbjuːt/","hissa qo'shmoq","B2","to help cause something","promote, foster","hinder","The mystery contributed to its appeal.","Sir uning jozibasiga hissa qo'shdi."],
+["enduring","/ɪnˈdjʊərɪŋ/","bardavom","C1","continuing for a long time","lasting, persistent","temporary","The word has an enduring place in culture.","So'z madaniyatda bardavom o'ringa ega."],
+["fascination","/ˌfæsɪˈneɪʃən/","qiziqish","B2","a very strong interest","captivation, intrigue","boredom","Its history holds a lasting fascination.","Uning tarixi uzoq qiziqish uyg'otadi."],
+["variation","/ˌveəriˈeɪʃən/","o'zgarish","B2","a slightly different form","variant, modification","uniformity","Variations of the word appeared in charms.","So'zning variantlari tumorlarda uchragan."],
+["intended","/ɪnˈtendɪd/","mo'ljallangan","B1","planned or designed for a purpose","designed, meant","accidental","The charm was intended to prevent illness.","Tumor kasallikning oldini olish uchun edi."],
+["ward off","/wɔːd ɒf/","daf etmoq","C1","to prevent something harmful","repel, fend off","invite","Charms were used to ward off harmful forces.","Tumorlar zararli kuchlarni daf etish uchun ishlatilgan."],
+["harmful","/ˈhɑːmfəl/","zararli","B1","causing damage","damaging, detrimental","beneficial","The charm was thought to repel harmful forces.","Tumor zararli kuchlarni qaytaradi deb o'ylangan."],
+["force","/fɔːs/","kuch","B2","power or influence","power, influence","weakness","Some traditions refer to supernatural forces.","Ba'zi an'analar g'ayritabiiy kuchlarni tilga oladi."],
+["advance","/ədˈvɑːns/","rivojlanmoq","B2","to develop or progress","progress, evolve","decline","Medical knowledge continued to advance.","Tibbiy bilimlar rivojlanishda davom etdi."],
+["supposed","/səˈpəʊzd/","taxmin qilingan","B2","believed but not certain","alleged, presumed","proven","Its supposed healing power was questioned.","Uning davolovchi kuchi shubha ostiga olindi."],
+["therapeutic","/ˌθerəˈpjuːtɪk/","davolovchi","C1","relating to treatment of illness","medicinal, healing","harmful","The word lost its therapeutic role.","So'z davolovchi vazifasini yo'qotdi."],
+["function","/ˈfʌŋkʃən/","vazifa","B1","the purpose of something","purpose, role","dysfunction","Its original function is still debated.","Uning asl vazifasi bahsli."],
+["gradually","/ˈɡrædʒuəli/","asta-sekin","B1","slowly over time","progressively","suddenly","The expression gradually changed meaning.","Ibora ma'nosi asta-sekin o'zgardi."],
+["recede","/rɪˈsiːd/","chekinmoq","C1","to become less important","diminish, retreat","intensify","Its medical role gradually receded.","Uning tibbiy roli asta-sekin chekindi."],
+["increasingly","/ɪnˈkriːsɪŋli/","tobora ko'proq","B2","more and more","progressively","decreasingly","It became increasingly linked with performance.","U tobora tomosha bilan bog'landi."],
+["associated","/əˈsəʊsieɪtɪd/","bog'liq","B2","connected in people's minds","linked, connected","unrelated","The word is associated with stage magic.","So'z sahna sehri bilan bog'liq."],
+["performer","/pəˈfɔːmə/","ijrochi","B1","a person who entertains","entertainer, artist","spectator","Performers used the word to create suspense.","Ijrochilar hayajon uyg'otish uchun ishlatishgan."],
+["illusion","/ɪˈluːʒən/","illyuziya","B2","something that appears real but isn't","deception","reality","Stage illusion depends on attention.","Sahna illyuziyasi e'tiborga bog'liq."],
+["theatrical","/θiˈætrɪkəl/","sahnaviy","C1","connected with theatre","dramatic","natural","The expression gained theatrical associations.","Ibora sahnaviy ma'nolar bilan bog'landi."],
+["appeal","/əˈpiːl/","joziba","B2","the quality of being attractive","attraction, charm","repulsion","Its unusual sound is part of its appeal.","Noodatiy jarang jozibaning bir qismi."],
+["distinctive","/dɪˈstɪŋktɪv/","o'ziga xos","B2","having a recognisable quality","characteristic","ordinary","The triangular layout is distinctive.","Uchburchak joylashuv o'ziga xosdir."],
+["evidence","/ˈevɪdəns/","dalil","B1","facts showing whether something is true","proof, indication","disproof","Belief is not scientific evidence.","E'tiqod ilmiy dalil emas."],
+["disputed","/dɪˈspjuːtɪd/","bahsli","C1","argued about","controversial, contested","settled","The proposed origin remains disputed.","Taklif qilingan kelib chiqish bahsli."],
+["preserve","/prɪˈzɜːv/","saqlab qolmoq","B2","to keep in original state","maintain, conserve","destroy","Manuscripts preserve ancient beliefs.","Qo'lyozmalar qadimiy e'tiqodlarni saqlaydi."],
+["interpretation","/ɪnˌtɜːprɪˈteɪʃən/","talqin","C1","an explanation of meaning","reading, explanation","misinterpretation","Different interpretations have been suggested.","Turli talqinlar taklif qilingan."],
+["supernatural","/ˌsuːpəˈnætʃərəl/","g'ayritabiiy","B2","beyond natural laws","paranormal","natural","The charm was linked to supernatural protection.","Tumor g'ayritabiiy himoya bilan bog'langan."],
+["amulet","/ˈæmjʊlɪt/","tumor","C1","an object worn to protect","talisman, charm","—","The word may have been carried as an amulet.","So'z tumor sifatida olib yurilgan bo'lishi mumkin."],
+["eternal","/ɪˈtɜːnəl/","abadiy","B2","lasting forever","everlasting, perpetual","temporary","The expression gained eternal cultural life.","Ibora abadiy madaniy hayotga ega bo'ldi."],
+["perception","/pəˈsepʃən/","idrok","C1","the way something is understood","understanding, viewpoint","misunderstanding","Its public perception changed over time.","Ommaviy qarash vaqt o'tishi bilan o'zgardi."],
+["evolve","/ɪˈvɒlv/","rivojlanib o'zgarmoq","B2","to develop into a different form","develop, transform","stagnate","The word's cultural role continued to evolve.","Madaniy vazifa o'zgarishda davom etdi."],
+["ritual","/ˈrɪtʃuəl/","marosim","B2","a fixed series of actions","ceremony, rite","—","The phrase was used in ritual practices.","Ibora marosim amaliyotlarida ishlatilgan."],
+["legacy","/ˈleɡəsi/","meros","B2","something handed down from the past","heritage, inheritance","—","Its legacy survives in entertainment.","Uning merosi tomoshalarda saqlanib qolgan."],
+["intriguing","/ɪnˈtriːɡɪŋ/","qiziqarli","C1","arousing curiosity","fascinating, compelling","dull","Competing theories make it intriguing.","Raqobat qiluvchi nazariyalar uni qiziqarli qiladi."],
+["ambiguous","/æmˈbɪɡjuəs/","noaniq","C1","having more than one meaning","unclear, equivocal","unambiguous","The earliest evidence is ambiguous.","Eng qadimgi dalil noaniq."],
+["chronicle","/ˈkrɒnɪkəl/","yilnoma","C1","a written record of events","record, account","—","The chronicle mentions a protective formula.","Yilnomada himoya formulasi tilga olinadi."],
+["formula","/ˈfɔːmjʊlə/","formula","B2","a fixed set of words for a purpose","expression","—","The formula was believed to have power.","Formula kuchga ega deb ishonilgan."],
+["phonetics","/fəˈnetɪks/","fonetika","C1","the study of speech sounds","—","—","Phonetics helps explain word power.","Fonetika so'z kuchini tushuntirishga yordam beradi."],
+["plosive","/ˈpləʊsɪv/","portlovchi (undoshlar)","C1","a consonant with a burst of air","—","—","'B' and 'd' are plosive consonants.","'B' va 'd' portlovchi undoshlardir."],
+["lullaby","/ˈlʌləbaɪ/","alla","B2","a soothing song for children","cradle song","—","Lullabies use repetitive patterns.","Allalar takrorlanuvchi naqshlardan foydalanadi."],
+["perception","/pəˈsepʃən/","idrok","C1","the way something is understood","understanding","misunderstanding","Language shapes perception.","Til idrokni shakllantiradi."],
+["adopt","/əˈdɒpt/","qabul qilmoq","B2","to take up or embrace","take up, embrace","reject","The word was adopted into many languages.","So'z ko'p tillarga qabul qilindi."],
+["loanword","/ˈləʊnwɜːd/","o'zlashma so'z","C1","a word borrowed from another language","borrowing","—","'Abracadabra' is a loanword in many languages.","'Abrakadabra' ko'p tillarda o'zlashma so'zdir."],
+["gibberish","/ˈdʒɪbərɪʃ/","bema'ni gap","C1","nonsense or meaningless speech","nonsense, babble","sense","Sometimes it means gibberish.","Ba'zan u bema'ni gapni anglatadi."],
+["chaotic","/keɪˈɒtɪk/","tartibsiz","B2","in a state of disorder","disordered, messy","orderly","Chaotic writing is hard to read.","Tartibsiz yozuvni o'qish qiyin."],
+["blur","/blɜː/","xiralashtirmoq","B2","to make unclear","obscure, dim","clarify","Magic words blur meaning and sound.","Sehrli so'zlar ma'no va jarangni xiralashtiradi."],
+["placebo","/pləˈsiːbəʊ/","platsebo","C1","an inert treatment with real effects","dummy treatment","—","The placebo effect is well-studied.","Platsebo effekti yaxshi o'rganilgan."],
+["inert","/ɪˈnɜːt/","inert, ta'sirsiz","C1","lacking active properties","inactive, passive","active","Placebos contain inert substances.","Platsebolar inert moddalarni o'z ichiga oladi."],
+["physiological","/ˌfɪziəˈlɒdʒɪkəl/","fiziologik","C1","relating to body functions","biological, bodily","psychological","Placebos produce physiological effects.","Platsebolar fiziologik ta'sirlar beradi."],
+["endorphin","/enˈdɔːfɪn/","endorfin","C1","a natural pain-relieving hormone","painkiller hormone","—","The brain releases endorphins.","Miya endorfinlarni chiqaradi."],
+["harness","/ˈhɑːnɪs/","foydalanmoq","C1","to control and use something","utilise, exploit","waste","Scientists harness the placebo effect.","Olimlar platsebo effektidan foydalanadilar."],
+["superstition","/ˌsuːpəˈstɪʃən/","xurofot","B2","an irrational belief","superstitious belief","rationality","Superstitions persist despite science.","Xurofotlar ilmga qaramay saqlanadi."],
+["persistence","/pəˈsɪstəns/","davomiylik","C1","the fact of continuing","continuation, endurance","cessation","The persistence of superstition is curious.","Xurofotning davomiyligi qiziqarli."],
+["pattern-seeking","/ˈpætən ˈsiːkɪŋ/","naqsh izlash","C1","the tendency to find patterns","—","—","Humans are pattern-seeking creatures.","Odamlar naqsh izlovchi mavjudotlardir."],
+["influence","/ˈɪnfluəns/","ta'sir qilmoq","B1","to affect something","affect, shape","—","Words influence our perception.","So'zlar idrokimizga ta'sir qiladi."],
+["obsolete","/ˈɒbsəliːt/","eskirgan","C1","no longer in use","outdated, archaic","modern","Magic words are not obsolete.","Sehrli so'zlar eskirgan emas."],
+["incantation","/ˌɪnkænˈteɪʃən/","afsun","C1","words used in magic","spell, charm","—","Voice commands are modern incantations.","Ovozli buyruqlar zamonaviy afsunlardir."],
+["uncanny","/ʌnˈkæni/","g'ayrioddiy","C1","strange and mysterious","eerie, strange","ordinary","Voice AI feels uncanny.","Ovozli AI g'ayrioddiy tuyuladi."],
+["embedded","/ɪmˈbedɪd/","singdirilgan","C1","firmly fixed within something","integrated, built-in","detached","Technology is embedded in our lives.","Texnologiya hayotimizga singdirilgan."],
+["interface","/ˈɪntəfeɪs/","interfeys","B2","a point where two systems meet","connection","—","Digital interfaces respond to voice.","Raqamli interfeyslar ovozga javob beradi."],
+["anthropologist","/ˌænθrəˈpɒlədʒɪst/","antropolog","C1","a scholar who studies human societies","social scientist","—","Anthropologists study magical beliefs.","Antropologlar sehrli e'tiqodlarni o'rganadilar."],
+["uncertainty","/ʌnˈsɜːtənti/","noaniqlik","B2","the state of not knowing","ambiguity","certainty","Uncertainty increases magical thinking.","Noaniqlik sehrli fikrlashni kuchaytiradi."],
+["cognitive","/ˈkɒɡnətɪv/","kognitiv","C1","related to thinking and learning","mental","physical","Magical thinking is cognitive.","Sehrli fikrlash kognitivdir."],
+["defy","/dɪˈfaɪ/","qarshi chiqmoq","C1","to resist or oppose","resist, challenge","obey","The belief defies natural laws.","E'tiqod tabiat qonunlariga qarshi chiqadi."],
+["deity","/ˈdeɪəti/","xudo","C1","a god or goddess","god, divine being","mortal","Abraxas was a Gnostic deity.","Abraksas gnostic xudosi edi."],
+["numerological","/ˌnjuːmərəˈlɒdʒɪkəl/","numerologik","C1","related to number mysticism","—","—","Numerological value made it powerful.","Numerologik qiymat uni kuchli qildi."],
+["inscribe","/ɪnˈskraɪb/","yozib qo'ymoq","C1","to write or carve on something","engrave, carve","erase","Gems were inscribed with symbols.","Qimmatbaho toshlarga ramzlar yozilgan."],
+["resonance","/ˈrezənəns/","rezonans","C1","a deep, emotional connection","echo, connection","—","The tradition has cultural resonance.","An'ana madaniy rezonansga ega."],
+["longing","/ˈlɒŋɪŋ/","intilish","C1","a strong desire","yearning, desire","indifference","Humans have a longing for meaning.","Odamlarda ma'no uchun intilish bor."],
+["credibility","/ˌkredəˈbɪləti/","ishonchlilik","C1","the quality of being trusted","trustworthiness","doubt","The word lost medical credibility.","So'z tibbiy ishonchliligini yo'qotdi."],
+["dramatic","/drəˈmætɪk/","dramatik","B2","relating to drama; striking","theatrical, striking","ordinary","The word became a dramatic device.","So'z dramatik vositaga aylandi."],
+["suspense","/səˈspens/","hayajon, kutish","B2","a feeling of excited uncertainty","tension, anticipation","calm","It created suspense in shows.","U shoularda hayajon yaratdi."],
+["cement","/sɪˈment/","mustahkamlamoq","C1","to establish firmly","establish, solidify","weaken","It cemented the word's association with magic.","Bu so'zning sehr bilan aloqasini mustahkamladi."],
+["catchphrase","/ˈkætʃfreɪz/","shior, ibora","C1","a memorable phrase","slogan","—","It became a theatrical catchphrase.","U sahnaviy iboraga aylandi."],
+["shorthand","/ˈʃɔːthænd/","qisqartma","C1","a short way of expressing something","abbreviation","—","The word is shorthand for magic.","So'z sehr uchun qisqartmadir."],
+["touchstone","/ˈtʌtʃstəʊn/","mezon, belgi","C1","a standard or reference point","standard, benchmark","—","It's a cultural touchstone.","Bu madaniy mezondir."],
+["transcend","/trænˈsend/","oshib ketmoq","C1","to go beyond limits","surpass, exceed","—","The word transcended its origins.","So'z o'z kelib chiqishidan oshib ketdi."],
+["obscure","/əbˈskjʊə/","noaniq, tushunarsiz","C1","not well known","unknown, unclear","famous","Its obscure origins add mystery.","Noaniq kelib chiqishi sir qo'shadi."]
+];
+
+/* ============================================================
+   VOCABULARY RENDER
+   ============================================================ */
+let mastered=new Set(JSON.parse(localStorage.getItem('abraMastered')||'[]'));
+let current=[...words];
+const grid=$('#cards');
+
+function render(){
+  let q=$('#search').value.toLowerCase();
+  let lv=$('#level').value;
+  let st=$('#status').value;
+  let list=current.filter(w=>
+    (lv==='all'||w[3]===lv)&&
+    (st==='all'||(st==='known'?mastered.has(w[0]):!mastered.has(w[0])))&&
+    w.join(' ').toLowerCase().includes(q)
+  );
+  grid.innerHTML=list.map(w=>`
+    <article class="word ${mastered.has(w[0])?'known':''}">
+      <div class="word-top">
+        <h3>${w[0]}</h3>
+        <span class="level">${w[3]}</span>
+      </div>
+      <div class="ipa">${w[1]}</div>
+      <div class="meaning">${w[2]}</div>
+      <p class="definition">${w[4]}</p>
+      <div class="meta"><b>Synonyms:</b> ${w[5]}</div>
+      <div class="meta"><b>Antonyms:</b> ${w[6]}</div>
+      <div class="example"><em>${w[7]}</em><br>${w[8]}</div>
+      <div class="word-actions">
+        <button class="btn" onclick="speakWord('${w[0]}')">🔊 Listen</button>
+        <button class="btn ${mastered.has(w[0])?'active':''}" onclick="toggleKnown('${w[0]}')">${mastered.has(w[0])?'✓ Mastered':'Mark learned'}</button>
+      </div>
+    </article>
+  `).join('')||'<div class="empty">No matching cards. Try another search or filter.</div>';
+  updateStats();
+}
+
+function updateStats(){
+  let n=words.length,k=mastered.size;
+  $('#total').textContent=n;
+  $('#known').textContent=k;
+  $('#review').textContent=n-k;
+  $('#percent').textContent=Math.round(k/n*100)+'%';
+  $('#progress').style.width=(k/n*100)+'%';
+  $('#fcTotal').textContent=n;
+}
+
+function toggleKnown(w){
+  mastered.has(w)?mastered.delete(w):mastered.add(w);
+  localStorage.setItem('abraMastered',JSON.stringify([...mastered]));
+  render();
+}
+function speakWord(w){
+  if('speechSynthesis' in window){
+    speechSynthesis.cancel();
+    let u=new SpeechSynthesisUtterance(w);
+    u.lang='en-GB';
+    speechSynthesis.speak(u);
+  }
+}
+$('#search').addEventListener('input',render);
+$('#level').addEventListener('change',render);
+$('#status').addEventListener('change',render);
+$('#shuffle').onclick=()=>{current.sort(()=>Math.random()-.5);render();};
+render();
+
+/* ============================================================
+   FLASHCARD
+   ============================================================ */
+let fcIndex=0;
+let fcList=[...words];
+
+function renderFlashcard(){
+  if(fcList.length===0){return;}
+  const w=fcList[fcIndex];
+  $('#fcIndex').textContent=fcIndex+1;
+  $('#fcTotal').textContent=fcList.length;
+  $('#fcLevelBadge').textContent=w[3];
+  $('#fcWord').textContent=w[0];
+  $('#fcIpa').textContent=w[1];
+  $('#fcMeaning').textContent=w[2];
+  $('#fcDef').textContent=w[4];
+  $('#fcExample').textContent='"'+w[7]+'"';
+  $('#flashcard').classList.remove('flipped');
+}
+renderFlashcard();
+
+$('#flashcard').onclick=()=>$('#flashcard').classList.toggle('flipped');
+$('#fcFlip').onclick=()=>$('#flashcard').classList.toggle('flipped');
+$('#fcNext').onclick=()=>{fcIndex=(fcIndex+1)%fcList.length;renderFlashcard();};
+$('#fcPrev').onclick=()=>{fcIndex=(fcIndex-1+fcList.length)%fcList.length;renderFlashcard();};
+$('#fcSpeak').onclick=()=>{
+  const w=fcList[fcIndex];
+  if(w)speakWord(w[0]);
+};
+
+/* ============================================================
+   QUIZ (10 questions)
+   ============================================================ */
+const qs=[
+  ["What is one of the earliest recorded contexts for the word?",["A nineteenth-century play","A second-century medical text","A modern dictionary"],1,"The article summary links an early appearance to a second-century medical text."],
+  ["What was the written charm believed to do?",["Relieve fever","Predict the future","Teach languages"],0,"It was believed to help with fever."],
+  ["What is known about the word's etymology?",["One origin is universally accepted","Its origin is still uncertain","It definitely comes from one modern language"],1,"Several explanations exist, but none is universally accepted."],
+  ["What happened as medical knowledge advanced?",["Its therapeutic role receded","It became a medical treatment","It disappeared from all language"],0,"The supposed therapeutic function gradually declined."],
+  ["By the nineteenth century, the word was increasingly linked to…",["Agriculture","Stage performance and magic","Navigation"],1,"The summary connects it with performers, illusion and theatrical mystery."],
+  ["Which statement is the most careful historical conclusion?",["Ancient people's belief proves the charm worked","The word's origin is certain","Historical beliefs do not by themselves prove medical effectiveness"],2,"A historical belief is not scientific evidence of effectiveness."],
+  ["Where is 'Abraxas' found in mystical traditions?",["Gnostic texts","Shakespeare plays","Modern novels"],0,"Abraxas was a mystical name in Gnostic traditions."],
+  ["What does the placebo effect demonstrate?",["Modern medicine is fake","Belief can produce real effects","Charms always work"],1,"The placebo effect shows belief can produce physiological effects."],
+  ["What percentage of Americans admit superstition?",["30%","60%","90%"],1,"A 2018 survey found 60% admit some superstition."],
+  ["How do voice assistants resemble magic words?",["They are invisible formulas","They don't work","They are ancient"],0,"Voice commands function like modern incantations."]
+];
+
+function buildQuiz(){
+  $('#questions').innerHTML=qs.map((q,i)=>`
+    <div class="question" data-q="${i}">
+      <b>${i+1}. ${q[0]}</b>
+      <div class="options">
+        ${q[1].map((a,j)=>`<button class="btn" data-a="${j}">${a}</button>`).join('')}
+      </div>
+      <div class="small" id="fb${i}"></div>
+    </div>
+  `).join('');
+  document.querySelectorAll('.options button').forEach(b=>{
+    b.onclick=()=>{
+      let p=b.closest('.question');
+      if(p.classList.contains('locked'))return;
+      p.querySelectorAll('button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+    };
+  });
+}
+buildQuiz();
+
+$('#check').onclick=()=>{
+  let score=0;
+  qs.forEach((q,i)=>{
+    let p=document.querySelector(`[data-q="${i}"]`);
+    p.classList.add('locked');
+    let b=p.querySelector('.active');
+    let v=b?+b.dataset.a:-1;
+    p.querySelectorAll('button').forEach((x,j)=>{
+      x.style.pointerEvents='none';
+      if(j===q[2])x.classList.add('correct');
+      else if(j===v)x.classList.add('wrong');
+    });
+    if(v===q[2])score++;
+    $('#fb'+i).textContent=q[3];
+  });
+  $('#result').hidden=false;
+  $('#result').textContent=`Your score: ${score}/${qs.length} (${Math.round(score/qs.length*100)}%). Review the explanations and try again.`;
+};
+$('#reset').onclick=()=>{buildQuiz();$('#result').hidden=true;};
+
+/* ============================================================
+   WRITING STUDIO
+   ============================================================ */
+$('#count').onclick=()=>{
+  let n=$('#draft').value.trim().split(/\s+/).filter(Boolean).length;
+  $('#wordcount').textContent=`Word count: ${n}. ${
+    n<100?'Add more detail to reach 100–140 words.':
+    n>140?'Try to make your response more concise.':
+    'You are within the target range.'
+  }`;
+};
+$('#save').onclick=()=>{
+  localStorage.setItem('abraDraft',$('#draft').value);
+  $('#wordcount').textContent='Draft saved in this browser.';
+  toast('Draft saved');
+};
+try{$('#draft').value=localStorage.getItem('abraDraft')||'';}catch(e){}
+
+/* ============================================================
+   SPEAKING TIMER
+   ============================================================ */
+let timer=null,remaining=45;
+function showTime(){
+  $('#timerDisplay').textContent=`00:${String(remaining).padStart(2,'0')}`;
+}
+$('#startTimer').onclick=()=>{
+  if(timer)clearInterval(timer);
+  remaining=45;
+  showTime();
+  timer=setInterval(()=>{
+    remaining--;
+    showTime();
+    if(remaining<=0){
+      clearInterval(timer);
+      timer=null;
+      $('#timerDisplay').textContent="Time's up!";
+    }
+  },1000);
+};
+
+/* ============================================================
+   VISIBILITY
+   ============================================================ */
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&'speechSynthesis' in window)speechSynthesis.cancel();
+});
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+updateProgress();
+</script>
+
+</body>
+</html>
