@@ -1,21 +1,13 @@
 /* ============================================================
-   LINKING WORDS — CSS v4.0 (MUKAMMAL)
-   render-linking.js ga 100% moslangan
-   Kategoriya → So'zlar → Detail (3 qatlam)
+   LINKING + VOCABULARY — CSS v6.0 (MUKAMMAL)
    Barcha ranglar style.css dan
    ============================================================ */
 
 /* ============================================================
    0. KONTEYNER
    ============================================================ */
-#linking {
-  padding: 8px 0;
-  position: relative;
-}
+#linking { padding: 8px 0; position: relative; }
 
-/* ============================================================
-   1. GRID — umumiy
-   ============================================================ */
 #linking .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
@@ -23,7 +15,7 @@
 }
 
 /* ============================================================
-   2. KATEGORIYA KARTOCHKASI — renderLinkingCategories()
+   1. LINKING — KATEGORIYA KARTOCHKASI
    ============================================================ */
 #linking .linking-category-card {
   background: var(--bg-card);
@@ -44,10 +36,8 @@
 #linking .linking-category-card::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 5px;
+  top: 0; left: 0;
+  width: 100%; height: 5px;
   background: linear-gradient(90deg, var(--purple) 0%, var(--secondary) 100%);
   z-index: 2;
 }
@@ -55,10 +45,8 @@
 #linking .linking-category-card::after {
   content: '';
   position: absolute;
-  top: -20%;
-  right: -20%;
-  width: 220px;
-  height: 220px;
+  top: -20%; right: -20%;
+  width: 220px; height: 220px;
   background: radial-gradient(circle, var(--purple-bg) 0%, transparent 70%);
   opacity: 0;
   transition: opacity var(--transition-slow);
@@ -75,15 +63,8 @@
 #linking .linking-category-card:hover::after { opacity: 1; }
 #linking .linking-category-card > * { position: relative; z-index: 1; }
 
-#linking .linking-category-card:focus-visible {
-  outline: 2px solid var(--purple);
-  outline-offset: 3px;
-}
-
-/* Icon */
 #linking .category-icon-wrap {
-  width: 64px;
-  height: 64px;
+  width: 64px; height: 64px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -100,22 +81,9 @@
   box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3);
 }
 
-#linking .category-icon {
-  font-size: 2rem;
-  line-height: 1;
-  transition: filter var(--transition);
-}
-
-#linking .linking-category-card:hover .category-icon {
-  filter: brightness(0) invert(1);
-}
-
-#linking .category-badge-row {
-  display: flex;
-  gap: 0.4rem;
-  margin-bottom: 0.85rem;
-  flex-wrap: wrap;
-}
+#linking .category-icon { font-size: 2rem; line-height: 1; transition: filter var(--transition); }
+#linking .linking-category-card:hover .category-icon { filter: brightness(0) invert(1); }
+#linking .category-badge-row { display: flex; gap: 0.4rem; margin-bottom: 0.85rem; flex-wrap: wrap; }
 
 #linking .category-title {
   font-family: var(--font-display);
@@ -146,12 +114,7 @@
   flex: 1;
 }
 
-#linking .category-preview {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-bottom: 1.25rem;
-}
+#linking .category-preview { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
 
 #linking .category-preview-tag {
   font-size: 0.75rem;
@@ -184,7 +147,7 @@
 #linking .category-btn { margin-top: auto; }
 
 /* ============================================================
-   3. SO'Z KARTOCHKASI — openLinkingCategory() ichida
+   2. LINKING — SO'Z KARTOCHKASI
    ============================================================ */
 #linking .linking-card {
   background: var(--bg-card);
@@ -203,10 +166,8 @@
 #linking .linking-card::after {
   content: '';
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 140px;
-  height: 140px;
+  top: 0; right: 0;
+  width: 140px; height: 140px;
   background: radial-gradient(circle at top right, var(--purple-bg), transparent 70%);
   opacity: 0;
   transition: opacity var(--transition-slow);
@@ -224,13 +185,8 @@
 #linking .linking-card:hover::after { opacity: 1; }
 #linking .linking-card > * { position: relative; z-index: 1; }
 
-#linking .linking-card:focus-visible {
-  outline: 2px solid var(--purple);
-  outline-offset: 3px;
-}
-
 /* ============================================================
-   4. BADGE — hamma joyda
+   3. BADGE
    ============================================================ */
 #linking .badge-row {
   display: flex;
@@ -288,7 +244,7 @@
 }
 
 /* ============================================================
-   5. SO'Z MATNI
+   4. SO'Z MATNI
    ============================================================ */
 #linking .linking-word {
   font-family: var(--font-display);
@@ -302,21 +258,8 @@
 }
 
 #linking .linking-card:hover .linking-word { color: var(--purple-text); }
-
-#linking .linking-ipa {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  margin-bottom: 0.85rem;
-}
-
-#linking .linking-uz {
-  font-size: 0.92rem;
-  color: var(--text);
-  margin-bottom: 1rem;
-  font-weight: 500;
-  line-height: 1.6;
-}
+#linking .linking-ipa { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.85rem; }
+#linking .linking-uz { font-size: 0.92rem; color: var(--text); margin-bottom: 1rem; font-weight: 500; line-height: 1.6; }
 
 #linking .linking-example {
   font-size: 0.85rem;
@@ -336,7 +279,7 @@
 }
 
 /* ============================================================
-   6. TUGMA — btn-detail
+   5. TUGMA
    ============================================================ */
 #linking .btn-detail {
   display: flex;
@@ -370,7 +313,7 @@
 #linking .linking-category-card:hover .btn-detail .arrow { transform: translateX(3px); }
 
 /* ============================================================
-   7. DETAIL WRAPPER — #linkingDetailPage ichida
+   6. DETAIL WRAPPER
    ============================================================ */
 #linkingDetailPage .linking-detail-wrapper {
   max-width: 1000px;
@@ -379,7 +322,7 @@
 }
 
 /* ============================================================
-   8. KATEGORIYA HERO — openLinkingCategory() ichida
+   7. KATEGORIYA HERO
    ============================================================ */
 #linkingDetailPage .linking-category-hero {
   display: flex;
@@ -399,18 +342,15 @@
 #linkingDetailPage .linking-category-hero::before {
   content: '';
   position: absolute;
-  top: -30%;
-  right: -10%;
-  width: 300px;
-  height: 300px;
+  top: -30%; right: -10%;
+  width: 300px; height: 300px;
   background: radial-gradient(circle, var(--purple-bg) 0%, transparent 70%);
   pointer-events: none;
 }
 
 #linkingDetailPage .category-hero-icon {
   flex-shrink: 0;
-  width: 80px;
-  height: 80px;
+  width: 80px; height: 80px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -422,12 +362,7 @@
   z-index: 1;
 }
 
-#linkingDetailPage .category-hero-content {
-  flex: 1;
-  min-width: 0;
-  position: relative;
-  z-index: 1;
-}
+#linkingDetailPage .category-hero-content { flex: 1; min-width: 0; position: relative; z-index: 1; }
 
 #linkingDetailPage .category-hero-content h1 {
   font-family: var(--font-display);
@@ -454,14 +389,10 @@
   max-width: 700px;
 }
 
-#linkingDetailPage .category-hero-stats {
-  display: flex;
-  gap: 0.4rem;
-  flex-wrap: wrap;
-}
+#linkingDetailPage .category-hero-stats { display: flex; gap: 0.4rem; flex-wrap: wrap; }
 
 /* ============================================================
-   9. SO'Z HERO — openLinkingDetail() ichida
+   8. SO'Z HERO
    ============================================================ */
 #linkingDetailPage .linking-detail-header {
   position: relative;
@@ -477,10 +408,8 @@
 #linkingDetailPage .linking-detail-header::before {
   content: '';
   position: absolute;
-  top: -60%;
-  right: -30%;
-  width: 180%;
-  height: 220%;
+  top: -60%; right: -30%;
+  width: 180%; height: 220%;
   background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 55%);
   pointer-events: none;
   animation: lwGlowPulse 8s ease-in-out infinite;
@@ -489,10 +418,8 @@
 #linkingDetailPage .linking-detail-header::after {
   content: '';
   position: absolute;
-  bottom: -60%;
-  left: -30%;
-  width: 160%;
-  height: 200%;
+  bottom: -60%; left: -30%;
+  width: 160%; height: 200%;
   background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, transparent 60%);
   pointer-events: none;
   animation: lwGlowPulse 10s ease-in-out infinite reverse;
@@ -500,17 +427,11 @@
 
 @keyframes lwGlowPulse {
   0%, 100% { transform: scale(1); opacity: 0.5; }
-  50%      { transform: scale(1.15); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 0.8; }
 }
 
 #linkingDetailPage .linking-header-content { position: relative; z-index: 2; }
-
-#linkingDetailPage .linking-badge-row {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  margin-bottom: 1.25rem;
-}
+#linkingDetailPage .linking-badge-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
 
 #linkingDetailPage .linking-detail-header .badge {
   background: rgba(255, 255, 255, 0.22);
@@ -580,13 +501,7 @@
   flex-wrap: wrap;
 }
 
-#linkingDetailPage .header-stat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.15rem;
-  padding: 0 0.75rem;
-}
+#linkingDetailPage .header-stat { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 0 0.75rem; }
 
 #linkingDetailPage .header-stat-value {
   font-family: var(--font-display);
@@ -604,14 +519,10 @@
   font-weight: 600;
 }
 
-#linkingDetailPage .header-stat-divider {
-  width: 1px;
-  height: 32px;
-  background: rgba(255, 255, 255, 0.25);
-}
+#linkingDetailPage .header-stat-divider { width: 1px; height: 32px; background: rgba(255, 255, 255, 0.25); }
 
 /* ============================================================
-   10. QUICK NAV — 7 ta tugma
+   9. QUICK NAV
    ============================================================ */
 #linkingDetailPage .linking-quick-nav {
   display: flex;
@@ -657,7 +568,7 @@
 }
 
 /* ============================================================
-   11. DETAIL BODY
+   10. DETAIL BODY
    ============================================================ */
 #linkingDetailPage .linking-detail-body {
   display: flex;
@@ -666,7 +577,7 @@
 }
 
 /* ============================================================
-   12. DETAIL BLOCK — 8 ta blok
+   11. DETAIL BLOCK
    ============================================================ */
 #linkingDetailPage .detail-block {
   position: relative;
@@ -683,10 +594,8 @@
 #linkingDetailPage .detail-block::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 4px;
-  height: 100%;
+  top: 0; left: 0;
+  width: 4px; height: 100%;
   background: linear-gradient(180deg, var(--purple) 0%, var(--purple-text) 100%);
   opacity: 0.7;
   transition: opacity var(--transition);
@@ -720,8 +629,7 @@
 
 #linkingDetailPage .detail-block-icon {
   flex-shrink: 0;
-  width: 52px;
-  height: 52px;
+  width: 52px; height: 52px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -764,7 +672,7 @@
 }
 
 /* ============================================================
-   13. QAYERDA ISHLATILADI — where-item
+   12. QAYERDA ISHLATILADI
    ============================================================ */
 #linkingDetailPage .linking-where-list {
   display: grid;
@@ -796,8 +704,7 @@
 
 #linkingDetailPage .where-item-icon {
   flex-shrink: 0;
-  width: 24px;
-  height: 24px;
+  width: 24px; height: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -809,7 +716,7 @@
 }
 
 /* ============================================================
-   14. TUSHUNTIRISH — explanation-card
+   13. TUSHUNTIRISH
    ============================================================ */
 #linkingDetailPage .explanation-card {
   padding: 1.5rem 1.75rem;
@@ -827,7 +734,7 @@
 }
 
 /* ============================================================
-   15. MISOLLAR — linking-example-card
+   14. MISOLLAR
    ============================================================ */
 #linkingDetailPage .examples-list {
   display: flex;
@@ -855,8 +762,7 @@
 
 #linkingDetailPage .example-card-number {
   flex-shrink: 0;
-  width: 36px;
-  height: 36px;
+  width: 36px; height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -869,10 +775,7 @@
   box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
 }
 
-#linkingDetailPage .example-card-content {
-  flex: 1;
-  min-width: 0;
-}
+#linkingDetailPage .example-card-content { flex: 1; min-width: 0; }
 
 #linkingDetailPage .linking-example-sentence {
   font-size: 1.02rem;
@@ -899,13 +802,9 @@
 }
 
 /* ============================================================
-   16. SINONIMLAR — synonym-tag
+   15. SINONIMLAR
    ============================================================ */
-#linkingDetailPage .linking-synonyms {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-}
+#linkingDetailPage .linking-synonyms { display: flex; flex-wrap: wrap; gap: 0.65rem; }
 
 #linkingDetailPage .synonym-tag {
   display: inline-flex;
@@ -924,11 +823,7 @@
   position: relative;
 }
 
-#linkingDetailPage .synonym-tag::before {
-  content: '↔';
-  font-weight: 800;
-  opacity: 0.7;
-}
+#linkingDetailPage .synonym-tag::before { content: '↔'; font-weight: 800; opacity: 0.7; }
 
 #linkingDetailPage .synonym-tag:hover {
   background: var(--purple);
@@ -940,7 +835,7 @@
 #linkingDetailPage .synonym-tag:hover::before { opacity: 1; }
 
 /* ============================================================
-   17. GRAMMATIKA — grammar-card
+   16. GRAMMATIKA
    ============================================================ */
 #linkingDetailPage .grammar-card {
   display: flex;
@@ -951,11 +846,7 @@
   border-left: 4px solid var(--info);
 }
 
-#linkingDetailPage .grammar-card-icon {
-  flex-shrink: 0;
-  font-size: 2rem;
-  line-height: 1;
-}
+#linkingDetailPage .grammar-card-icon { flex-shrink: 0; font-size: 2rem; line-height: 1; }
 
 #linkingDetailPage .grammar-card p {
   font-size: 0.95rem;
@@ -966,13 +857,9 @@
 }
 
 /* ============================================================
-   18. XATOLAR — mistake-item
+   17. XATOLAR
    ============================================================ */
-#linkingDetailPage .linking-mistakes-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
+#linkingDetailPage .linking-mistakes-list { display: flex; flex-direction: column; gap: 0.75rem; }
 
 #linkingDetailPage .mistake-item {
   display: flex;
@@ -989,8 +876,7 @@
 
 #linkingDetailPage .mistake-item-icon {
   flex-shrink: 0;
-  width: 26px;
-  height: 26px;
+  width: 26px; height: 26px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1006,9 +892,7 @@
   color: var(--danger-text);
 }
 
-#linkingDetailPage .mistake-wrong .mistake-item-icon {
-  background: var(--danger);
-}
+#linkingDetailPage .mistake-wrong .mistake-item-icon { background: var(--danger); }
 
 #linkingDetailPage .mistake-correct {
   background: linear-gradient(135deg, var(--success-bg) 0%, rgba(13, 148, 136, 0.02) 100%);
@@ -1016,21 +900,13 @@
   color: var(--success-text);
 }
 
-#linkingDetailPage .mistake-correct .mistake-item-icon {
-  background: var(--success);
-}
+#linkingDetailPage .mistake-correct .mistake-item-icon { background: var(--success); }
 
-#linkingDetailPage .mistake-item:hover {
-  transform: translateX(4px);
-  box-shadow: var(--shadow-sm);
-}
-
-#linkingDetailPage .mistake-item-text {
-  font-family: var(--font-mono);
-}
+#linkingDetailPage .mistake-item:hover { transform: translateX(4px); box-shadow: var(--shadow-sm); }
+#linkingDetailPage .mistake-item-text { font-family: var(--font-mono); }
 
 /* ============================================================
-   19. IELTS MASLAHAT — ielts-tip-block
+   18. IELTS MASLAHAT
    ============================================================ */
 #linkingDetailPage .detail-block.ielts-tip-block {
   background: linear-gradient(135deg, rgba(217, 119, 6, 0.08) 0%, rgba(124, 58, 237, 0.08) 100%);
@@ -1059,11 +935,7 @@
   -webkit-backdrop-filter: blur(10px);
 }
 
-#linkingDetailPage .ielts-tip-icon {
-  flex-shrink: 0;
-  font-size: 2.5rem;
-  line-height: 1;
-}
+#linkingDetailPage .ielts-tip-icon { flex-shrink: 0; font-size: 2.5rem; line-height: 1; }
 
 #linkingDetailPage .ielts-tip-card p {
   font-size: 1rem;
@@ -1074,13 +946,9 @@
 }
 
 /* ============================================================
-   20. TEGLAR — tag-item
+   19. TEGLAR
    ============================================================ */
-#linkingDetailPage .linking-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-}
+#linkingDetailPage .linking-tags { display: flex; flex-wrap: wrap; gap: 0.55rem; }
 
 #linkingDetailPage .tag-item {
   display: inline-flex;
@@ -1098,11 +966,7 @@
   cursor: default;
 }
 
-#linkingDetailPage .tag-item::before {
-  content: '#';
-  color: var(--primary);
-  font-weight: 800;
-}
+#linkingDetailPage .tag-item::before { content: '#'; color: var(--primary); font-weight: 800; }
 
 #linkingDetailPage .tag-item:hover {
   background: var(--primary-soft);
@@ -1112,7 +976,7 @@
 }
 
 /* ============================================================
-   21. ORQAGA TUGMASI — back-btn
+   20. ORQAGA TUGMASI
    ============================================================ */
 #linkingDetailPage .back-btn {
   display: inline-flex;
@@ -1148,10 +1012,12 @@
 #linkingDetailPage .back-btn:hover::before { transform: translateX(-3px); }
 
 /* ============================================================
-   22. EMPTY STATE
+   21. EMPTY STATE
    ============================================================ */
 #linking .empty-state,
-#linkingDetailPage .empty-state {
+#linkingDetailPage .empty-state,
+#vocab .empty-state,
+#vocabDetailPage .empty-state {
   text-align: center;
   padding: 3rem 1rem;
   color: var(--text-muted);
@@ -1160,7 +1026,7 @@
 }
 
 /* ============================================================
-   23. RESPONSIVE
+   22. LINKING RESPONSIVE
    ============================================================ */
 @media (max-width: 768px) {
   #linking .grid { grid-template-columns: 1fr; }
@@ -1173,10 +1039,7 @@
   }
   #linkingDetailPage .category-hero-icon { width: 64px; height: 64px; font-size: 2rem; }
   #linkingDetailPage .category-hero-stats { justify-content: center; }
-  #linkingDetailPage .linking-detail-header {
-    padding: 2rem 1.5rem;
-    border-radius: var(--radius-lg);
-  }
+  #linkingDetailPage .linking-detail-header { padding: 2rem 1.5rem; border-radius: var(--radius-lg); }
   #linkingDetailPage .linking-detail-header h1 { font-size: 2rem; }
   #linkingDetailPage .linking-uz-large { font-size: 1rem; }
   #linkingDetailPage .linking-header-stats { width: 100%; justify-content: center; }
@@ -1215,32 +1078,8 @@
 }
 
 /* ============================================================
-   24. ACCESSIBILITY & MOTION
+   23. LINKING DETAIL PAGE ICHIDAGI SO'Z KARTOCHKALARI
    ============================================================ */
-#linking .linking-category-card:focus-visible,
-#linking .linking-card:focus-visible,
-#linking .btn-detail:focus-visible,
-#linkingDetailPage .back-btn:focus-visible,
-#linkingDetailPage .quick-nav-item:focus-visible {
-  outline: 2px solid var(--purple);
-  outline-offset: 3px;
-  box-shadow: 0 0 0 4px var(--purple-bg);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #linking *, #linking *::before, #linking *::after,
-  #linkingDetailPage *, #linkingDetailPage *::before, #linkingDetailPage *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-/* ============================================================
-   TUZATISH: #linkingDetailPage ichidagi so'z kartochkalari
-   openLinkingCategory() da #linkingDetailPage ga yoziladi
-   ============================================================ */
-
-/* So'z kartochkasi — #linkingDetailPage ichida */
 #linkingDetailPage .linking-card {
   background: var(--bg-card);
   border-radius: var(--radius-lg);
@@ -1258,10 +1097,8 @@
 #linkingDetailPage .linking-card::after {
   content: '';
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 140px;
-  height: 140px;
+  top: 0; right: 0;
+  width: 140px; height: 140px;
   background: radial-gradient(circle at top right, var(--purple-bg), transparent 70%);
   opacity: 0;
   transition: opacity var(--transition-slow);
@@ -1279,12 +1116,6 @@
 #linkingDetailPage .linking-card:hover::after { opacity: 1; }
 #linkingDetailPage .linking-card > * { position: relative; z-index: 1; }
 
-#linkingDetailPage .linking-card:focus-visible {
-  outline: 2px solid var(--purple);
-  outline-offset: 3px;
-}
-
-/* Badge row — #linkingDetailPage ichida */
 #linkingDetailPage .badge-row {
   display: flex;
   gap: 0.4rem;
@@ -1309,38 +1140,12 @@
   line-height: 1.3;
 }
 
-#linkingDetailPage .badge.level-B1 {
-  background: var(--level-b1-bg);
-  color: var(--level-b1);
-  border-color: var(--level-b1-border);
-}
+#linkingDetailPage .badge.level-B1 { background: var(--level-b1-bg); color: var(--level-b1); border-color: var(--level-b1-border); }
+#linkingDetailPage .badge.level-B2 { background: var(--level-b2-bg); color: var(--level-b2); border-color: var(--level-b2-border); }
+#linkingDetailPage .badge.level-C1 { background: var(--level-c1-bg); color: var(--level-c1); border-color: var(--level-c1-border); }
+#linkingDetailPage .badge.idtag { background: var(--bg-deep); color: var(--text-muted); border-color: var(--border); font-family: var(--font-mono); }
+#linkingDetailPage .badge.band { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
 
-#linkingDetailPage .badge.level-B2 {
-  background: var(--level-b2-bg);
-  color: var(--level-b2);
-  border-color: var(--level-b2-border);
-}
-
-#linkingDetailPage .badge.level-C1 {
-  background: var(--level-c1-bg);
-  color: var(--level-c1);
-  border-color: var(--level-c1-border);
-}
-
-#linkingDetailPage .badge.idtag {
-  background: var(--bg-deep);
-  color: var(--text-muted);
-  border-color: var(--border);
-  font-family: var(--font-mono);
-}
-
-#linkingDetailPage .badge.band {
-  background: var(--info-bg);
-  color: var(--info-text);
-  border-color: var(--info-border);
-}
-
-/* So'z matni — #linkingDetailPage ichida */
 #linkingDetailPage .linking-word {
   font-family: var(--font-display);
   font-size: clamp(1.35rem, 2.5vw, 1.65rem);
@@ -1353,21 +1158,8 @@
 }
 
 #linkingDetailPage .linking-card:hover .linking-word { color: var(--purple-text); }
-
-#linkingDetailPage .linking-ipa {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  margin-bottom: 0.85rem;
-}
-
-#linkingDetailPage .linking-uz {
-  font-size: 0.92rem;
-  color: var(--text);
-  margin-bottom: 1rem;
-  font-weight: 500;
-  line-height: 1.6;
-}
+#linkingDetailPage .linking-ipa { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.85rem; }
+#linkingDetailPage .linking-uz { font-size: 0.92rem; color: var(--text); margin-bottom: 1rem; font-weight: 500; line-height: 1.6; }
 
 #linkingDetailPage .linking-example {
   font-size: 0.85rem;
@@ -1386,7 +1178,6 @@
   border-left-color: var(--purple-text);
 }
 
-/* Tugma — #linkingDetailPage ichida */
 #linkingDetailPage .btn-detail {
   display: flex;
   align-items: center;
@@ -1405,10 +1196,7 @@
   cursor: pointer;
 }
 
-#linkingDetailPage .btn-detail .arrow {
-  transition: transform var(--transition);
-  font-size: 0.75rem;
-}
+#linkingDetailPage .btn-detail .arrow { transition: transform var(--transition); font-size: 0.75rem; }
 
 #linkingDetailPage .linking-card:hover .btn-detail {
   background: var(--purple);
@@ -1417,20 +1205,14 @@
   box-shadow: 0 2px 8px rgba(124, 58, 237, 0.25);
 }
 
-#linkingDetailPage .linking-card:hover .btn-detail .arrow {
-  transform: translateX(3px);
-}
+#linkingDetailPage .linking-card:hover .btn-detail .arrow { transform: translateX(3px); }
 
-/* Grid — #linkingDetailPage ichida */
 #linkingDetailPage .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   gap: clamp(1rem, 2vw, 1.75rem);
 }
 
-/* ============================================================
-   TUZATISH: Detail sahifadagi .badge-row (hero ichida)
-   ============================================================ */
 #linkingDetailPage .linking-badge-row .badge {
   background: rgba(255, 255, 255, 0.22);
   color: #fff;
@@ -1441,4 +1223,807 @@
   font-size: 0.75rem;
   padding: 0.4rem 0.9rem;
   transition: all var(--transition);
+}
+
+/* ============================================================
+   24. VOCABULARY SET 1 KARTOCHKASI
+   ============================================================ */
+#vocab .vocab-set-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  max-width: 520px;
+  width: 100%;
+}
+
+#vocab .vocab-set-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--primary);
+}
+
+#vocab .vocab-set-cover {
+  height: 220px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#vocab .vocab-set-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--primary-dark);
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-full);
+  font-weight: 800;
+  font-size: 0.85rem;
+  font-family: var(--font-mono);
+  box-shadow: var(--shadow-md);
+}
+
+#vocab .vocab-set-icon { font-size: 5rem; filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.3)); }
+
+#vocab .vocab-set-body {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+#vocab .vocab-set-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-bright);
+  margin: 0;
+  line-height: 1.3;
+}
+
+#vocab .vocab-set-title-uz {
+  font-size: 0.92rem;
+  color: var(--primary);
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+#vocab .vocab-set-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin: 0 0 1rem;
+}
+
+#vocab .vocab-set-meta {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.75rem;
+}
+
+#vocab .vocab-set-meta-item {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+/* ============================================================
+   25. SET 1 ICHIDAGI SO'ZLAR — KATTA KARTOCHKALAR
+   ============================================================ */
+#vocabDetailPage .vocab-set-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+}
+
+#vocabDetailPage .vocab-set-hero {
+  display: flex;
+  gap: 1.5rem;
+  padding: clamp(1.75rem, 4vw, 2.5rem);
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-deep) 100%);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  box-shadow: var(--shadow-md);
+  margin: 1.5rem 0 2rem;
+}
+
+#vocabDetailPage .vocab-set-hero-icon {
+  flex-shrink: 0;
+  width: 80px; height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  border-radius: var(--radius-lg);
+  font-size: 2.5rem;
+  box-shadow: 0 8px 24px rgba(217, 119, 6, 0.3);
+}
+
+#vocabDetailPage .vocab-set-hero-content { flex: 1; min-width: 0; }
+
+#vocabDetailPage .vocab-set-hero-content h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 800;
+  color: var(--text-bright);
+  margin: 0 0 0.25rem;
+}
+
+#vocabDetailPage .vocab-set-hero-uz { color: var(--primary); font-weight: 600; margin: 0 0 0.75rem; }
+#vocabDetailPage .vocab-set-hero-desc { color: var(--text-muted); line-height: 1.6; margin: 0 0 1rem; }
+#vocabDetailPage .vocab-set-hero-stats { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+/* 🔥 SO'ZLAR GRID — KATTA KARTOCHKALAR */
+#vocabDetailPage .vocab-words-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+
+/* 🔥 SO'Z KARTOCHKASI — KATTA */
+#vocabDetailPage .vocab-word-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.75rem 1.5rem 2rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#vocabDetailPage .vocab-word-card::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 140px; height: 140px;
+  background: radial-gradient(circle at top right, var(--primary-soft), transparent 70%);
+  opacity: 0;
+  transition: opacity var(--transition-slow);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#vocabDetailPage .vocab-word-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-left-color: var(--primary-dark);
+  border-color: var(--border-strong);
+}
+
+#vocabDetailPage .vocab-word-card:hover::after { opacity: 1; }
+#vocabDetailPage .vocab-word-card > * { position: relative; z-index: 1; }
+
+#vocabDetailPage .vocab-word-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.85rem;
+}
+
+#vocabDetailPage .vocab-word-number {
+  width: 32px; height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+#vocabDetailPage .vocab-word-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.65rem);
+  font-weight: 800;
+  color: var(--text-bright);
+  margin: 0 0 0.4rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  transition: color var(--transition);
+}
+
+#vocabDetailPage .vocab-word-card:hover .vocab-word-title { color: var(--primary); }
+
+#vocabDetailPage .vocab-word-ipa {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0 0 0.85rem;
+}
+
+#vocabDetailPage .vocab-word-uz {
+  font-size: 0.92rem;
+  color: var(--text);
+  font-weight: 500;
+  line-height: 1.6;
+  margin: 0 0 1rem;
+  flex: 1;
+}
+
+#vocabDetailPage .vocab-word-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  margin-bottom: 0.75rem;
+}
+
+#vocabDetailPage .vocab-word-pos {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+#vocabDetailPage .vocab-word-band {
+  font-size: 0.78rem;
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+#vocabDetailPage .vocab-word-card .btn-detail { margin-top: auto; }
+
+/* ============================================================
+   26. VOCAB DETAIL SAHIFASI
+   ============================================================ */
+#vocabDetailPage .vocab-detail-header {
+  position: relative;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: var(--radius-xl);
+  margin: 1.5rem 0 2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+#vocabDetailPage .vocab-detail-header::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle at top right, var(--primary-soft), transparent 70%);
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+#vocabDetailPage .vocab-header-content {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+#vocabDetailPage .vocab-icon-large {
+  font-size: 4rem;
+  line-height: 1;
+  animation: floatSmall 4s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+#vocabDetailPage .vocab-header-text { flex: 1; min-width: 250px; }
+#vocabDetailPage .vocab-badge-row { display: flex; gap: 0.4rem; margin-bottom: 0.85rem; flex-wrap: wrap; }
+
+#vocabDetailPage .vocab-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 800;
+  margin: 0 0 0.3rem;
+  letter-spacing: -0.03em;
+  color: var(--text-bright);
+  line-height: 1.25;
+}
+
+#vocabDetailPage .vocab-ipa {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+#vocabDetailPage .vocab-speak-btn {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: #fff;
+  border: none;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+#vocabDetailPage .vocab-speak-btn:hover { transform: scale(1.08); box-shadow: var(--shadow-md); }
+
+#vocabDetailPage .vocab-meaning-hero {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--primary);
+  background: var(--bg-deep);
+  position: relative;
+  z-index: 1;
+}
+
+#vocabDetailPage .vocab-uz {
+  font-size: 1.1rem;
+  color: var(--text-bright);
+  margin-bottom: 0.5rem;
+}
+
+#vocabDetailPage .vocab-en { font-size: 0.92rem; color: var(--text-muted); font-style: italic; }
+
+#vocabDetailPage .vocab-detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+#vocabDetailPage .detail-block {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  transition: box-shadow var(--transition), border-color var(--transition);
+  animation: slideUp 0.4s var(--ease-out) backwards;
+}
+
+#vocabDetailPage .detail-block:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+#vocabDetailPage .detail-block h2 {
+  font-size: clamp(1.15rem, 2.5vw, 1.35rem);
+  font-weight: 700;
+  color: var(--text-bright);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+}
+
+#vocabDetailPage .detail-block:nth-child(1) { animation-delay: 0.05s; }
+#vocabDetailPage .detail-block:nth-child(2) { animation-delay: 0.10s; }
+#vocabDetailPage .detail-block:nth-child(3) { animation-delay: 0.15s; }
+#vocabDetailPage .detail-block:nth-child(4) { animation-delay: 0.20s; }
+#vocabDetailPage .detail-block:nth-child(5) { animation-delay: 0.25s; }
+#vocabDetailPage .detail-block:nth-child(6) { animation-delay: 0.30s; }
+#vocabDetailPage .detail-block:nth-child(7) { animation-delay: 0.35s; }
+#vocabDetailPage .detail-block:nth-child(8) { animation-delay: 0.40s; }
+
+#vocabDetailPage .vocab-examples-list { display: flex; flex-direction: column; gap: 1rem; }
+
+#vocabDetailPage .vocab-example-card {
+  position: relative;
+  background: var(--bg-deep);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  border-left: 3px solid var(--primary);
+  transition: all var(--transition);
+}
+
+#vocabDetailPage .vocab-example-card:hover {
+  transform: translateX(4px);
+  box-shadow: var(--shadow-sm);
+}
+
+#vocabDetailPage .example-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+  flex-wrap: wrap;
+}
+
+#vocabDetailPage .example-number {
+  width: 26px; height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.78rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+#vocabDetailPage .example-note {
+  font-size: 0.78rem;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-style: italic;
+}
+
+#vocabDetailPage .vocab-example-sentence {
+  font-size: 0.95rem;
+  color: var(--text-bright);
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  line-height: 1.6;
+}
+
+#vocabDetailPage .vocab-example-translation {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-style: italic;
+  line-height: 1.55;
+  margin: 0;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+#vocabDetailPage .vocab-example-audio {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+}
+
+#vocabDetailPage .vocab-example-audio:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: scale(1.1);
+}
+
+#vocabDetailPage .vocab-synonyms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 0.75rem;
+}
+
+#vocabDetailPage .vocab-synonym-card {
+  background: var(--bg-deep);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--primary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  transition: all var(--transition);
+}
+
+#vocabDetailPage .vocab-synonym-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+#vocabDetailPage .syn-word {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-bright);
+}
+
+#vocabDetailPage .syn-note { font-size: 0.82rem; color: var(--text-muted); font-style: italic; }
+
+#vocabDetailPage .vocab-structures-list { display: flex; flex-direction: column; gap: 0.75rem; }
+
+#vocabDetailPage .vocab-structure-card {
+  background: var(--bg-deep);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  border-left: 3px solid var(--primary);
+}
+
+#vocabDetailPage .vocab-structure-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+  flex-wrap: wrap;
+}
+
+#vocabDetailPage .vocab-structure-id {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-full);
+}
+
+#vocabDetailPage .vocab-structure-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-bright);
+}
+
+#vocabDetailPage .vocab-structure-example {
+  font-size: 0.88rem;
+  color: var(--text);
+  font-style: italic;
+  margin: 0 0 0.4rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  line-height: 1.55;
+}
+
+#vocabDetailPage .vocab-structure-note {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: 0;
+  padding-left: 0.5rem;
+  line-height: 1.5;
+}
+
+#vocabDetailPage .vocab-collocations-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+#vocabDetailPage .vocab-collocation {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 0.85rem;
+  border: 1px solid;
+  font-family: var(--font-mono);
+}
+
+#vocabDetailPage .vocab-ielts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 0.75rem;
+}
+
+#vocabDetailPage .vocab-ielts-item {
+  background: var(--bg-deep);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--primary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+#vocabDetailPage .iu-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-family: var(--font-mono);
+}
+
+#vocabDetailPage .iu-value { font-size: 0.88rem; color: var(--text); line-height: 1.55; }
+
+#vocabDetailPage .vocab-ielts-example-box {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  background: var(--bg-deep);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--primary);
+}
+
+#vocabDetailPage .ielts-example-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-family: var(--font-mono);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+#vocabDetailPage .ielts-example-text {
+  font-size: 0.88rem;
+  color: var(--text);
+  font-style: italic;
+  line-height: 1.6;
+  margin: 0;
+}
+
+#vocabDetailPage .vocab-idioms-list { display: flex; flex-direction: column; gap: 0.75rem; }
+
+#vocabDetailPage .vocab-idiom-card {
+  background: var(--bg-deep);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  border-left: 3px solid var(--primary);
+}
+
+#vocabDetailPage .vocab-idiom-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+  flex-wrap: wrap;
+}
+
+#vocabDetailPage .vocab-idiom-phrase {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-sm);
+}
+
+#vocabDetailPage .vocab-idiom-meaning { font-size: 0.85rem; color: var(--text-muted); font-style: italic; }
+
+#vocabDetailPage .vocab-idiom-example {
+  font-size: 0.85rem;
+  color: var(--text);
+  font-style: italic;
+  margin: 0;
+  line-height: 1.55;
+}
+
+#vocabDetailPage .vocab-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr));
+  gap: 0.75rem;
+}
+
+#vocabDetailPage .vocab-info-item {
+  background: var(--bg-deep);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--primary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+#vocabDetailPage .info-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+#vocabDetailPage .info-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-family: var(--font-display);
+  color: var(--text-bright);
+}
+
+#vocabDetailPage .vocab-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+
+#vocabDetailPage .vocab-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+}
+
+/* ============================================================
+   27. VOCAB RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  #vocabDetailPage .vocab-set-hero {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+  #vocabDetailPage .vocab-set-hero-icon {
+    width: 64px; height: 64px;
+    font-size: 2rem;
+    margin: 0 auto;
+  }
+  #vocabDetailPage .vocab-set-hero-stats { justify-content: center; }
+  #vocabDetailPage .vocab-set-wrapper { padding: 0 1rem 2rem; }
+  #vocabDetailPage .vocab-words-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 1rem;
+  }
+  #vocabDetailPage .vocab-detail-header { padding: 1.5rem; }
+  #vocabDetailPage .vocab-header-content { gap: 1rem; }
+  #vocabDetailPage .vocab-icon-large { font-size: 3rem; }
+}
+
+@media (max-width: 480px) {
+  #vocab .vocab-set-cover { height: 180px; }
+  #vocab .vocab-set-icon { font-size: 4rem; }
+  #vocab .vocab-set-body { padding: 1.25rem; }
+  #vocab .vocab-set-title { font-size: 1.2rem; }
+  #vocabDetailPage .vocab-words-grid { grid-template-columns: 1fr; gap: 0.85rem; }
+  #vocabDetailPage .vocab-word-card { padding: 1.5rem; min-height: auto; }
+  #vocabDetailPage .vocab-detail-header { padding: 1.15rem; }
+  #vocabDetailPage .vocab-header-content { flex-direction: column; text-align: center; align-items: center; }
+  #vocabDetailPage .vocab-icon-large { font-size: 2.5rem; }
+  #vocabDetailPage .detail-block { padding: 1.15rem; }
+  #vocabDetailPage .detail-block h2 { font-size: 1.05rem; }
+  #vocabDetailPage .vocab-synonyms-grid,
+  #vocabDetailPage .vocab-ielts-grid,
+  #vocabDetailPage .vocab-info-grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   28. ANIMATSIYALAR
+   ============================================================ */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatSmall {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+/* ============================================================
+   29. ACCESSIBILITY
+   ============================================================ */
+#linking .linking-category-card:focus-visible,
+#linking .linking-card:focus-visible,
+#linking .btn-detail:focus-visible,
+#linkingDetailPage .back-btn:focus-visible,
+#linkingDetailPage .quick-nav-item:focus-visible,
+#vocab .vocab-set-card:focus-visible,
+#vocabDetailPage .vocab-word-card:focus-visible,
+#vocabDetailPage .back-btn:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px var(--purple-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #linking *, #linking *::before, #linking *::after,
+  #linkingDetailPage *, #linkingDetailPage *::before, #linkingDetailPage *::after,
+  #vocab *, #vocab *::before, #vocab *::after,
+  #vocabDetailPage *, #vocabDetailPage *::before, #vocabDetailPage *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

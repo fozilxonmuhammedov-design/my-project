@@ -1,10 +1,13 @@
 /* ============================================================
-   VOCABULARY DETAIL — SO'Z BATAFSIL SAHIFASI
-   Version: 2.2 — Optimizatsiya qilingan va xavfsiz
+   VOCABULARY DETAIL — SO'Z BATAFSIL SAHIFASI v3.0
+   0 dan qayta yozilgan — Set 1 navigatsiyasi bilan
    ============================================================ */
 
 const DEFAULT_TITLE_VOCAB = '🎯 IELTS Structure Lab — Warm Academic';
 
+/* ============================================================
+   1. SO'Z DETAIL SAHIFASINI OCHISH
+   ============================================================ */
 function openVocab(id) {
   if (typeof vocabulary === 'undefined' || !Array.isArray(vocabulary)) {
     console.error('vocabulary massivi topilmadi');
@@ -31,30 +34,47 @@ function openVocab(id) {
 
   document.querySelectorAll('.site-nav .nav-btn').forEach(b => b.classList.remove('active'));
 
-  document.title = `${word.word} — ${word.uz} | IELTS Vocabulary`;
+  document.title = `${word.word} — ${Array.isArray(word.uz) ? word.uz.join(', ') : word.uz} | IELTS Vocabulary`;
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+/* ============================================================
+   2. ORQAGA — SET 1 SAHIFASIGA QAYTISH
+   ============================================================ */
 function closeVocab() {
-  const page = document.getElementById('vocabDetailPage');
-  const vocabSection = document.getElementById('vocab');
-  if (page) page.classList.remove('active');
-  if (vocabSection) vocabSection.classList.add('active');
-
-  const navBtns = document.querySelectorAll('.site-nav .nav-btn');
-  if (navBtns[1]) navBtns[1].classList.add('active');
+  if (typeof openVocabSet === 'function') {
+    openVocabSet();
+  } else {
+    const page = document.getElementById('vocabDetailPage');
+    const vocabSection = document.getElementById('vocab');
+    if (page) page.classList.remove('active');
+    if (vocabSection) vocabSection.classList.add('active');
+  }
 
   document.title = DEFAULT_TITLE_VOCAB;
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+/* ============================================================
+   3. DARAJA RANGI
+   ============================================================ */
 function getVocabLevelColor(level) {
-  const colors = { B1: '#0d9488', B2: '#d97706', C1: '#b91c1c', C2: '#7c3aed' };
+  const colors = {
+    A1: '#0891b2',
+    A2: '#0d9488',
+    B1: '#0d9488',
+    B2: '#d97706',
+    C1: '#b91c1c',
+    C2: '#7c3aed'
+  };
   return colors[level] || '#d97706';
 }
 
-function escapeVocabHtml(str) {
+/* ============================================================
+   4. ESCAPE HTML
+   ============================================================ */
+function escapeVocabDetailHtml(str) {
   if (str === null || str === undefined) return '';
   return String(str)
     .replace(/&/g, '&amp;')
@@ -64,8 +84,21 @@ function escapeVocabHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+/* ============================================================
+   5. YORDAMCHI — ARRAYNI STRINGGA AYLANTIRISH
+   ============================================================ */
+function toText(val) {
+  if (val === null || val === undefined) return '';
+  if (Array.isArray(val)) return val.join(', ');
+  return String(val);
+}
+
+/* ============================================================
+   6. SO'Z DETAIL RENDER
+   ============================================================ */
 function renderVocabDetail(v) {
   const color = getVocabLevelColor(v.level);
+
   const examples = Array.isArray(v.examples) ? v.examples : [];
   const synonyms = Array.isArray(v.synonyms) ? v.synonyms : [];
   const antonyms = Array.isArray(v.antonyms) ? v.antonyms : [];
@@ -73,11 +106,14 @@ function renderVocabDetail(v) {
   const collocations = Array.isArray(v.collocations) ? v.collocations : [];
   const idioms = Array.isArray(v.idioms) ? v.idioms : [];
 
+  const uzText = toText(v.uz);
+  const posText = toText(v.pos);
+
   return `
     <nav class="breadcrumb" aria-label="Navigatsiya">
       <button onclick="closeVocab()">So'zlar</button>
       <span class="breadcrumb-sep">›</span>
-      <span class="breadcrumb-current">${escapeVocabHtml(v.word)} — ${escapeVocabHtml(v.uz)}</span>
+      <span class="breadcrumb-current">${escapeVocabDetailHtml(v.word)} — ${escapeVocabDetailHtml(uzText)}</span>
     </nav>
 
     <div class="vocab-detail-header" style="border-top-color: ${color};">
@@ -87,19 +123,19 @@ function renderVocabDetail(v) {
         <div class="vocab-icon-large">📚</div>
         <div class="vocab-header-text">
           <div class="vocab-badge-row">
-            <span class="badge level-${escapeVocabHtml(v.level)}">${escapeVocabHtml(v.level)}</span>
-            <span class="badge idtag">${escapeVocabHtml(v.id)}</span>
-            <span class="badge" style="background:${color}20;color:${color};">${escapeVocabHtml(v.pos || '')}</span>
+            <span class="badge level-${escapeVocabDetailHtml(v.level)}">${escapeVocabDetailHtml(v.level)}</span>
+            <span class="badge idtag">${escapeVocabDetailHtml(v.id)}</span>
+            <span class="badge" style="background:${color}20;color:${color};">${escapeVocabDetailHtml(posText)}</span>
           </div>
-          <h1 class="vocab-title">${escapeVocabHtml(v.word)}</h1>
-          <p class="vocab-ipa">${escapeVocabHtml(v.ipa || '')}</p>
-          <button class="vocab-speak-btn" onclick="speakWord('${escapeVocabHtml(v.word)}')" title="Talaffuzni eshitish">🔊</button>
+          <h1 class="vocab-title">${escapeVocabDetailHtml(v.word)}</h1>
+          <p class="vocab-ipa">${escapeVocabDetailHtml(v.ipa || '')}</p>
+          <button class="vocab-speak-btn" onclick="speakWord('${escapeVocabDetailHtml(v.word)}')" title="Talaffuzni eshitish">🔊</button>
         </div>
       </div>
 
       <div class="vocab-meaning-hero">
-        <p class="vocab-uz"><strong>🇺🇿 ${escapeVocabHtml(v.uz)}</strong></p>
-        <p class="vocab-en">${escapeVocabHtml(v.en || '')}</p>
+        <p class="vocab-uz"><strong>🇺🇿 ${escapeVocabDetailHtml(uzText)}</strong></p>
+        <p class="vocab-en">${escapeVocabDetailHtml(v.en || '')}</p>
       </div>
     </div>
 
@@ -113,11 +149,11 @@ function renderVocabDetail(v) {
             <div class="vocab-example-card" style="border-left-color: ${color};">
               <div class="example-header">
                 <span class="example-number" style="background: ${color};">${i + 1}</span>
-                ${ex.note ? `<span class="example-note">💡 ${escapeVocabHtml(ex.note)}</span>` : ''}
+                ${ex.note ? `<span class="example-note">💡 ${escapeVocabDetailHtml(ex.note)}</span>` : ''}
               </div>
-              <p class="vocab-example-sentence">${escapeVocabHtml(ex.sentence)}</p>
-              <p class="vocab-example-translation">🇺🇿 ${escapeVocabHtml(ex.translation)}</p>
-              <button class="vocab-example-audio" onclick="speakWord(\`${escapeVocabHtml(ex.sentence).replace(/`/g, '\\`')}\`)">🔊</button>
+              <p class="vocab-example-sentence">${escapeVocabDetailHtml(ex.sentence)}</p>
+              <p class="vocab-example-translation">🇺🇿 ${escapeVocabDetailHtml(ex.translation)}</p>
+              <button class="vocab-example-audio" onclick="speakWord(\`${escapeVocabDetailHtml(ex.sentence).replace(/`/g, '\\`')}\`)">🔊</button>
             </div>
           `).join('')}
         </div>
@@ -130,8 +166,8 @@ function renderVocabDetail(v) {
         <div class="vocab-synonyms-grid">
           ${synonyms.map(s => `
             <div class="vocab-synonym-card" style="border-left-color: ${color};">
-              <span class="syn-word">${escapeVocabHtml(s.word)}</span>
-              ${s.note ? `<span class="syn-note">${escapeVocabHtml(s.note)}</span>` : ''}
+              <span class="syn-word">${escapeVocabDetailHtml(s.word)}</span>
+              ${s.note ? `<span class="syn-note">${escapeVocabDetailHtml(s.note)}</span>` : ''}
             </div>
           `).join('')}
         </div>
@@ -144,8 +180,8 @@ function renderVocabDetail(v) {
         <div class="vocab-synonyms-grid">
           ${antonyms.map(s => `
             <div class="vocab-synonym-card" style="border-left-color: var(--danger);">
-              <span class="syn-word">${escapeVocabHtml(s.word)}</span>
-              ${s.note ? `<span class="syn-note">${escapeVocabHtml(s.note)}</span>` : ''}
+              <span class="syn-word">${escapeVocabDetailHtml(s.word)}</span>
+              ${s.note ? `<span class="syn-note">${escapeVocabDetailHtml(s.note)}</span>` : ''}
             </div>
           `).join('')}
         </div>
@@ -159,11 +195,11 @@ function renderVocabDetail(v) {
           ${structures.map(st => `
             <div class="vocab-structure-card" style="border-left-color: ${color};">
               <div class="vocab-structure-header">
-                <span class="vocab-structure-id">${escapeVocabHtml(st.id)}</span>
-                <span class="vocab-structure-name">${escapeVocabHtml(st.name)}</span>
+                <span class="vocab-structure-id">${escapeVocabDetailHtml(st.id)}</span>
+                <span class="vocab-structure-name">${escapeVocabDetailHtml(st.name)}</span>
               </div>
-              <p class="vocab-structure-example">"${escapeVocabHtml(st.example)}"</p>
-              ${st.note ? `<p class="vocab-structure-note">💡 ${escapeVocabHtml(st.note)}</p>` : ''}
+              <p class="vocab-structure-example">"${escapeVocabDetailHtml(st.example)}"</p>
+              ${st.note ? `<p class="vocab-structure-note">💡 ${escapeVocabDetailHtml(st.note)}</p>` : ''}
             </div>
           `).join('')}
         </div>
@@ -176,7 +212,7 @@ function renderVocabDetail(v) {
         <div class="vocab-collocations-grid">
           ${collocations.map(c => `
             <span class="vocab-collocation" style="background:${color}10;color:${color};border-color:${color}30;">
-              ${escapeVocabHtml(c)}
+              ${escapeVocabDetailHtml(c)}
             </span>
           `).join('')}
         </div>
@@ -190,26 +226,26 @@ function renderVocabDetail(v) {
           ${v.ieltsUsage.writingTask1 ? `
           <div class="vocab-ielts-item" style="border-left-color: ${color};">
             <span class="iu-label">📝 Writing Task 1</span>
-            <span class="iu-value">${escapeVocabHtml(v.ieltsUsage.writingTask1)}</span>
+            <span class="iu-value">${escapeVocabDetailHtml(v.ieltsUsage.writingTask1)}</span>
           </div>
           ` : ''}
           ${v.ieltsUsage.writingTask2 ? `
           <div class="vocab-ielts-item" style="border-left-color: ${color};">
             <span class="iu-label">📝 Writing Task 2</span>
-            <span class="iu-value">${escapeVocabHtml(v.ieltsUsage.writingTask2)}</span>
+            <span class="iu-value">${escapeVocabDetailHtml(v.ieltsUsage.writingTask2)}</span>
           </div>
           ` : ''}
           ${v.ieltsUsage.speaking ? `
           <div class="vocab-ielts-item" style="border-left-color: ${color};">
             <span class="iu-label">🗣️ Speaking</span>
-            <span class="iu-value">${escapeVocabHtml(v.ieltsUsage.speaking)}</span>
+            <span class="iu-value">${escapeVocabDetailHtml(v.ieltsUsage.speaking)}</span>
           </div>
           ` : ''}
         </div>
         ${v.ieltsUsage.example ? `
         <div class="vocab-ielts-example-box" style="border-left-color: ${color};">
           <span class="ielts-example-label">📌 Misol:</span>
-          <p class="ielts-example-text">"${escapeVocabHtml(v.ieltsUsage.example)}"</p>
+          <p class="ielts-example-text">"${escapeVocabDetailHtml(v.ieltsUsage.example)}"</p>
         </div>
         ` : ''}
       </section>
@@ -222,10 +258,10 @@ function renderVocabDetail(v) {
           ${idioms.map(id => `
             <div class="vocab-idiom-card" style="border-left-color: ${color};">
               <div class="vocab-idiom-header">
-                <code class="vocab-idiom-phrase">${escapeVocabHtml(id.phrase)}</code>
-                <span class="vocab-idiom-meaning">${escapeVocabHtml(id.meaning)}</span>
+                <code class="vocab-idiom-phrase">${escapeVocabDetailHtml(id.phrase)}</code>
+                <span class="vocab-idiom-meaning">${escapeVocabDetailHtml(id.meaning)}</span>
               </div>
-              <p class="vocab-idiom-example">📝 ${escapeVocabHtml(id.example)}</p>
+              <p class="vocab-idiom-example">📝 ${escapeVocabDetailHtml(id.example)}</p>
             </div>
           `).join('')}
         </div>
@@ -237,7 +273,7 @@ function renderVocabDetail(v) {
         <div class="vocab-info-grid">
           <div class="vocab-info-item" style="border-left-color: ${color};">
             <span class="info-label">Chastota</span>
-            <span class="info-value">${escapeVocabHtml(v.frequency || 'medium')}</span>
+            <span class="info-value">${escapeVocabDetailHtml(v.frequency || 'medium')}</span>
           </div>
           <div class="vocab-info-item" style="border-left-color: ${color};">
             <span class="info-label">Qiyinlik</span>
@@ -245,12 +281,12 @@ function renderVocabDetail(v) {
           </div>
           <div class="vocab-info-item" style="border-left-color: ${color};">
             <span class="info-label">Turkum</span>
-            <span class="info-value">${escapeVocabHtml(v.pos || '')}</span>
+            <span class="info-value">${escapeVocabDetailHtml(posText)}</span>
           </div>
         </div>
         ${v.tags && v.tags.length > 0 ? `
         <div class="vocab-tags">
-          ${v.tags.map(t => `<span class="vocab-tag" style="background:${color}15;color:${color};">#${escapeVocabHtml(t)}</span>`).join('')}
+          ${v.tags.map(t => `<span class="vocab-tag" style="background:${color}15;color:${color};">#${escapeVocabDetailHtml(t)}</span>`).join('')}
         </div>
         ` : ''}
       </section>
@@ -259,6 +295,8 @@ function renderVocabDetail(v) {
   `;
 }
 
-/* ---------- Global eksportlar ---------- */
+/* ============================================================
+   7. GLOBAL EKSPORT
+   ============================================================ */
 window.openVocab = openVocab;
 window.closeVocab = closeVocab;

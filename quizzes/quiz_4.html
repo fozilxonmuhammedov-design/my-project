@@ -2,329 +2,441 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAT Set 4 — Vocabulary & Antonyms</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#03080e">
+<title>SAT Set 4 — Lug'at va Antonimlar</title>
 <style>
   :root{
-    --bg-0:#03080e; --bg-1:#061320; --bg-2:#0a1e2e;
-    --aqua:#00f0d4; --aqua-2:#22d3ee; --aqua-3:#38bdf8;
-    --pink:#ff5c8a; --green:#34e89e; --amber:#ffb547;
-    --text:#e8f9ff; --muted:#8bb3c9; --line:rgba(34,211,238,.16);
+    --bg:#03080e;
+    --aqua:#00f0d4;
+    --aqua2:#22d3ee;
+    --aqua3:#38bdf8;
+    --pink:#ff5c8a;
+    --green:#34e89e;
+    --amber:#ffb547;
+    --text:#e8f9ff;
+    --muted:#8bb3c9;
+    --line:rgba(34,211,238,.16);
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
   body{
-    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
     color:var(--text);
     background:
-      radial-gradient(1100px 600px at 8% -8%, rgba(0,240,212,.16), transparent 58%),
-      radial-gradient(900px 520px at 108% 8%, rgba(56,189,248,.14), transparent 55%),
-      radial-gradient(900px 700px at 50% 118%, rgba(0,240,212,.09), transparent 62%),
-      linear-gradient(160deg,var(--bg-0),var(--bg-1) 45%,var(--bg-2));
+      radial-gradient(900px 500px at 0% 0%, rgba(0,240,212,.16), transparent 60%),
+      radial-gradient(800px 500px at 100% 10%, rgba(56,189,248,.14), transparent 55%),
+      linear-gradient(160deg,#03080e,#061320 45%,#0a1e2e);
     background-attachment:fixed;
     min-height:100vh;
-    display:flex;flex-direction:column;align-items:center;
-    padding:26px 16px 60px;
+    min-height:100dvh;
+    padding:16px 12px calc(30px + env(safe-area-inset-bottom,0px));
+    overflow-x:hidden;
+    line-height:1.5;
   }
-  .container{
-    max-width:820px;width:100%;
-    background:linear-gradient(180deg, rgba(10,30,46,.9), rgba(6,19,32,.94));
-    border:1px solid var(--line); border-radius:28px;
-    padding:30px 34px 34px;
-    box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 0 1px rgba(0,240,212,.06),inset 0 1px 0 rgba(255,255,255,.06);
-    position:relative; overflow:hidden; animation:fadeUp .5s ease;
-  }
-  .container::before{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(120deg,transparent 30%,rgba(0,240,212,.05) 50%,transparent 70%);
-    background-size:220% 100%; animation:sheen 9s linear infinite;
-  }
-  @keyframes sheen{0%{background-position:220% 0}100%{background-position:-220% 0}}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  .wrap{max-width:820px;margin:0 auto}
 
-  .header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px;position:relative;z-index:1}
-  h1{
-    font-size:1.34rem;font-weight:800;letter-spacing:.5px;
-    background:linear-gradient(90deg,var(--aqua),var(--aqua-3) 55%,var(--aqua-2));
+  /* ===== QUIZ CARD ===== */
+  .card{
+    background:linear-gradient(180deg,rgba(10,30,46,.92),rgba(6,19,32,.96));
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:20px 18px 22px;
+    box-shadow:0 20px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.05);
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;
+    background:linear-gradient(120deg,transparent 30%,rgba(0,240,212,.05) 50%,transparent 70%);
+    animation:sheen 8s linear infinite;pointer-events:none;
+  }
+  @keyframes sheen{0%{left:-100%}100%{left:100%}}
+
+  .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap;position:relative;z-index:1}
+  .title{
+    font-size:clamp(1rem,4.5vw,1.25rem);
+    font-weight:800;
+    background:linear-gradient(90deg,var(--aqua),var(--aqua3) 55%,var(--aqua2));
     -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-    filter:drop-shadow(0 0 20px rgba(0,240,212,.3));
+    letter-spacing:.3px;line-height:1.2;
   }
   .badge{
-    font-size:.68rem;font-weight:700;letter-spacing:1.4px;
-    padding:6px 13px;border-radius:999px;color:var(--aqua);
+    font-size:.6rem;font-weight:700;letter-spacing:1px;
+    padding:5px 10px;border-radius:999px;color:var(--aqua);
     background:rgba(0,240,212,.08);border:1px solid rgba(0,240,212,.4);
-    box-shadow:0 0 20px rgba(0,240,212,.16) inset,0 0 16px rgba(0,240,212,.12);
+    white-space:nowrap;
   }
+
   .bar-wrap{
-    height:10px;margin:18px 0 16px;border-radius:999px;
+    height:8px;border-radius:999px;margin-bottom:14px;
     background:rgba(0,240,212,.07);border:1px solid rgba(0,240,212,.16);
     overflow:hidden;position:relative;z-index:1;
   }
   .bar{
-    height:100%;width:0%;border-radius:999px;
-    background:linear-gradient(90deg,var(--aqua),var(--aqua-2) 55%,var(--aqua-3));
-    box-shadow:0 0 18px rgba(0,240,212,.8);
-    transition:width .45s cubic-bezier(.4,0,.2,1);position:relative;
+    height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,var(--aqua),var(--aqua2),var(--aqua3));
+    box-shadow:0 0 14px rgba(0,240,212,.7);
+    transition:width .4s ease;
   }
-  .bar::after{
-    content:"";position:absolute;inset:0;
-    background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);
-    background-size:200% 100%;animation:shimmer 2s linear infinite;
-  }
-  @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 
-  .stats{display:flex;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-bottom:22px;position:relative;z-index:1}
+  .stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;position:relative;z-index:1}
   .stat{
+    font-size:.74rem;color:var(--muted);
+    padding:5px 11px;border-radius:999px;
     background:rgba(0,240,212,.05);border:1px solid rgba(0,240,212,.14);
-    padding:7px 13px;border-radius:999px;display:flex;align-items:center;gap:6px;
+    white-space:nowrap;
   }
   .stat b{color:var(--aqua);font-weight:800}
-  .stat.fire b{color:var(--amber);text-shadow:0 0 12px rgba(255,181,71,.6)}
+  .stat.fire b{color:var(--amber)}
 
   .tag{
-    display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:1.6px;
-    padding:6px 13px;border-radius:999px;margin-bottom:14px;text-transform:uppercase;
-    position:relative;z-index:1;
+    display:inline-block;font-size:.6rem;font-weight:800;letter-spacing:1.2px;
+    padding:5px 11px;border-radius:999px;margin-bottom:12px;
+    text-transform:uppercase;position:relative;z-index:1;
   }
-  .tag.trans{color:var(--aqua-2);background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.42);box-shadow:0 0 24px rgba(34,211,238,.16)}
-  .tag.ant{color:var(--pink);background:rgba(255,92,138,.1);border:1px solid rgba(255,92,138,.42);box-shadow:0 0 24px rgba(255,92,138,.16)}
+  .tag.trans{color:var(--aqua2);background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.42)}
+  .tag.ant{color:var(--pink);background:rgba(255,92,138,.1);border:1px solid rgba(255,92,138,.42)}
 
   .question{
-    font-size:1.1rem;line-height:1.55;margin-bottom:6px;min-height:2.7em;
-    position:relative;z-index:1;animation:fadeUp .35s ease;
+    font-size:clamp(.95rem,3.8vw,1.05rem);
+    line-height:1.55;margin-bottom:14px;min-height:2.4em;
+    position:relative;z-index:1;
   }
-  .word{color:var(--aqua);font-weight:800;font-size:1.42rem;text-shadow:0 0 24px rgba(0,240,212,.4);letter-spacing:.3px}
-  .meaning{color:var(--muted);font-size:.9rem;font-style:italic}
+  .word{
+    color:var(--aqua);font-weight:800;
+    font-size:clamp(1.15rem,5vw,1.4rem);
+    text-shadow:0 0 20px rgba(0,240,212,.35);
+    word-break:break-word;
+  }
+  .meaning{color:var(--muted);font-size:.84rem;font-style:italic}
 
-  .options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0;position:relative;z-index:1}
-  @media(max-width:560px){.options{grid-template-columns:1fr}}
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;position:relative;z-index:1}
+  @media(max-width:600px){.options{grid-template-columns:1fr}}
 
   .option{
-    padding:16px 18px;border-radius:15px;cursor:pointer;user-select:none;
-    background:rgba(6,19,32,.7);border:1.5px solid rgba(34,211,238,.18);
-    color:var(--text);font-size:.98rem;font-weight:500;
-    transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease;
-    position:relative;overflow:hidden;
+    padding:14px 15px;border-radius:12px;cursor:pointer;
+    background:rgba(6,19,32,.7);
+    border:1.5px solid rgba(34,211,238,.18);
+    color:var(--text);font-size:clamp(.85rem,3.5vw,.95rem);font-weight:500;
+    min-height:52px;display:flex;align-items:center;
+    transition:all .18s ease;user-select:none;
+    line-height:1.4;word-break:break-word;
   }
-  .option::after{
-    content:"";position:absolute;inset:0;
-    background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(0,240,212,.22),transparent 55%);
-    opacity:0;transition:opacity .25s;pointer-events:none;
-  }
-  .option:hover:not(.disabled)::after{opacity:1}
-  .option:hover:not(.disabled){transform:translateY(-2px);border-color:rgba(0,240,212,.6);box-shadow:0 12px 30px rgba(0,240,212,.2)}
+  .option:active{transform:scale(.98)}
   .option.correct{
-    background:linear-gradient(135deg,rgba(52,232,158,.2),rgba(0,240,212,.13));
-    border-color:var(--green);color:#a6ffd9;box-shadow:0 0 30px rgba(52,232,158,.4);animation:pop .38s ease;
+    background:linear-gradient(135deg,rgba(52,232,158,.2),rgba(0,240,212,.12));
+    border-color:var(--green);color:#a6ffd9;
+    box-shadow:0 0 24px rgba(52,232,158,.35);
+    animation:pop .35s ease;
   }
-  .option.wrong{background:rgba(255,92,138,.13);border-color:var(--pink);color:#ffb6c9;animation:shake .4s ease}
-  .option.disabled{pointer-events:none;opacity:.72}
-  @keyframes pop{0%{transform:scale(1)}55%{transform:scale(1.05)}100%{transform:scale(1)}}
-  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  .option.wrong{
+    background:rgba(255,92,138,.13);
+    border-color:var(--pink);color:#ffb6c9;
+    animation:shake .4s ease;
+  }
+  .option.disabled{pointer-events:none;opacity:.7}
+  @keyframes pop{0%{transform:scale(1)}55%{transform:scale(1.03)}100%{transform:scale(1)}}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 
   .feedback{
-    padding:14px 18px;border-radius:15px;margin-bottom:16px;font-size:.93rem;line-height:1.55;
-    display:none;position:relative;z-index:1;
+    padding:12px 14px;border-radius:12px;margin-bottom:12px;
+    font-size:.86rem;line-height:1.5;display:none;
+    position:relative;z-index:1;word-break:break-word;
   }
-  .feedback.show{display:block;animation:fadeUp .3s ease}
-  .feedback.correct{color:#a6ffd9;background:rgba(52,232,158,.08);border:1px solid rgba(52,232,158,.38);box-shadow:0 0 28px rgba(52,232,158,.14)}
-  .feedback.wrong{color:#ffb6c9;background:rgba(255,92,138,.08);border:1px solid rgba(255,92,138,.38)}
-  .feedback .explain{color:var(--muted);font-size:.84rem;margin-top:7px;line-height:1.5}
+  .feedback.show{display:block;animation:fadeIn .3s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .feedback.correct{color:#a6ffd9;background:rgba(52,232,158,.08);border:1px solid rgba(52,232,158,.35)}
+  .feedback.wrong{color:#ffb6c9;background:rgba(255,92,138,.08);border:1px solid rgba(255,92,138,.35)}
+  .feedback .explain{color:var(--muted);font-size:.78rem;margin-top:6px;line-height:1.45}
   .feedback b{color:#fff}
 
   .btn{
-    width:100%;padding:15px;border:none;border-radius:15px;
-    font-size:1rem;font-weight:800;letter-spacing:.4px;color:#03121a;cursor:pointer;
-    background:linear-gradient(135deg,var(--aqua),var(--aqua-2) 55%,var(--aqua-3));
-    box-shadow:0 12px 32px rgba(0,240,212,.38);
-    transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+    width:100%;padding:14px;border:none;border-radius:12px;
+    font-size:clamp(.9rem,3.8vw,1rem);font-weight:800;
+    color:#03121a;cursor:pointer;
+    background:linear-gradient(135deg,var(--aqua),var(--aqua2) 55%,var(--aqua3));
+    box-shadow:0 10px 28px rgba(0,240,212,.35);
+    transition:all .2s ease;min-height:52px;
     position:relative;z-index:1;
   }
-  .btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 18px 42px rgba(0,240,212,.55);filter:brightness(1.07)}
-  .btn:disabled{background:rgba(34,211,238,.09);color:#3d5c6b;cursor:not-allowed;box-shadow:none;border:1px solid rgba(34,211,238,.13)}
-  .btn.ghost{background:transparent;color:var(--aqua);border:1.5px solid rgba(0,240,212,.5);box-shadow:none}
-  .btn.ghost:hover{background:rgba(0,240,212,.08);box-shadow:0 0 28px rgba(0,240,212,.22)}
+  .btn:active:not(:disabled){transform:scale(.98)}
+  .btn:disabled{
+    background:rgba(34,211,238,.08);color:#3d5c6b;
+    cursor:not-allowed;box-shadow:none;
+    border:1px solid rgba(34,211,238,.13);
+  }
 
-  .result{text-align:center;display:none;animation:fadeUp .5s ease;position:relative;z-index:1}
-  .result h2{font-size:1.5rem;margin-bottom:18px;color:var(--aqua);letter-spacing:.5px}
-  .ring{width:180px;height:180px;margin:0 auto 18px;position:relative}
-  .ring svg{transform:rotate(-90deg)}
+  /* ===== RESULT ===== */
+  .result{display:none;text-align:center;position:relative;z-index:1}
+  .result h2{font-size:clamp(1.15rem,5vw,1.4rem);color:var(--aqua);margin-bottom:16px}
+  .ring{
+    width:clamp(140px,45vw,170px);height:clamp(140px,45vw,170px);
+    margin:0 auto 16px;position:relative;
+  }
+  .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
   .ring .pct{
     position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-    font-size:2.3rem;font-weight:800;color:#fff;text-shadow:0 0 26px rgba(0,240,212,.6);
+    font-size:clamp(1.6rem,7vw,2.1rem);font-weight:800;color:#fff;
+    text-shadow:0 0 22px rgba(0,240,212,.55);
   }
-  .result p{color:var(--muted);margin:6px 0 22px;line-height:1.6}
-  .details{display:flex;gap:14px;justify-content:center;margin-bottom:26px;flex-wrap:wrap}
+  .result p{color:var(--muted);margin:8px 0 18px;line-height:1.55;font-size:.88rem}
+  .details{display:flex;gap:8px;justify-content:center;margin-bottom:18px;flex-wrap:wrap}
   .details div{
     background:rgba(0,240,212,.05);border:1px solid rgba(0,240,212,.16);
-    padding:12px 22px;border-radius:15px;font-size:.82rem;color:var(--muted);
+    padding:9px 14px;border-radius:12px;font-size:.72rem;color:var(--muted);
+    min-width:84px;flex:1;max-width:140px;
   }
-  .details b{display:block;font-size:1.4rem;color:var(--aqua);margin-bottom:2px}
+  .details b{display:block;font-size:1.2rem;color:var(--aqua);margin-bottom:2px}
 
-  .vocab-section{max-width:820px;width:100%;margin-top:28px;animation:fadeUp .6s ease}
-  .vocab-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-  .vocab-head h2{font-size:1.15rem;font-weight:800;letter-spacing:.4px;color:var(--aqua);text-shadow:0 0 20px rgba(0,240,212,.3)}
+  /* ===== VOCAB ===== */
+  .vocab{margin-top:22px}
+  .vocab-head{
+    display:flex;justify-content:space-between;align-items:center;
+    gap:8px;margin-bottom:12px;flex-wrap:wrap;
+  }
+  .vocab-head h2{
+    font-size:clamp(.95rem,4vw,1.1rem);
+    color:var(--aqua);font-weight:800;line-height:1.3;
+  }
   .search{
     background:rgba(6,19,32,.7);border:1.5px solid rgba(34,211,238,.22);
-    border-radius:12px;padding:9px 14px;color:var(--text);
-    font-size:.88rem;outline:none;width:200px;
-    transition:border-color .2s,box-shadow .2s;
+    border-radius:10px;padding:10px 13px;color:var(--text);
+    font-size:.86rem;outline:none;width:210px;
+    transition:border-color .2s;
   }
-  .search:focus{border-color:var(--aqua);box-shadow:0 0 20px rgba(0,240,212,.25)}
-  @media(max-width:560px){.search{width:100%}}
+  .search:focus{border-color:var(--aqua)}
+  @media(max-width:600px){.search{width:100%}}
 
-  .vocab-card{
-    background:linear-gradient(180deg, rgba(10,30,46,.88), rgba(6,19,32,.93));
-    border:1px solid var(--line);border-radius:22px;padding:8px 10px;
-    box-shadow:0 24px 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.05);overflow:hidden;
+  /* Desktop jadval */
+  .table-wrap{
+    background:linear-gradient(180deg,rgba(10,30,46,.9),rgba(6,19,32,.94));
+    border:1px solid var(--line);border-radius:16px;
+    overflow:hidden;
   }
-  .vocab-table{width:100%;border-collapse:collapse;font-size:.9rem}
+  .vocab-table{width:100%;border-collapse:collapse;font-size:.88rem;table-layout:fixed}
   .vocab-table thead th{
-    text-align:left;font-size:.7rem;letter-spacing:1.2px;text-transform:uppercase;
-    color:var(--muted);padding:14px 14px 12px;border-bottom:1px solid var(--line);
-    position:sticky;top:0;background:rgba(6,19,32,.96);backdrop-filter:blur(6px);
+    text-align:left;font-size:.66rem;letter-spacing:1px;
+    text-transform:uppercase;color:var(--muted);
+    padding:12px 12px 10px;border-bottom:1px solid var(--line);
+    background:rgba(6,19,32,.96);font-weight:700;
   }
-  .vocab-table tbody td{padding:12px 14px;border-bottom:1px solid rgba(34,211,238,.07);vertical-align:top}
-  .vocab-table tbody tr{transition:background .18s}
-  .vocab-table tbody tr:hover{background:rgba(0,240,212,.04)}
+  .vocab-table tbody td{
+    padding:11px 12px;border-bottom:1px solid rgba(34,211,238,.07);
+    vertical-align:top;word-break:break-word;
+  }
   .vocab-table tbody tr:last-child td{border-bottom:none}
-  .v-word{color:var(--aqua);font-weight:800;font-size:.98rem;letter-spacing:.3px;white-space:nowrap}
-  .v-meaning{color:var(--text);font-size:.88rem}
-  .v-ant{color:var(--pink);font-weight:600;font-size:.88rem}
-  .v-ant small{display:block;color:var(--muted);font-weight:400;font-size:.74rem;margin-top:2px}
-  .no-result{padding:24px;text-align:center;color:var(--muted);font-size:.9rem}
+  .vocab-table tbody tr:hover{background:rgba(0,240,212,.04)}
+  .vocab-table thead th:nth-child(1){width:36px}
+  .vocab-table thead th:nth-child(2){width:22%}
+  .vocab-table thead th:nth-child(3){width:auto}
+  .vocab-table thead th:nth-child(4){width:34%}
+  .v-word{color:var(--aqua);font-weight:800;font-size:.92rem;white-space:nowrap}
+  .v-meaning{color:var(--text);font-size:.84rem;line-height:1.4}
+  .v-ant{color:var(--pink);font-weight:600;font-size:.84rem}
+  .v-ant small{display:block;color:var(--muted);font-weight:400;font-size:.7rem;margin-top:2px}
 
-  .confetti{position:fixed;width:9px;height:9px;top:-12px;z-index:999;pointer-events:none;border-radius:2px}
+  /* Mobil kartochkalar */
+  .vocab-mobile{display:none;flex-direction:column;gap:10px}
+  .vcard{
+    background:linear-gradient(180deg,rgba(10,30,46,.9),rgba(6,19,32,.94));
+    border:1px solid var(--line);border-radius:14px;
+    padding:13px 13px 11px;
+    box-shadow:0 8px 24px rgba(0,0,0,.3);
+  }
+  .vcard-top{display:flex;align-items:baseline;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+  .vcard-num{
+    font-size:.66rem;color:var(--muted);font-weight:700;
+    background:rgba(0,240,212,.07);border:1px solid rgba(0,240,212,.2);
+    padding:2px 7px;border-radius:999px;
+  }
+  .vcard-word{
+    color:var(--aqua);font-weight:800;font-size:1rem;letter-spacing:.2px;
+    word-break:break-word;
+  }
+  .vcard-meaning{
+    color:var(--text);font-size:.84rem;line-height:1.45;
+    padding:8px 10px;border-radius:9px;margin-bottom:9px;
+    background:rgba(34,211,238,.06);
+    border-left:3px solid var(--aqua2);
+  }
+  .vcard-meaning::before{
+    content:"TARJIMA";
+    display:block;color:var(--muted);font-size:.6rem;
+    font-weight:800;letter-spacing:.8px;margin-bottom:3px;
+  }
+  .vcard-ant-title{
+    font-size:.62rem;font-weight:800;letter-spacing:.8px;
+    text-transform:uppercase;color:var(--pink);margin-bottom:5px;opacity:.9;
+  }
+  .vcard-ant-list{display:flex;flex-direction:column;gap:5px}
+  .vcard-ant{
+    padding:6px 9px;border-radius:8px;
+    background:rgba(255,92,138,.06);border:1px solid rgba(255,92,138,.16);
+  }
+  .vcard-ant b{color:var(--pink);font-size:.84rem;font-weight:700;display:block}
+  .vcard-ant span{color:var(--muted);font-size:.72rem;line-height:1.3;display:block;margin-top:1px}
 
-  @media(max-width:560px){
-    .container{padding:22px 18px 26px;border-radius:22px}
-    .vocab-table thead th:nth-child(3),.vocab-table tbody td:nth-child(3){display:none}
-    .v-word{font-size:.9rem}
+  .no-result{padding:20px;text-align:center;color:var(--muted);font-size:.86rem}
+
+  /* Mobile switch */
+  @media(max-width:680px){
+    .table-wrap{display:none}
+    .vocab-mobile{display:flex}
+    body{padding:12px 10px calc(24px + env(safe-area-inset-bottom,0px))}
+    .card{padding:16px 14px 18px;border-radius:18px}
+  }
+
+  .confetti{position:fixed;width:8px;height:8px;top:-12px;z-index:999;pointer-events:none;border-radius:2px}
+
+  @media(max-width:380px){
+    .stats{font-size:.68rem}
+    .option{padding:12px 13px;min-height:48px}
+    .badge{display:none}
   }
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<div class="container">
-  <div class="header">
-    <h1>⚡ SAT Vocabulary — Set 4</h1>
-    <span class="badge" id="badge">25 SO‘Z · ANTONIMLAR · SAVOLLAR</span>
-  </div>
-  <div class="bar-wrap"><div class="bar" id="bar"></div></div>
-  <div class="stats">
-    <span class="stat">Savol <b id="qNum">1</b>/<b id="qTotal">0</b></span>
-    <span class="stat">Ball: <b id="score">0</b></span>
-    <span class="stat fire">Streak: <b id="streak">0</b> 🔥</span>
-  </div>
-
-  <div id="quizArea">
-    <div class="tag" id="tag">TARJIMA</div>
-    <div class="question" id="questionText"></div>
-    <div class="options" id="optionsContainer"></div>
-    <div class="feedback" id="feedback"></div>
-    <button class="btn" id="nextBtn" disabled>Keyingi →</button>
-  </div>
-
-  <div class="result" id="resultArea">
-    <h2>🎉 Test tugadi!</h2>
-    <div class="ring">
-      <svg width="180" height="180">
-        <circle cx="90" cy="90" r="78" stroke="rgba(0,240,212,.1)" stroke-width="13" fill="none"/>
-        <circle id="ringProg" cx="90" cy="90" r="78" stroke="url(#grad)" stroke-width="13" fill="none"
-          stroke-linecap="round" stroke-dasharray="490" stroke-dashoffset="490"
-          style="transition:stroke-dashoffset 1.1s ease;filter:drop-shadow(0 0 10px rgba(0,240,212,.7))"/>
-        <defs><linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#00f0d4"/><stop offset="55%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#38bdf8"/>
-        </linearGradient></defs>
-      </svg>
-      <div class="pct" id="ringPct">0%</div>
+  <!-- QUIZ CARD -->
+  <div class="card">
+    <div class="top">
+      <div class="title">⚡ SAT Vocabulary — Set 4</div>
+      <div class="badge" id="badge">25 SO'Z</div>
     </div>
-    <div class="details">
-      <div><b id="finalScore">0</b>to‘g‘ri</div>
-      <div><b id="finalWrong">0</b>noto‘g‘ri</div>
-      <div><b id="finalStreak">0</b>eng uzun streak</div>
+    <div class="bar-wrap"><div class="bar" id="bar"></div></div>
+    <div class="stats">
+      <span class="stat">Savol <b id="qNum">1</b>/<b id="qTotal">0</b></span>
+      <span class="stat">Ball: <b id="score">0</b></span>
+      <span class="stat fire">Streak: <b id="streak">0</b> 🔥</span>
     </div>
-    <p id="finalMsg"></p>
-    <button class="btn" onclick="restart()">🔁 Qayta boshlash</button>
+
+    <div id="quizArea">
+      <div class="tag" id="tag">TARJIMA</div>
+      <div class="question" id="questionText"></div>
+      <div class="options" id="optionsContainer"></div>
+      <div class="feedback" id="feedback"></div>
+      <button class="btn" id="nextBtn" disabled>Keyingi →</button>
+    </div>
+
+    <div class="result" id="resultArea">
+      <h2>🎉 Test tugadi!</h2>
+      <div class="ring">
+        <svg viewBox="0 0 180 180">
+          <circle cx="90" cy="90" r="78" stroke="rgba(0,240,212,.1)" stroke-width="13" fill="none"/>
+          <circle id="ringProg" cx="90" cy="90" r="78" stroke="url(#grad)" stroke-width="13" fill="none"
+            stroke-linecap="round" stroke-dasharray="490" stroke-dashoffset="490"
+            style="transition:stroke-dashoffset 1.1s ease;filter:drop-shadow(0 0 8px rgba(0,240,212,.7))"/>
+          <defs><linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#00f0d4"/>
+            <stop offset="55%" stop-color="#22d3ee"/>
+            <stop offset="100%" stop-color="#38bdf8"/>
+          </linearGradient></defs>
+        </svg>
+        <div class="pct" id="ringPct">0%</div>
+      </div>
+      <div class="details">
+        <div><b id="finalScore">0</b>to'g'ri</div>
+        <div><b id="finalWrong">0</b>noto'g'ri</div>
+        <div><b id="finalStreak">0</b>streak</div>
+      </div>
+      <p id="finalMsg"></p>
+      <button class="btn" onclick="restart()">🔁 Qayta boshlash</button>
+    </div>
   </div>
+
+  <!-- VOCAB -->
+  <div class="vocab">
+    <div class="vocab-head">
+      <h2>📖 To'liq lug'at</h2>
+      <input class="search" id="searchInput" type="text" placeholder="🔍 Qidirish...">
+    </div>
+    <div class="table-wrap">
+      <table class="vocab-table">
+        <thead>
+          <tr><th>#</th><th>So'z</th><th>Tarjima</th><th>Antonimlar</th></tr>
+        </thead>
+        <tbody id="vocabBody"></tbody>
+      </table>
+    </div>
+    <div class="vocab-mobile" id="vocabMobile"></div>
+  </div>
+
 </div>
 
-<section class="vocab-section">
-  <div class="vocab-head">
-    <h2>📖 To‘liq lug‘at — so‘zlar va antonimlar</h2>
-    <input class="search" id="searchInput" type="text" placeholder="🔍 So‘z qidirish...">
-  </div>
-  <div class="vocab-card">
-    <table class="vocab-table">
-      <thead>
-        <tr><th>№</th><th>So‘z</th><th>Tarjima</th><th>Antonimlar</th></tr>
-      </thead>
-      <tbody id="vocabBody"></tbody>
-    </table>
-  </div>
-</section>
-
 <script>
-/* ================= SET 4 DATA ================= */
-const data = [
-  { word:"Imprudent", meaning:"aqlsiz, ehtiyotsiz, o‘ylamasdan ish qiladigan", ant:["Wise — dono, aqlli","Cautious — ehtiyotkor","Prudent — oqilona, mulohazali"] },
-  { word:"Tenacity", meaning:"qat'iyat, matonat, maqsaddan qaytmaslik", ant:["Weakness — zaiflik","Indifference — befarqlik","Hesitation — ikkilanish"] },
-  { word:"Venerable", meaning:"hurmatga sazovor, e'zozli, obro‘li", ant:["Disrespected — hurmatsiz munosabat ko‘rilgan","Dishonorable — nomussiz, sharmandali","Contemptible — nafratga loyiq"] },
-  { word:"Authoritarian", meaning:"avtoritar, qattiqqo‘l, so‘zsiz bo‘ysunishni talab qiladigan", ant:["Democratic — demokratik","Permissive — erkinlik beruvchi, yumshoq","Liberal — erkinlik tarafdori"] },
-  { word:"Quarrel", meaning:"janjal, tortishuv, kelishmovchilik", ant:["Agreement — kelishuv","Harmony — hamjihatlik, uyg‘unlik","Reconciliation — yarashish, murosaga kelish"] },
-  { word:"Yield", meaning:"hosil bermoq, natija keltirmoq; taslim bo‘lmoq", ant:["Resist — qarshilik ko‘rsatmoq","Defy — bo‘ysunmaslik","Withstand — bardosh bermoq, qarshilik ko‘rsatmoq"] },
-  { word:"Ambivalent", meaning:"ikki xil his-tuyg‘uga ega, bir qarorga kela olmaydigan", ant:["Decisive — qat'iyatli","Certain — aniq, ishonchli","Determined — qat'iy qarorga kelgan"] },
-  { word:"Endeavor", meaning:"harakat qilmoq, intilmoq; sa'y-harakat", ant:["Give up — taslim bo‘lmoq","Neglect — e'tiborsiz qoldirmoq","Abandon — voz kechmoq"] },
-  { word:"Insurrection", meaning:"qo‘zg‘olon, hokimiyatga qarshi isyon", ant:["Peace — tinchlik","Submission — bo‘ysunish","Obedience — itoatkorlik"] },
-  { word:"Contemplate", meaning:"chuqur o‘ylamoq, mulohaza yuritmoq", ant:["Ignore — e'tiborsiz qoldirmoq","Dismiss — rad etmoq","Disregard — hisobga olmaslik"] },
-  { word:"Compel", meaning:"majburlamoq, biror ishni qilishga undamoq", ant:["Discourage — qaytarmoq, ko‘nglini sovitmoq","Dissuade — fikridan qaytarmoq","Prevent — oldini olmoq"] },
-  { word:"Feasible", meaning:"amalga oshirish mumkin bo‘lgan, bajariladigan, imkoniyatli", ant:["Impossible — imkonsiz","Unworkable — ishlamaydigan, amalga oshmaydigan","Impractical — amaliy jihatdan yaroqsiz"] },
-  { word:"Conjecture", meaning:"taxmin, isbotsiz fikr, faraz", ant:["Fact — fakt, haqiqat","Proof — isbot","Evidence — dalil","Certainty — aniqlik, ishonchlilik"] },
-  { word:"Arbitrary", meaning:"o‘zboshimchalik bilan qilingan, aniq sabab yoki qoidaga asoslanmagan", ant:["Reasoned — mulohazaga asoslangan","Logical — mantiqiy","Rational — oqilona","Systematic — tizimli"] },
-  { word:"Reinforce", meaning:"mustahkamlamoq, kuchaytirmoq, qo‘llab-quvvatlamoq", ant:["Weaken — zaiflashtirmoq","Undermine — putur yetkazmoq","Damage — zarar yetkazmoq","Diminish — kamaytirmoq"] },
-  { word:"Temper", meaning:"yumshatmoq, me'yorlashtirmoq, ta'sirini kamaytirmoq", ant:["Intensify — kuchaytirmoq","Aggravate — og‘irlashtirmoq","Exacerbate — yanada yomonlashtirmoq"] },
-  { word:"Decree", meaning:"farmon, rasmiy buyruq; farmon chiqarmoq", ant:["Suggestion — taklif","Request — iltimos","Recommendation — tavsiya"] },
-  { word:"Brevity", meaning:"qisqalik, lo‘ndalik, kam so‘z bilan fikr bildirish", ant:["Verbosity — sergaplik, ortiqcha so‘z ishlatish","Lengthiness — cho‘zilganlik","Wordiness — keraksiz ko‘p so‘z ishlatish"] },
-  { word:"Equivocal", meaning:"ikki xil ma'noda tushunilishi mumkin bo‘lgan, noaniq, mavhum", ant:["Clear — aniq, ravshan","Definite — qat'iy belgilangan","Explicit — ochiq-oydin","Unambiguous — faqat bitta ma'noga ega"] },
-  { word:"Stronghold", meaning:"qal'a, mustahkam qo‘rg‘on, himoyalangan joy", ant:["Weakness — zaiflik","Vulnerability — himoyasizlik","Defenselessness — himoyasiz holat"] },
-  { word:"Conceive", meaning:"fikr yoki reja o‘ylab topmoq, tasavvur qilmoq, shakllantirmoq", ant:["Destroy — yo‘q qilmoq","Neglect — e'tiborsiz qoldirmoq","Abandon — voz kechmoq"] },
-  { word:"Vanity", meaning:"kibr, manmanlik, haddan tashqari mag‘rurlanish", ant:["Humility — kamtarlik","Modesty — tavoze, kamtarlik","Selflessness — fidoyilik, xudbin bo‘lmaslik"] },
-  { word:"Sluggish", meaning:"sust, sekin harakatlanadigan, lanj", ant:["Energetic — g‘ayratli, serharakat","Active — faol","Quick — tez","Vigorous — kuch-g‘ayratga to‘la"] },
-  { word:"Intuition", meaning:"sezgi, ichki his, mantiqiy tahlilsiz anglash qobiliyati", ant:["Logic — mantiq","Reason — aql, mulohaza","Analysis — tahlil","Deliberation — puxta o‘ylash"] },
-  { word:"Inexorable", meaning:"to‘xtatib bo‘lmaydigan, muqarrar, qaytarib bo‘lmas darajada qat'iy", ant:["Flexible — moslashuvchan","Stoppable — to‘xtatish mumkin bo‘lgan","Preventable — oldini olish mumkin bo‘lgan","Yielding — yon beradigan"] }
+const DATA = [
+  {word:"Imprudent", meaning:"aqlsiz, ehtiyotsiz, o'ylamasdan ish qiladigan", ant:[["Wise","dono, aqlli"],["Cautious","ehtiyotkor"],["Prudent","oqilona, mulohazali"]]},
+  {word:"Tenacity", meaning:"qat'iyat, matonat, maqsaddan qaytmaslik", ant:[["Weakness","zaiflik"],["Indifference","befarqlik"],["Hesitation","ikkilanish"]]},
+  {word:"Venerable", meaning:"hurmatga sazovor, e'zozli, obro'li", ant:[["Disrespected","hurmatsiz munosabat ko'rilgan"],["Dishonorable","nomussiz, sharmandali"],["Contemptible","nafratga loyiq"]]},
+  {word:"Authoritarian", meaning:"avtoritar, qattiqqo'l, so'zsiz bo'ysunishni talab qiladigan", ant:[["Democratic","demokratik"],["Permissive","erkinlik beruvchi, yumshoq"],["Liberal","erkinlik tarafdori"]]},
+  {word:"Quarrel", meaning:"janjal, tortishuv, kelishmovchilik", ant:[["Agreement","kelishuv"],["Harmony","hamjihatlik, uyg'unlik"],["Reconciliation","yarashish, murosaga kelish"]]},
+  {word:"Yield", meaning:"hosil bermoq, natija keltirmoq; taslim bo'lmoq", ant:[["Resist","qarshilik ko'rsatmoq"],["Defy","bo'ysunmaslik"],["Withstand","bardosh bermoq, qarshilik ko'rsatmoq"]]},
+  {word:"Ambivalent", meaning:"ikki xil his-tuyg'uga ega, bir qarorga kela olmaydigan", ant:[["Decisive","qat'iyatli"],["Certain","aniq, ishonchli"],["Determined","qat'iy qarorga kelgan"]]},
+  {word:"Endeavor", meaning:"harakat qilmoq, intilmoq; sa'y-harakat", ant:[["Give up","taslim bo'lmoq"],["Neglect","e'tiborsiz qoldirmoq"],["Abandon","voz kechmoq"]]},
+  {word:"Insurrection", meaning:"qo'zg'olon, hokimiyatga qarshi isyon", ant:[["Peace","tinchlik"],["Submission","bo'ysunish"],["Obedience","itoatkorlik"]]},
+  {word:"Contemplate", meaning:"chuqur o'ylamoq, mulohaza yuritmoq", ant:[["Ignore","e'tiborsiz qoldirmoq"],["Dismiss","rad etmoq"],["Disregard","hisobga olmaslik"]]},
+  {word:"Compel", meaning:"majburlamoq, biror ishni qilishga undamoq", ant:[["Discourage","qaytarmoq, ko'nglini sovitmoq"],["Dissuade","fikridan qaytarmoq"],["Prevent","oldini olmoq"]]},
+  {word:"Feasible", meaning:"amalga oshirish mumkin bo'lgan, bajariladigan, imkoniyatli", ant:[["Impossible","imkonsiz"],["Unworkable","ishlamaydigan, amalga oshmaydigan"],["Impractical","amaliy jihatdan yaroqsiz"]]},
+  {word:"Conjecture", meaning:"taxmin, isbotsiz fikr, faraz", ant:[["Fact","fakt, haqiqat"],["Proof","isbot"],["Evidence","dalil"],["Certainty","aniqlik, ishonchlilik"]]},
+  {word:"Arbitrary", meaning:"o'zboshimchalik bilan qilingan, aniq sabab yoki qoidaga asoslanmagan", ant:[["Reasoned","mulohazaga asoslangan"],["Logical","mantiqiy"],["Rational","oqilona"],["Systematic","tizimli"]]},
+  {word:"Reinforce", meaning:"mustahkamlamoq, kuchaytirmoq, qo'llab-quvvatlamoq", ant:[["Weaken","zaiflashtirmoq"],["Undermine","putur yetkazmoq"],["Damage","zarar yetkazmoq"],["Diminish","kamaytirmoq"]]},
+  {word:"Temper", meaning:"yumshatmoq, me'yorlashtirmoq, ta'sirini kamaytirmoq", ant:[["Intensify","kuchaytirmoq"],["Aggravate","og'irlashtirmoq"],["Exacerbate","yanada yomonlashtirmoq"]]},
+  {word:"Decree", meaning:"farmon, rasmiy buyruq; farmon chiqarmoq", ant:[["Suggestion","taklif"],["Request","iltimos"],["Recommendation","tavsiya"]]},
+  {word:"Brevity", meaning:"qisqalik, lo'ndalik, kam so'z bilan fikr bildirish", ant:[["Verbosity","sergaplik, ortiqcha so'z ishlatish"],["Lengthiness","cho'zilganlik"],["Wordiness","keraksiz ko'p so'z ishlatish"]]},
+  {word:"Equivocal", meaning:"ikki xil ma'noda tushunilishi mumkin bo'lgan, noaniq, mavhum", ant:[["Clear","aniq, ravshan"],["Definite","qat'iy belgilangan"],["Explicit","ochiq-oydin"],["Unambiguous","faqat bitta ma'noga ega"]]},
+  {word:"Stronghold", meaning:"qal'a, mustahkam qo'rg'on, himoyalangan joy", ant:[["Weakness","zaiflik"],["Vulnerability","himoyasizlik"],["Defenselessness","himoyasiz holat"]]},
+  {word:"Conceive", meaning:"fikr yoki reja o'ylab topmoq, tasavvur qilmoq, shakllantirmoq", ant:[["Destroy","yo'q qilmoq"],["Neglect","e'tiborsiz qoldirmoq"],["Abandon","voz kechmoq"]]},
+  {word:"Vanity", meaning:"kibr, manmanlik, haddan tashqari mag'rurlanish", ant:[["Humility","kamtarlik"],["Modesty","tavoze, kamtarlik"],["Selflessness","fidoyilik, xudbin bo'lmaslik"]]},
+  {word:"Sluggish", meaning:"sust, sekin harakatlanadigan, lanj", ant:[["Energetic","g'ayratli, serharakat"],["Active","faol"],["Quick","tez"],["Vigorous","kuch-g'ayratga to'la"]]},
+  {word:"Intuition", meaning:"sezgi, ichki his, mantiqiy tahlilsiz anglash qobiliyati", ant:[["Logic","mantiq"],["Reason","aql, mulohaza"],["Analysis","tahlil"],["Deliberation","puxta o'ylash"]]},
+  {word:"Inexorable", meaning:"to'xtatib bo'lmaydigan, muqarrar, qaytarib bo'lmas darajada qat'iy", ant:[["Flexible","moslashuvchan"],["Stoppable","to'xtatish mumkin bo'lgan"],["Preventable","oldini olish mumkin bo'lgan"],["Yielding","yon beradigan"]]}
 ];
 
-/* ================= HELPERS ================= */
-const shuffle = a => [...a].sort(()=>Math.random()-0.5);
-const allAntWords = data.flatMap(d => d.ant.map(a => a.split(' — ')[0]));
+/* ===== HELPERS ===== */
+function shuffle(a){
+  const arr = a.slice();
+  for(let i=arr.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]] = [arr[j],arr[i]];
+  }
+  return arr;
+}
 
-/* ================= BUILD QUESTIONS ================= */
+const ALL_ANT = DATA.flatMap(d => d.ant.map(a => a[0]));
+
+/* ===== BUILD QUESTIONS ===== */
 function buildQuestions(){
   const qs = [];
-  const meanings = data.map(d => d.meaning);
+  const meanings = DATA.map(d => d.meaning);
 
-  /* Tarjima savollari */
-  data.forEach(item => {
-    const distr = shuffle(meanings.filter(m => m !== item.meaning)).slice(0,3);
+  // Tarjima savollari
+  DATA.forEach(item => {
+    const distractors = shuffle(meanings.filter(m => m !== item.meaning)).slice(0,3);
     qs.push({
-      type:'trans', word:item.word, meaning:item.meaning,
+      type:'trans',
+      word:item.word,
+      meaning:item.meaning,
       correct:item.meaning,
-      options:shuffle([item.meaning, ...distr]),
-      explain:`"${item.word}" — ${item.meaning}. Antonim(lar)i: ${item.ant.join('; ')}`
+      options:shuffle([item.meaning, ...distractors]),
+      explain:`"${item.word}" — ${item.meaning}. Antonim: ${item.ant.map(a=>a[0]).join(', ')}`
     });
   });
 
-  /* Antonim savollari */
-  data.forEach(item => {
-    const antWords = item.ant.map(a => a.split(' — ')[0]);
-    item.ant.forEach(antFull => {
-      const correct = antFull.split(' — ')[0];
-      const distr = shuffle(allAntWords.filter(w => !antWords.includes(w))).slice(0,3);
+  // Antonim savollari
+  DATA.forEach(item => {
+    const ownAnts = item.ant.map(a => a[0]);
+    item.ant.forEach(antPair => {
+      const correct = antPair[0];
+      const distractors = shuffle(ALL_ANT.filter(w => !ownAnts.includes(w))).slice(0,3);
       qs.push({
-        type:'ant', word:item.word, meaning:item.meaning,
+        type:'ant',
+        word:item.word,
+        meaning:item.meaning,
         correct:correct,
-        options:shuffle([correct, ...distr]),
-        explain:`"${item.word}" (${item.meaning}) antonim(lar)i: ${item.ant.join('; ')}`
+        options:shuffle([correct, ...distractors]),
+        explain:`"${item.word}" (${item.meaning}) antonimi: ${item.ant.map(a=>a[0]+' — '+a[1]).join('; ')}`
       });
     });
   });
@@ -332,31 +444,37 @@ function buildQuestions(){
   return shuffle(qs);
 }
 
-/* ================= STATE ================= */
+/* ===== STATE ===== */
 let questions = [], current = 0, score = 0, streak = 0, bestStreak = 0, answered = false;
-const $ = id => document.getElementById(id);
-const bar=$('bar'),qNum=$('qNum'),qTotal=$('qTotal'),scoreEl=$('score'),streakEl=$('streak'),
-      tagEl=$('tag'),questionText=$('questionText'),optionsContainer=$('optionsContainer'),
-      feedback=$('feedback'),nextBtn=$('nextBtn'),quizArea=$('quizArea'),resultArea=$('resultArea');
 
-/* ================= RENDER ================= */
+const $ = id => document.getElementById(id);
+const bar = $('bar'), qNum = $('qNum'), qTotal = $('qTotal');
+const scoreEl = $('score'), streakEl = $('streak');
+const tagEl = $('tag'), questionText = $('questionText');
+const optionsContainer = $('optionsContainer');
+const feedback = $('feedback'), nextBtn = $('nextBtn');
+const quizArea = $('quizArea'), resultArea = $('resultArea');
+
+/* ===== RENDER ===== */
 function render(){
   const q = questions[current];
   answered = false;
   feedback.classList.remove('show');
+  feedback.className = 'feedback';
   nextBtn.disabled = true;
-  nextBtn.textContent = current === questions.length - 1 ? 'Natijani ko‘rish 🏁' : 'Keyingi →';
+  nextBtn.textContent = current === questions.length - 1 ? 'Natijani ko\'rish 🏁' : 'Keyingi →';
+
   qNum.textContent = current + 1;
   qTotal.textContent = questions.length;
   scoreEl.textContent = score;
   streakEl.textContent = streak;
-  bar.style.width = ((current / questions.length) * 100) + '%';
+  bar.style.width = (current / questions.length * 100) + '%';
 
-  tagEl.className = 'tag ' + (q.type === 'trans' ? 'trans' : 'ant');
+  tagEl.className = 'tag ' + q.type;
   tagEl.textContent = q.type === 'trans' ? 'TARJIMA toping' : 'ANTONIM toping';
 
   if (q.type === 'trans'){
-    questionText.innerHTML = `<span class="word">${q.word}</span> — o‘zbekcha tarjimasini tanlang:`;
+    questionText.innerHTML = `<span class="word">${q.word}</span> — tarjimasini tanlang:`;
   } else {
     questionText.innerHTML = `<span class="word">${q.word}</span> <span class="meaning">(${q.meaning})</span> — antonimini tanlang:`;
   }
@@ -366,88 +484,94 @@ function render(){
     const div = document.createElement('div');
     div.className = 'option';
     div.textContent = opt;
-    div.addEventListener('mousemove', e => {
-      const r = div.getBoundingClientRect();
-      div.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      div.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
     div.addEventListener('click', () => selectAnswer(div, opt, q));
     optionsContainer.appendChild(div);
   });
 }
 
-/* ================= ANSWER ================= */
+/* ===== ANSWER ===== */
 function selectAnswer(el, chosen, q){
   if (answered) return;
   answered = true;
-  const all = optionsContainer.querySelectorAll('.option');
-  all.forEach(o => {
+
+  const allOpts = optionsContainer.querySelectorAll('.option');
+  allOpts.forEach(o => {
     o.classList.add('disabled');
     if (o.textContent === q.correct) o.classList.add('correct');
   });
+
   if (chosen === q.correct){
-    score++; streak++;
+    score++;
+    streak++;
     if (streak > bestStreak) bestStreak = streak;
     feedback.className = 'feedback show correct';
-    feedback.innerHTML = `✅ To‘g‘ri! <div class="explain">${q.explain}</div>`;
+    feedback.innerHTML = `✅ To'g'ri! <div class="explain">${q.explain}</div>`;
   } else {
     streak = 0;
     el.classList.add('wrong');
     feedback.className = 'feedback show wrong';
-    feedback.innerHTML = `❌ Noto‘g‘ri. To‘g‘ri javob: <b>${q.correct}</b><div class="explain">${q.explain}</div>`;
+    feedback.innerHTML = `❌ Noto'g'ri. To'g'ri javob: <b>${q.correct}</b><div class="explain">${q.explain}</div>`;
   }
+
   scoreEl.textContent = score;
   streakEl.textContent = streak;
   nextBtn.disabled = false;
 }
 
 nextBtn.addEventListener('click', () => {
-  if (current < questions.length - 1){ current++; render(); }
-  else showResult();
+  if (current < questions.length - 1){
+    current++;
+    render();
+    window.scrollTo({top:0, behavior:'smooth'});
+  } else {
+    showResult();
+  }
 });
 
-/* ================= RESULT ================= */
+/* ===== RESULT ===== */
 function showResult(){
   quizArea.style.display = 'none';
   resultArea.style.display = 'block';
+
   const total = questions.length;
-  const pct = Math.round((score/total)*100);
+  const pct = Math.round(score / total * 100);
+
   $('finalScore').textContent = score;
   $('finalWrong').textContent = total - score;
   $('finalStreak').textContent = bestStreak;
   $('ringPct').textContent = pct + '%';
-  $('ringProg').style.strokeDashoffset = 490 * (1 - pct/100);
+  $('ringProg').style.strokeDashoffset = 490 * (1 - pct / 100);
 
   let msg;
-  if (pct >= 90) msg = `Ajoyib! 🏆 Siz bu so‘zlarni mukammal bilasiz.`;
-  else if (pct >= 75) msg = `Yaxshi natija! 👍 Yana bir oz mashq qilsangiz, mukammal bo‘ladi.`;
-  else if (pct >= 50) msg = `Yaxshi boshlanish! 📖 Quyidagi jadvaldan qayta ko‘rib chiqing.`;
-  else msg = `Tashvishlanmang! 💪 Quyidagi jadvaldagi so‘z va antonimlarni o‘rganib, yana urinib ko‘ring.`;
+  if (pct >= 90) msg = 'Ajoyib! 🏆 Siz bu so\'zlarni mukammal bilasiz.';
+  else if (pct >= 75) msg = 'Yaxshi natija! 👍 Yana bir oz mashq qiling.';
+  else if (pct >= 50) msg = 'Yaxshi boshlanish! 📖 Jadvaldan qayta ko\'rib chiqing.';
+  else msg = 'Tashvishlanmang! 💪 Jadvaldagi so\'zlarni o\'rganib, yana urinib ko\'ring.';
   $('finalMsg').textContent = msg;
 
-  document.querySelector('.vocab-section').scrollIntoView({behavior:'smooth', block:'start'});
+  document.querySelector('.vocab').scrollIntoView({behavior:'smooth', block:'start'});
   if (pct >= 80) launchConfetti();
 }
 
 function launchConfetti(){
   const colors = ['#00f0d4','#22d3ee','#38bdf8','#34e89e','#ff5c8a','#ffb547'];
-  for (let i = 0; i < 100; i++){
+  for (let i = 0; i < 80; i++){
     const c = document.createElement('div');
     c.className = 'confetti';
-    c.style.left = Math.random()*100 + 'vw';
-    c.style.background = colors[Math.floor(Math.random()*colors.length)];
-    c.style.boxShadow = `0 0 10px ${c.style.background}`;
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.boxShadow = '0 0 8px ' + c.style.background;
     document.body.appendChild(c);
-    const dur = 2200 + Math.random()*2400;
+    const dur = 2000 + Math.random() * 2000;
     c.animate([
-      { transform:`translateY(0) rotate(0deg)`, opacity:1 },
-      { transform:`translateY(${window.innerHeight+30}px) rotate(${Math.random()*900}deg)`, opacity:0 }
-    ], { duration:dur, easing:'cubic-bezier(.2,.6,.4,1)' });
-    setTimeout(()=>c.remove(), dur);
+      {transform:'translateY(0) rotate(0deg)', opacity:1},
+      {transform:`translateY(${window.innerHeight + 30}px) rotate(${Math.random()*720}deg)`, opacity:0}
+    ], {duration:dur, easing:'cubic-bezier(.2,.6,.4,1)'});
+    setTimeout(() => c.remove(), dur);
   }
 }
 
-/* ================= RESTART ================= */
+/* ===== RESTART ===== */
 function restart(){
   questions = buildQuestions();
   current = 0; score = 0; streak = 0; bestStreak = 0; answered = false;
@@ -457,37 +581,64 @@ function restart(){
   render();
 }
 
-/* ================= VOCAB TABLE ================= */
-function renderVocab(filter=''){
+/* ===== VOCAB ===== */
+function renderVocab(filter){
+  filter = (filter || '').trim().toLowerCase();
+  const rows = DATA.filter(d => 
+    !filter ||
+    d.word.toLowerCase().includes(filter) ||
+    d.meaning.toLowerCase().includes(filter) ||
+    d.ant.some(a => a[0].toLowerCase().includes(filter) || a[1].toLowerCase().includes(filter))
+  );
+
   const body = $('vocabBody');
-  const f = filter.trim().toLowerCase();
-  const rows = data.filter(d => !f || d.word.toLowerCase().includes(f) || d.meaning.toLowerCase().includes(f));
+  const mobile = $('vocabMobile');
+
   if (!rows.length){
     body.innerHTML = `<tr><td colspan="4" class="no-result">Hech narsa topilmadi 🔍</td></tr>`;
+    mobile.innerHTML = `<div class="no-result">Hech narsa topilmadi 🔍</div>`;
     return;
   }
+
+  // Desktop table
   body.innerHTML = rows.map(d => {
-    const idx = data.indexOf(d) + 1;
-    const antHtml = d.ant.map(a => {
-      const [en, uz] = a.split(' — ');
-      return `<span class="v-ant">${en}<small>${uz}</small></span>`;
-    }).join('<br>');
+    const idx = DATA.indexOf(d) + 1;
+    const antHtml = d.ant.map(a => 
+      `<span class="v-ant">${a[0]}<small>${a[1]}</small></span>`
+    ).join('<br>');
     return `<tr>
-      <td style="color:var(--muted);font-size:.8rem">${idx}</td>
+      <td style="color:var(--muted);font-size:.78rem">${idx}</td>
       <td class="v-word">${d.word}</td>
       <td class="v-meaning">${d.meaning}</td>
       <td>${antHtml}</td>
     </tr>`;
   }).join('');
+
+  // Mobile cards
+  mobile.innerHTML = rows.map(d => {
+    const idx = DATA.indexOf(d) + 1;
+    const antHtml = d.ant.map(a => 
+      `<div class="vcard-ant"><b>${a[0]}</b><span>${a[1]}</span></div>`
+    ).join('');
+    return `<div class="vcard">
+      <div class="vcard-top">
+        <span class="vcard-num">#${idx}</span>
+        <span class="vcard-word">${d.word}</span>
+      </div>
+      <div class="vcard-meaning">${d.meaning}</div>
+      <div class="vcard-ant-title">Antonimlar</div>
+      <div class="vcard-ant-list">${antHtml}</div>
+    </div>`;
+  }).join('');
 }
 
 $('searchInput').addEventListener('input', e => renderVocab(e.target.value));
 
-/* ================= INIT ================= */
+/* ===== INIT ===== */
 questions = buildQuestions();
-$('badge').textContent = `25 SO‘Z · ${allAntWords.length} ANTONIM · ${questions.length} SAVOL`;
+$('badge').textContent = `25 SO'Z · ${ALL_ANT.length} ANTONIM · ${questions.length} SAVOL`;
 render();
-renderVocab();
+renderVocab('');
 </script>
 </body>
 </html>
