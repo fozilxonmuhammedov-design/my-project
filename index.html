@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#faf8f5">
-  <meta name="description" content="IELTS Structure Lab — 170 tuzilma, 1000+ so'z, 12 zamon, 100 noto'g'ri fe'l, Maqolalar, Rasm Tasvirlash, Listening va 100 ta Quiz.">
+  <meta name="description" content="IELTS Structure Lab — 170 tuzilma, 1000+ so'z, 12 zamon, 100 noto'g'ri fe'l, Bog'lovchilar, Maqolalar, Rasm Tasvirlash, Listening va 100 ta Quiz.">
   <meta name="color-scheme" content="light dark">
 
   <title>🎯 IELTS Structure Lab — Warm Academic</title>
@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="css/animation.css">
   <link rel="stylesheet" href="css/quiz.css">
   <link rel="stylesheet" href="css/listening.css">
+  <link rel="stylesheet" href="css/linking.css">
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23faf8f5'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' font-family='sans-serif' font-weight='bold'%3E🎯%3C/text%3E%3C/svg%3E">
 </head>
@@ -45,6 +46,8 @@
       <span class="sub-item">12 zamon</span>
       <span class="sub-dot">·</span>
       <span class="sub-item">100 fe'l</span>
+      <span class="sub-dot">·</span>
+      <span class="sub-item">Bog'lovchilar</span>
       <span class="sub-dot">·</span>
       <span class="sub-item">Maqolalar</span>
       <span class="sub-dot">·</span>
@@ -78,6 +81,11 @@
     <span class="nav-icon">🔤</span>
     <span class="nav-text">Noto'g'ri fe'llar</span>
     <span class="nav-count">100</span>
+  </button>
+  <button class="nav-btn" onclick="showSection('linking',this)" data-section="linking">
+    <span class="nav-icon">🔗</span>
+    <span class="nav-text">Bog'lovchilar</span>
+    <span class="nav-count">NEW</span>
   </button>
   <button class="nav-btn" onclick="showSection('articles',this)" data-section="articles">
     <span class="nav-icon">📰</span>
@@ -232,7 +240,35 @@
     <div class="grid" id="irregularGrid"></div>
   </section>
 
-  <!-- SECTION 5: ARTICLES -->
+  <!-- SECTION 5: LINKING WORDS (YANGI) -->
+  <section id="linking" class="section" aria-labelledby="linkingHeading">
+    <div class="section-header">
+      <h2 id="linkingHeading" class="section-title">
+        <span class="section-title-icon">🔗</span>
+        <span>Bog'lovchi so'zlar</span>
+        <span class="section-title-badge">NEW</span>
+      </h2>
+      <p class="section-desc">
+        Fikrlarni bog'lash, qo'shimcha ma'lumot qo'shish va akademik yozuvda muhim bog'lovchilar.
+        <strong>Addition</strong> (qo'shimcha ma'lumot qo'shish) mavzusi bilan boshlang.
+      </p>
+    </div>
+
+    <div class="controls" role="search">
+      <div class="control-group">
+        <span class="control-icon">🔍</span>
+        <input type="text" id="linkingSearch" oninput="filterLinking()" placeholder="Bog'lovchi so'zni qidirish..." autocomplete="off">
+      </div>
+    </div>
+
+    <div class="counter" id="linkingCounter" role="status" aria-live="polite"></div>
+    <div class="grid" id="linkingGrid"></div>
+
+    <!-- QUIZ -->
+    <div id="linkingQuiz" style="margin-top: 3rem;"></div>
+  </section>
+
+  <!-- SECTION 6: ARTICLES -->
   <section id="articles" class="section" aria-labelledby="articlesHeading">
     <div class="section-header">
       <h2 id="articlesHeading" class="section-title">
@@ -331,7 +367,7 @@
     </div>
   </section>
 
-  <!-- SECTION 6: IMAGE DESCRIPTION -->
+  <!-- SECTION 7: IMAGE DESCRIPTION -->
   <section id="imageDesc" class="section" aria-labelledby="imageDescHeading">
     <div class="section-header">
       <h2 id="imageDescHeading" class="section-title">
@@ -375,7 +411,7 @@
     <div class="grid" id="imageGrid"></div>
   </section>
 
-  <!-- SECTION 7: LISTENING -->
+  <!-- SECTION 8: LISTENING -->
   <section id="listening" class="section" aria-labelledby="listeningHeading">
     <div class="section-header">
       <h2 id="listeningHeading" class="section-title">
@@ -391,7 +427,7 @@
     <div id="listeningContent"></div>
   </section>
 
-  <!-- SECTION 8: QUIZ -->
+  <!-- SECTION 9: QUIZ -->
   <section id="quiz" class="section" aria-labelledby="quizHeading">
     <div class="section-header">
       <h2 id="quizHeading" class="section-title">
@@ -420,6 +456,7 @@
   <section id="structureDetailPage" class="section structure-detail-page" aria-live="polite"></section>
   <section id="vocabDetailPage" class="section vocab-detail-page" aria-live="polite"></section>
   <section id="imageDetailPage" class="section image-detail-page" aria-live="polite"></section>
+  <section id="linkingDetailPage" class="section" aria-live="polite"></section>
 
 </main>
 
@@ -436,6 +473,8 @@
       <span class="footer-dot">·</span>
       100 fe'l
       <span class="footer-dot">·</span>
+      Bog'lovchilar
+      <span class="footer-dot">·</span>
       15 rasm
       <span class="footer-dot">·</span>
       Listening
@@ -443,7 +482,7 @@
       100 quiz
     </p>
     <p class="footer-sub">
-      IELTS Structure Lab · Warm Academic Edition · v10.1 Ultimate
+      IELTS Structure Lab · Warm Academic Edition · v11.0 Ultimate
     </p>
   </div>
 </footer>
@@ -455,13 +494,20 @@
 </div>
 
 <!-- SCRIPTS -->
+<!-- DATA -->
 <script src="js/data/structures.js"></script>
 <script src="js/data/vocabulary.js"></script>
 <script src="js/data/tenses.js"></script>
 <script src="js/data/irregular.js"></script>
 <script src="js/data/listening.js"></script>
+<script src="js/data/linking.js"></script>
+<script src="js/data/linking-quiz.js"></script>
+
+<!-- CORE -->
 <script src="js/speech.js"></script>
 <script src="js/render.js"></script>
+<script src="js/render-linking.js"></script>
+<script src="js/render-linking-quiz.js"></script>
 <script src="js/structure-detail.js"></script>
 <script src="js/vocabulary-detail.js"></script>
 <script src="js/tense-detail.js"></script>
@@ -480,6 +526,7 @@
 <!-- Quiz ro'yxati -->
 <script src="js/quizzes-list.js"></script>
 
+<!-- APP -->
 <script src="js/app.js"></script>
 
 <script>
